@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-11-27T21:33:18.243083+00:00                  
+                 Generated: 2026-11-28T15:06:56.240291+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -220,7 +220,7 @@ Measurements: {'v4': [243496559, 243498458], 'v6': [243502733, 243504657]}. Deta
 
 IPV6 COVERAGE (adoption signal only -- no IPv6 testing yet)
 ==============================================================================
-45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 6 of 35 connected Atlas probes work over IPv6 (5 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
+45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 7 of 36 connected Atlas probes work over IPv6 (5 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
 CC   Name                      ASNs  w/ IPv6
 ------------------------------------------------------------------------------
 AS   American Samoa               2        1
@@ -276,7 +276,7 @@ How many Atlas probes this economy's own ASNs have ever had registered ("Listed"
 CC   Name                             Subregion     ASNs  Listed  Active  Untested
 ------------------------------------------------------------------------------
 KI   Kiribati                         Micronesia       6       0       0        15
-MH   Marshall Islands                 Micronesia       1       6       0         7
+MH   Marshall Islands                 Micronesia       1       6       1         7
 WF   Wallis and Futuna                Polynesia        1       0       0         7
 SB   Solomon Islands                  Melanesia        9       0       0         5
 AS   American Samoa                   Polynesia        2       2       0         4
