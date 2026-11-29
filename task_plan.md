@@ -4092,3 +4092,22 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   5004 f-root, 5005 i-root, 5051, 5151) all go NTA 64.86.76.151 (~3 ms) -> 64.86.76.154 (37 ms) -> Tata
   `qhar1.pv4-piti` 180.87.60.184, then Tokyo, LA or Asia. So two NTA sites (six traces) leave through the same Piti
   router. Probe-watch escalation left open: its own egress trace still fires when the probe reconnects.
+
+## #24 TV -> GU hub retest, blocked on probe 7588 (owner, 2026-11-30: "retest #24 like we did #159-161")
+
+- **Trace review (cached raw, probe 7588, no new credits).** All five runs reach AS9246's own core
+  (`*.core.static.teleguam.net`), then go dark before the target. Path after HE Sydney (`core3.syd1`, ~58 ms):
+  09-16 212048367 Any2West (LA); 10-11 221440874 HE `pdx3`/`pdx1` -> `sea1` -> `core1.tyo1` -> BBIX Tokyo
+  101.203.90.153 (Tokyo); 11-03 231751014 HE `sjc1`/`sjc2` -> `lax1`/`lax2` -> Any2West 206.72.210.133 (LA);
+  11-16 238725340 and 11-29 245837342 HE `core4.sin1` (~216 ms) -> `core1.tyo1` -> BBIX Tokyo (Tokyo).
+  Tally: 3 Tokyo, 2 LA; the last two are the same new Sydney -> Singapore -> Tokyo shape.
+- **Correction to the 11-24 resolution of the 11-16 escalation.** It cites 221440874 (10-11) as an LA
+  corroboration. That run went via Seattle and Tokyo (BBIX), not LA. Its corroboration row (585) predates the
+  router-hub check and matched on the AS chain only. LA is supported by 09-16 and 11-03 alone.
+- **GTA hops after BBIX are Guam-side:** `.154`/`.83` answer 22-28 ms after BBIX (192 ms). The Tokyo-side router
+  is `.155` (10-27 resolution). On the LA path `.142`/`.105` answer at the Any2West RTT (~250 ms).
+- **Retest fired and failed:** 245925006 (to 114.142.196.164, a GTA Guam core address that answers ping) and
+  245925012 (to 103.7.100.1, the nightly target) both came back "No suitable probes". 7588, the only TV probe,
+  went Disconnected at 2026-11-29 22:25Z, ~15 min earlier. AS23917's 202.2.120.0/21 is still seen by 324/324 RIS
+  peers, so the probe dropped, not the island. No credits spent. **Next:** re-fire both when 7588 reconnects,
+  then rehearse Tokyo vs LA control as for #159-161 and put the result to the owner.
