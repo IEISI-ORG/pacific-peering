@@ -4126,3 +4126,18 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   BBIX Tokyo 7 -> 8. The 11-29 escalation is resolved. Regeneration also picked up IPv6-working probes 8 -> 7
   (52382 now ULA-only). **Watch:** HE has carried this corridor via LA before, so a future LA run will escalate
   as hub-mismatch; read it as HE variation unless the path shape changes.
+
+## 52382 lost its IPv6 (owner, 2026-12-01: "note 52382 losing IPv6 in task_plan.md")
+
+- **Probe 52382 (MH, NTA AS24439) has had no routed IPv6 since 2026-11-29 between 16:16Z and 16:46Z.** Its built-in
+  IPv6 k-root traceroutes (6001) ran from Starlink 2406:2d40:9ecb:110c:1:9ff:fe25:13af (2406:2d40:9e00::/40,
+  AS14593) from 11-27 04:16Z to 11-29 16:16Z and reached 2001:7fd::1. From 16:46Z they run from the ULA
+  fdac:e719:90a4:c:1:9ff:fe25:13af and stop at fdac:e719:90a4:8::1 after 2 hops (still so at 11-30 22:16Z). The
+  interface ID is unchanged, so it is the same probe; the site's router now hands out a ULA prefix instead of
+  Starlink's delegated one.
+- **Atlas state on 12-01:** `asn_v6` and `prefix_v6` null; tags `system-ipv6-doesnt-work`, `-capable`, `-ula`,
+  `-stable-1d`. A ULA does not count as IPv6 (owner). IPv4 is unchanged (NTA), so corridor testing is unaffected.
+- **Effect:** the 12-02 Wednesday IPv6 fleet check will skip 52382 (it selects on `asn_v6`). The site's
+  IPv6-working probe count already fell 8 -> 7 at the 11-30 regeneration. NTA gave this site no IPv6 of its own;
+  the only routed IPv6 it had was Starlink's. The 11-27 PacNOG update said "IPv6 via Starlink", which was true
+  when sent; no follow-up sent. **Watch:** Starlink IPv6 returning (`system-ipv6-works` tag and non-null `asn_v6`).
