@@ -931,3 +931,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 60689: loop involving address 202.158.204.194, not in known_anomalies.py
 - flagged: 2026-11-29T15:13:16.995293+00:00
 
+
+## Probe 23039 (GU, AS17456) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 9246 -> 17456; egress trace: AS17456 (measurement 246304141)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-11-30T15:00:56.243747+00:00
+## AS9471 (PF) -> AS45193 (FM)
+- measurement: 246312637
+- reason: router hubs in several cities
+- detail: probe 30712: router hub: hop 5 184.104.194.221 port-channel4.core2.hnl1.he.net -> Honolulu, 99.342ms (floor 27.16ms, ok); probe 52614: router hub: hop 8 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 107.589ms (floor 49.31ms, ok); probe 53098: router hub: hop 6 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 103.288ms (floor 49.31ms, ok) -- probes leave the region through different cities; needs a human read, not a detour
+- flagged: 2026-11-30T15:19:42.625626+00:00
+

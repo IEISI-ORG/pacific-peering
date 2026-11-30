@@ -1,9 +1,12 @@
 Probe watch (atlas/probe_watch.py) -- nightly metadata diff; egress traced on change and weekly for proxy-flagged networks.
-Generated 2026-11-29T15:00:40+00:00; 44 Connected/Disconnected probes tracked.
+Generated 2026-11-30T15:00:56+00:00; 44 Connected/Disconnected probes tracked.
 
-Changes since the previous snapshot: 1
-  probe 63050: asn_v6 45345 -> None
+Changes since the previous snapshot: 3
+  probe 22761: status Connected -> Disconnected
+  probe 23039: asn_v4 9246 -> 17456
+  probe 52382: asn_v6 14593 -> None
 
-Egress checks tonight: none (measurement(s) -)
+Egress checks tonight: 1 (measurement(s) [246304141])
+  probe 23039 (GU, AS17456): first hop AS17456
 
 Regression traces still pending: [1087, 32810, 64237]
