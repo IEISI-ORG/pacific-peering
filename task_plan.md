@@ -4109,5 +4109,15 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **Retest fired and failed:** 245925006 (to 114.142.196.164, a GTA Guam core address that answers ping) and
   245925012 (to 103.7.100.1, the nightly target) both came back "No suitable probes". 7588, the only TV probe,
   went Disconnected at 2026-11-29 22:25Z, ~15 min earlier. AS23917's 202.2.120.0/21 is still seen by 324/324 RIS
-  peers, so the probe dropped, not the island. No credits spent. **Next:** re-fire both when 7588 reconnects,
-  then rehearse Tokyo vs LA control as for #159-161 and put the result to the owner.
+  peers, so the probe dropped, not the island. No credits spent.
+- **Retest done** after 7588 reconnected at 2026-11-30 00:18:48Z (down ~1h54m): 245928330 (to 114.142.196.164)
+  and 245928333 (to 103.7.100.1), both 00:19Z. Both go HE `syd1` (57 ms) -> `core4.sin1` (216-218 ms) ->
+  `core1.tyo1` -> BBIX Tokyo 101.203.90.153 (192 ms) -> GTA `.154` (221 ms). 245928330 reaches .164 (214.1 ms);
+  245928333 reaches `.83` then goes dark, as on the nightly runs. Third and fourth Tokyo runs in a row (11-16, 11-29, 11-30 x2),
+  all on the Singapore -> Tokyo shape; the last LA run is 11-03.
+- **Rehearsed** on two tree copies (scratchpad `retest_24/`, `rehearse.py`, results persisted with
+  `smoketest.persist_results` first): Tokyo + "BBIX Tokyo" -> both confirmed_detour (chain AS23917 -> AS9241 ->
+  AS6939 -> AS9246, RIS 83, agrees); Los Angeles control -> both escalate "detour hub differs". Live DB untouched;
+  the two retests are not yet classified live. **Owner's call:** relabel #24 to Tokyo (then classify both live and
+  resolve the 11-29 escalation), or keep LA (then the 11-29 escalation closes as HE variation, and the next
+  Tokyo run will escalate again).
