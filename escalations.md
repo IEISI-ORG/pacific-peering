@@ -923,6 +923,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #24 is filed via Los Angeles; this run left the region via Tokyo (BBIX Tokyo) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-11-29T15:03:46.019106+00:00
+- resolved: 2026-11-30 -- relabelled Los Angeles -> Tokyo (owner: "relabel #24 to Tokyo"; retest first). Runs from probe 7588: LA via Any2West on 09-16 and 11-03 only; Tokyo via BBIX on 10-11 (HE Portland/Seattle -> tyo1; its corroboration predates the router-hub check, so the 11-24 resolution above wrongly counted it as LA), 11-16, 11-29 and both 11-30 retests (245928330 to 114.142.196.164, reaches it at 214.1 ms; 245928333 to 103.7.100.1), all HE syd1 -> sin1 -> tyo1 -> BBIX Tokyo 101.203.90.153 -> GTA. Rehearsed on tree copies: Tokyo corroborates both, LA control escalates both. HE has carried this corridor via LA before, so a future LA run will escalate; that is HE variation, not a new path.
 
 ## AS7131 (GU) -> AS24390 (FJ)
 - measurement: 245838728

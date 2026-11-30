@@ -4118,6 +4118,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **Rehearsed** on two tree copies (scratchpad `retest_24/`, `rehearse.py`, results persisted with
   `smoketest.persist_results` first): Tokyo + "BBIX Tokyo" -> both confirmed_detour (chain AS23917 -> AS9241 ->
   AS6939 -> AS9246, RIS 83, agrees); Los Angeles control -> both escalate "detour hub differs". Live DB untouched;
-  the two retests are not yet classified live. **Owner's call:** relabel #24 to Tokyo (then classify both live and
-  resolve the 11-29 escalation), or keep LA (then the 11-29 escalation closes as HE variation, and the next
-  Tokyo run will escalate again).
+  the two retests are not yet classified live.
+- **Applied (owner, 2026-11-30: "relabel #24 to Tokyo"):** `detour_hub` -> Tokyo, `detour_ix_name` -> "BBIX Tokyo"
+  (as the 7 other BBIX Tokyo findings). Backup `data/analysis/findings.db.bak-20261130-pre-24-relabel`. Both retests
+  classified live (`retest_24/live.py`): confirmed_detour, no escalations, reverification attempts stamped;
+  #24 now has 5 corroborations. Report hubs Los Angeles 40 -> 39, Tokyo 21 -> 22; IX table Any2West 11 -> 10,
+  BBIX Tokyo 7 -> 8. The 11-29 escalation is resolved. Regeneration also picked up IPv6-working probes 8 -> 7
+  (52382 now ULA-only). **Watch:** HE has carried this corridor via LA before, so a future LA run will escalate
+  as hub-mismatch; read it as HE variation unless the path shape changes.

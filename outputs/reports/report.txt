@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-11-29T16:42:26.093128+00:00                  
+                 Generated: 2026-11-30T01:07:06.396645+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -111,9 +111,9 @@ City           Entries  Share Carriers Subregions reached
 ------------------------------------------------------------------------------
 Sydney             125    61%       26 Melanesia, Micronesia, Polynesia
     Dependent economies: AS, CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
-Los Angeles         40    20%        8 Melanesia, Micronesia, Polynesia
+Los Angeles         39    19%        8 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, PW, WF
-Tokyo               21    10%        9 Melanesia, Micronesia, Polynesia
+Tokyo               22    11%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: AS, GU, KI, MH, NC, NR, PW, SB, WF
 Portland            10     5%        3 Polynesia
     Dependent economies: AS, TO
@@ -220,7 +220,7 @@ Measurements: {'v4': [243496559, 243498458], 'v6': [243502733, 243504657]}. Deta
 
 IPV6 COVERAGE (adoption signal only -- no IPv6 testing yet)
 ==============================================================================
-45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 8 of 36 connected Atlas probes work over IPv6 (4 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
+45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 7 of 36 connected Atlas probes work over IPv6 (5 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
 CC   Name                      ASNs  w/ IPv6
 ------------------------------------------------------------------------------
 AS   American Samoa               2        1
@@ -246,8 +246,8 @@ IXPS (registered exchanges, this project's confirmed classification)
 "Verified corridors" -- distinct findings actually confirmed to cross this exchange's fabric, in- or out-of-fishbowl: a genuine local-peering hop for an in-fishbowl exchange (a resolved hop inside its registered LAN prefix), or the confirmed international hub for an out-of-fishbowl one. A real corridor reaching this exchange's own member ASNs via some other path doesn't count -- only a traceroute hop actually confirmed to touch the fabric itself does.
 Name                         City             CC   In fishbowl  Members Verified  Economies
 ------------------------------------------------------------------------------
-Any2West                     Los Angeles and  US   False              4       11  GU, MP, PF
-BBIX Tokyo                   Tokyo            JP   False              4        7  GU, MP, PW
+Any2West                     Los Angeles and  US   False              4       10  GU, MP, PF
+BBIX Tokyo                   Tokyo            JP   False              4        8  GU, MP, PW
 CAN'L IX                     NOUMEA           NC   True               5        1  NC
 DRF IX                       Honolulu         US   False              3        0  AS, GU, PF
 EdgeIX - Auckland            Auckland         NZ   False              1        0  WS
@@ -441,7 +441,7 @@ NU -> FJ (AS9241): detours via AS174 (Cogent Communications) (San Jose)
 NU -> GU (AS9246): detours via Any2West (Los Angeles)
     RIS observation count: 71  [measurement 212141050]
     Second confirmation with AS9246 as the actual target (after TV). `AS55885 -> AS9471 -> AS6939 -> AS9246`, RIS agrees exactly (71). `has_routing_loop` False.
-TV -> GU (AS9246): detours via Any2West (Los Angeles)
+TV -> GU (AS9246): detours via BBIX Tokyo (Tokyo)
     RIS observation count: 71  [measurement 212048367]
     Tuvalu (AS23917) -> Teleguam Holdings/GTA (AS9246) -- **first-ever confirmation with AS9246 as the actual target** (every prior appearance in this dataclass had AS9246 as an intermediate hop en route to a different final target). `AS23917 -> AS9241 (FINTEL) -> AS6939 (Hurricane Electric) -> AS9246`, fully contiguous, RIS-agreeing with the identical exact match (71) -- a notably thinner observation count than most adjacencies on record, but an exact match is an exact match. Crosses **Equinix Sydney** first (`ixp_crossings` confirms it, member AS6939), then lands directly inside AS9246's own registered LAN prefix at **Any2West** (`ixp_crossings` confirms it too, member AS9246 itself) -- Any2West is based in Los Angeles, the same hub already established for AS9246's other appearances in this dataclass. Notable: Tuvalu's own outbound path transits FINTEL (Fiji) before ever reaching Hurricane Electric -- consistent with FINTEL's role as Tuvalu's dominant, near-exclusive real upstream, already extensively documented in `confirmed_local_transit`.
 GU -> VU (AS9249): detours via Level 3/Lumen (AS3356) + AS4637 (Telstra Global) -- international transit (Sydney)
