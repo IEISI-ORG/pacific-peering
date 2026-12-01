@@ -4141,3 +4141,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   IPv6-working probe count already fell 8 -> 7 at the 11-30 regeneration. NTA gave this site no IPv6 of its own;
   the only routed IPv6 it had was Starlink's. The 11-27 PacNOG update said "IPv6 via Starlink", which was true
   when sent; no follow-up sent. **Watch:** Starlink IPv6 returning (`system-ipv6-works` tag and non-null `asn_v6`).
+
+## RIPE Atlas Ambassadors list post (owner, 2026-12-01: "post an update there with a CTA to get probes online")
+
+- **Sent 2026-12-01 12:05 AEST** from tcsweetser to ripe-atlas-ambassadors@ripe.net (joined 11-28): "Pacific Atlas
+  coverage: 5 economies with no probe, and what the rest show on IPv6 and RPKI". Figures came from `probe_gaps.txt`
+  (12-01 refresh: 38 connected; none in AS/CK/WS/SB/WF; 9 economies with one; 108 abandoned, disconnected, written
+  off or never connected) and the 24 Nov `ipv6_fleet.txt` (7 of 39 reached IPv6 targets, in GU/NC/FM/PW/NR) and
+  `rov_cloudflare.txt` (4 probes filtered in GU/NC/TO, 13 not, 22 inconclusive). It links the public reports.
+  The asks were intros (especially for the zero-probe economies), nudges to hosts of old probes, and software probes.
+  Owner's one edit: "Hardware stock is gone", not "nearly gone".
+- Lia (11-30): the list is "not very active anymore", and RIPE NCC is redefining the ambassador role for software
+  probes and wants ideas. That reply is still open. **Watch:** list replies and off-list ASN + probe ID notes. A new
+  probe joins the weekly IPv6 and ROV runs and the Sunday corridor refresh automatically.
