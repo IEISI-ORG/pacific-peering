@@ -943,3 +943,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 30712: router hub: hop 5 184.104.194.221 port-channel4.core2.hnl1.he.net -> Honolulu, 99.342ms (floor 27.16ms, ok); probe 52614: router hub: hop 8 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 107.589ms (floor 49.31ms, ok); probe 53098: router hub: hop 6 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 103.288ms (floor 49.31ms, ok) -- probes leave the region through different cities; needs a human read, not a detour
 - flagged: 2026-11-30T15:19:42.625626+00:00
 
+
+## Probe 62046 (FM, AS14593) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 139759 -> 14593; egress trace: AS139759 (measurement 246951206)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-01T15:00:43.238262+00:00
+## AS23917 (TV) -> AS9751 (AS)
+- measurement: 246952879
+- reason: detour hub differs from the filed finding
+- detail: finding #40 is filed via Sydney; this run left the region via San Jose (Equinix San Jose) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-01T15:10:14.368453+00:00
+

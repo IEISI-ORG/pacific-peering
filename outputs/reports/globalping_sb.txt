@@ -1,9 +1,9 @@
-Globalping Solomon Islands corridors -- 2026-11-24
+Globalping Solomon Islands corridors -- 2026-12-01
 Auto-generated weekly (Wednesday) by `pacific-peering-globalping-sb` (globalping/sb_corridors.py).
 Report only: Globalping traces are not RIPE Atlas findings and file nothing. Probe locations are
 Globalping's IP geolocation; Globalping probes have no stable IDs, so each is named by network and city.
 "satellite ... (GEO)" marks a path through a geostationary operator: that hop alone adds about 0.5 s.
-119 measurements, 158 Globalping tests, 158 traces, 77 reached the target, 0 probe results not finished.
+119 measurements, 158 Globalping tests, 158 traces, 76 reached the target, 0 probe results not finished.
 
 Probe groups (economy, network, city, probe count):
   GU AS152735 Guam Exchange (Dededo Village) x1
@@ -13,242 +13,231 @@ Probe groups (economy, network, city, probe count):
   SB AS132468 SATSOL (Honiara) x1
 
 Changes since last run:
-  - AS132468 Honiara (SB) -> AS4638: reached [AS139609 AS45349 AS4638] => reached [AS45349 AS4638]
-  - AS132468 Honiara (SB) -> AS7131: reached [AS6939 AS7131] => reached [AS139609 AS6939 AS7131]
-  - AS132468 Honiara (SB) -> AS9249: not reached [AS139609 AS38442] => not reached [AS38442]
-  - AS132468 Honiara (SB) -> AS9471: not reached [AS4637] => not reached [AS139609 AS4637]
-  - AS132468 Honiara (SB) -> AS9839: not reached [AS4637 AS6939 AS7131] => not reached [AS4637 AS6939]
-  - AS132468 Honiara (SB) -> AS10131: reached [AS139609 AS4637 AS10131] => reached [AS4637 AS2914 AS45177 AS10131]
-  - AS132468 Honiara (SB) -> AS17456: reached [AS4637 AS17456] => reached [AS139609 AS4637 AS17456]
-  - AS132468 Honiara (SB) -> AS17480: not reached [AS139609 AS38195 AS18200] => not reached [AS38195 AS18200]
-  - AS132468 Honiara (SB) -> AS17828: not reached [AS139609 AS17828] => not reached [AS17828]
-  - AS132468 Honiara (SB) -> AS17893: reached [AS4637 AS174 AS17893] => reached [AS4637 AS17893]
-  - AS132468 Honiara (SB) -> AS18200: not reached [AS139609 AS38195 AS18200] => not reached [AS38195 AS18200]
-  - AS132468 Honiara (SB) -> AS21996: not reached [AS4637] => not reached [AS139609 AS4637]
-  - AS132468 Honiara (SB) -> AS23657: not reached [AS4637 AS23657] => reached [AS139609 AS4637 AS23657]
-  - AS132468 Honiara (SB) -> AS24390: not reached [AS7575] => not reached [AS139609 AS7575]
-  - AS132468 Honiara (SB) -> AS38009: reached [AS17828 AS38009] => reached [AS139609 AS6939 AS17828 AS38009]
-  - AS132468 Honiara (SB) -> AS38227: reached [AS139609 AS4637 AS132528 AS38227] => reached [AS4637 AS132528 AS38227]
-  - AS132468 Honiara (SB) -> AS38442: not reached [AS139609 AS38442] => not reached [AS38442]
-  - AS132468 Honiara (SB) -> AS38875: not reached [AS4637] => not reached [AS139609 AS4637]
-  - AS132468 Honiara (SB) -> AS45345: not reached [AS38195] => not reached [-]
-  - AS132468 Honiara (SB) -> AS45355: reached [AS4637 AS1221 AS45355] => reached [AS1221 AS45355]
-  - AS132468 Honiara (SB) -> AS45411: reached [AS17828 AS45411] => reached [AS139609 AS17828 AS45411]
-  - AS132468 Honiara (SB) -> AS45495: not reached [AS139609 AS4826] => not reached [AS4826]
-  - AS132468 Honiara (SB) -> AS45879: not reached [AS4637] => not reached [AS139609 AS4637]
-  - AS132468 Honiara (SB) -> AS45924: not reached [AS1221] => not reached [AS4637 AS1221]
-  - AS132468 Honiara (SB) -> AS55792: not reached [AS139609 AS17828] => not reached [AS17828]
-  - AS132468 Honiara (SB) -> AS55885: not reached [AS139609 AS4637] => not reached [AS4637]
-  - AS132468 Honiara (SB) -> AS56017: not reached [AS6939] => not reached [AS139609 AS6939]
-  - AS132468 Honiara (SB) -> AS56200: not reached [AS139609 AS6939] => not reached [AS6939]
-  - AS132468 Honiara (SB) -> AS58460: reached [AS6939 AS17828 AS58460] => reached [AS17828 AS58460]
-  - AS132468 Honiara (SB) -> AS58524: reached [AS4637 AS139759 AS58524] => reached [AS4637 AS58524]
-  - AS132468 Honiara (SB) -> AS131248: not reached [AS139609 AS38195] => not reached [AS38195]
-  - AS132468 Honiara (SB) -> AS132228: reached [AS15830 AS132228] => reached [AS4826 AS15830 AS132228]
-  - AS132468 Honiara (SB) -> AS132248: reached [AS45349 AS132248] => reached [AS139609 AS45349 AS132248]
-  - AS132468 Honiara (SB) -> AS132254: reached [AS139609 AS4826 AS15830 AS132254] => reached [AS4826 AS15830 AS132254]
-  - AS132468 Honiara (SB) -> AS132429: not reached [AS4637 AS1221] => not reached [AS139609 AS4637 AS1221]
-  - AS132468 Honiara (SB) -> AS132486: not reached [AS4637 AS6453 AS154100] => not reached [AS139609 AS4637 AS6453 AS154100]
-  - AS132468 Honiara (SB) -> AS132797: reached [AS139609 AS38195 AS132797] => reached [AS38195 AS132797]
-  - AS132468 Honiara (SB) -> AS132831: not reached [AS135069] => not reached [AS139609 AS135069]
-  - AS132468 Honiara (SB) -> AS133383: not reached [AS139609 AS38195] => not reached [AS38195]
-  - AS132468 Honiara (SB) -> AS133897: reached [AS4637 AS133897] => reached [AS139609 AS4637 AS133897]
-  - AS132468 Honiara (SB) -> AS134151: reached [AS4826 AS17828 AS134151] => reached [AS139609 AS17828 AS134151]
-  - AS132468 Honiara (SB) -> AS134605: reached [AS4637 AS17828 AS134605] => reached [AS17828 AS134605]
-  - AS132468 Honiara (SB) -> AS134783: not reached [AS139609 AS4637] => not reached [AS4637 AS6453 AS154100]
-  - AS132468 Honiara (SB) -> AS135647: not reached [AS139609 AS4637] => not reached [-]
-  - AS132468 Honiara (SB) -> AS136402: reached [AS139609 AS38195 AS136402] => reached [AS38195 AS136402]
-  - AS132468 Honiara (SB) -> AS136587: not reached [AS139609 AS17828] => not reached [AS17828]
-  - AS132468 Honiara (SB) -> AS136921: not reached [AS7575] => not reached [AS139609 AS7575]
-  - AS132468 Honiara (SB) -> AS136940: reached [AS17828 AS136940] => reached [AS6939 AS17828 AS136940]
-  - AS132468 Honiara (SB) -> AS137054: reached [AS17828 AS137054] => reached [AS139609 AS17828 AS137054]
-  - AS132468 Honiara (SB) -> AS137243: not reached [AS139609 AS38195] => not reached [AS38195]
-  - AS132468 Honiara (SB) -> AS137890: reached [AS139609 AS4637 AS38442 AS137890] => reached [AS38442 AS137890]
-  - AS132468 Honiara (SB) -> AS138506: reached [AS138506] => reached [AS139609 AS17828 AS138506]
-  - AS132468 Honiara (SB) -> AS138902: reached [AS139609 AS17828 AS138902] => reached [AS17828 AS138902]
-  - AS132468 Honiara (SB) -> AS139759: reached [AS4637 AS9246 AS139759] => reached [AS4637 AS139759]
-  - AS132468 Honiara (SB) -> AS139778: not reached [AS139609 AS17828] => not reached [AS17828]
-  - AS132468 Honiara (SB) -> AS139898: not reached [AS139898] => not reached [AS139609 AS139898]
-  - AS132468 Honiara (SB) -> AS140665: reached [AS4637 AS17828 AS140665] => reached [AS139609 AS4637 AS17828 AS140665]
-  - AS132468 Honiara (SB) -> AS141470: not reached [AS4637 AS38442] => not reached [AS139609 AS4637 AS38442]
-  - AS132468 Honiara (SB) -> AS142269: not reached [AS139609 AS13335 AS142269] => not reached [AS13335 AS142269]
-  - AS132468 Honiara (SB) -> AS146949: not reached [AS4637] => reached [AS4637 AS146949]
-  - AS132468 Honiara (SB) -> AS147024: not reached [AS139609 AS4637 AS17828] => not reached [AS17828]
-  - AS132468 Honiara (SB) -> AS147030: reached [AS139609 AS38195 AS18200 AS147030] => reached [AS38195 AS18200 AS147030]
-  - AS132468 Honiara (SB) -> AS150321: not reached [AS6939 AS174 AS17993] => not reached [AS6939 AS174]
-  - AS132468 Honiara (SB) -> AS150403: reached [AS139609 AS150403] => reached [AS150403]
-  - AS132468 Honiara (SB) -> AS151398: not reached [AS139609 AS13335] => not reached [AS13335]
-  - AS132468 Honiara (SB) -> AS152735: reached [AS6939 AS152735] => reached [AS152735]
-  - AS132468 Honiara (SB) -> AS153509: not reached [AS139609 AS45349] => not reached [AS45349]
-  - AS132468 Honiara (SB) -> AS153621: not reached [AS139609 AS4637] => not reached [-]
-  - AS132468 Honiara (SB) -> AS153781: reached [AS4637 AS17828 AS153781] => reached [AS139609 AS4637 AS17828 AS153781]
-  - AS132468 Honiara (SB) -> AS154229: not reached [AS139609 AS4648] => not reached [AS4648]
+  - AS132468 Honiara (SB) -> AS7131: reached [AS139609 AS6939 AS7131] => reached [AS6939 AS7131]
+  - AS132468 Honiara (SB) -> AS9241: not reached [AS139609 AS4648 AS9241] => not reached [AS9241]
+  - AS132468 Honiara (SB) -> AS9471: not reached [AS139609 AS4637] => not reached [AS4637]
+  - AS132468 Honiara (SB) -> AS9839: not reached [AS4637 AS6939] => not reached [AS4637 AS6939 AS7131]
+  - AS132468 Honiara (SB) -> AS10025: reached [AS3356 AS7594 AS135409 AS10025] => reached [AS139609 AS7594 AS3356 AS7594 AS135409 AS10025]
+  - AS132468 Honiara (SB) -> AS10131: reached [AS4637 AS2914 AS45177 AS10131] => not reached [AS139609 AS4637]
+  - AS132468 Honiara (SB) -> AS17480: not reached [AS38195 AS18200] => not reached [AS139609 AS38195 AS18200]
+  - AS132468 Honiara (SB) -> AS17893: reached [AS4637 AS17893] => reached [AS4637 AS174 AS17893]
+  - AS132468 Honiara (SB) -> AS18200: not reached [AS38195 AS18200] => not reached [AS139609 AS38195 AS18200]
+  - AS132468 Honiara (SB) -> AS21996: not reached [AS139609 AS4637] => not reached [AS4637]
+  - AS132468 Honiara (SB) -> AS23676: reached [AS139609 AS4637 AS23676] => reached [AS4637 AS6939 AS23676]
+  - AS132468 Honiara (SB) -> AS24390: not reached [AS139609 AS7575] => not reached [AS7575]
+  - AS132468 Honiara (SB) -> AS38009: reached [AS139609 AS6939 AS17828 AS38009] => reached [AS6939 AS17828 AS38009]
+  - AS132468 Honiara (SB) -> AS38198: not reached [AS139609 AS4637 AS1221] => not reached [AS4637 AS1221]
+  - AS132468 Honiara (SB) -> AS38227: reached [AS4637 AS132528 AS38227] => reached [AS132528 AS38227]
+  - AS132468 Honiara (SB) -> AS38442: not reached [AS38442] => not reached [AS139609 AS38442]
+  - AS132468 Honiara (SB) -> AS38875: not reached [AS139609 AS4637] => not reached [AS4637 AS139759]
+  - AS132468 Honiara (SB) -> AS45345: not reached [-] => not reached [AS139609 AS38195]
+  - AS132468 Honiara (SB) -> AS45411: reached [AS139609 AS17828 AS45411] => reached [AS4826 AS45411]
+  - AS132468 Honiara (SB) -> AS45461: reached [AS38195 AS45461] => reached [AS139609 AS38195 AS45461]
+  - AS132468 Honiara (SB) -> AS45879: not reached [AS139609 AS4637] => not reached [AS4637]
+  - AS132468 Honiara (SB) -> AS45935: reached [AS139609 AS38195 AS45935] => reached [AS38195 AS45935]
+  - AS132468 Honiara (SB) -> AS55722: reached [AS139609 AS6939 AS55722] => reached [AS6939 AS55722]
+  - AS132468 Honiara (SB) -> AS56017: not reached [AS139609 AS6939] => not reached [AS6939]
+  - AS132468 Honiara (SB) -> AS58460: reached [AS17828 AS58460] => reached [AS139609 AS17828 AS58460]
+  - AS132468 Honiara (SB) -> AS132228: reached [AS4826 AS15830 AS132228] => reached [AS139609 AS4826 AS15830 AS132228]
+  - AS132468 Honiara (SB) -> AS132254: reached [AS4826 AS15830 AS132254] => reached [AS15830 AS132254]
+  - AS132468 Honiara (SB) -> AS132486: not reached [AS139609 AS4637 AS6453 AS154100] => not reached [AS4637 AS6453 AS154100]
+  - AS132468 Honiara (SB) -> AS132786: reached [AS4637 AS58460 AS45411 AS132786] => reached [AS139609 AS4637 AS58460 AS45411 AS132786]
+  - AS132468 Honiara (SB) -> AS133383: not reached [AS38195] => not reached [AS139609 AS38195]
+  - AS132468 Honiara (SB) -> AS133897: reached [AS139609 AS4637 AS133897] => reached [AS4637 AS133897]
+  - AS132468 Honiara (SB) -> AS134405: not reached [AS139609 AS38195 AS18200] => not reached [AS38195 AS18200]
+  - AS132468 Honiara (SB) -> AS134525: not reached [AS45891] => not reached [AS139609 AS45891]
+  - AS132468 Honiara (SB) -> AS135647: not reached [-] => not reached [AS4637]
+  - AS132468 Honiara (SB) -> AS136587: not reached [AS17828] => not reached [AS139609 AS17828]
+  - AS132468 Honiara (SB) -> AS136921: not reached [AS139609 AS7575] => not reached [AS7575]
+  - AS132468 Honiara (SB) -> AS137890: reached [AS38442 AS137890] => reached [AS4637 AS38442 AS137890]
+  - AS132468 Honiara (SB) -> AS138506: reached [AS139609 AS17828 AS138506] => reached [AS17828 AS138506]
+  - AS132468 Honiara (SB) -> AS138902: reached [AS17828 AS138902] => reached [AS139609 AS17828 AS138902]
+  - AS132468 Honiara (SB) -> AS139263: not reached [AS4637] => not reached [AS139609 AS4637]
+  - AS132468 Honiara (SB) -> AS139679: not reached [AS4637 AS132528] => not reached [AS132528]
+  - AS132468 Honiara (SB) -> AS139778: not reached [AS17828] => not reached [AS139609 AS17828]
+  - AS132468 Honiara (SB) -> AS139898: not reached [AS139609 AS139898] => not reached [AS139898]
+  - AS132468 Honiara (SB) -> AS140504: not reached [AS4637 AS3605] => not reached [AS139609 AS4637]
+  - AS132468 Honiara (SB) -> AS141197: reached [AS139609 AS38195 AS141197] => reached [AS38195 AS141197]
+  - AS132468 Honiara (SB) -> AS141470: not reached [AS139609 AS4637 AS38442] => not reached [AS4637 AS38442]
+  - AS132468 Honiara (SB) -> AS141695: reached [AS45349 AS141695] => reached [AS139609 AS45349 AS141695]
+  - AS132468 Honiara (SB) -> AS142245: reached [AS45355 AS142245] => reached [AS4637 AS45355 AS142245]
+  - AS132468 Honiara (SB) -> AS147024: not reached [AS17828] => not reached [AS139609 AS4637 AS17828]
+  - AS132468 Honiara (SB) -> AS147030: reached [AS38195 AS18200 AS147030] => reached [AS139609 AS38195 AS18200 AS147030]
+  - AS132468 Honiara (SB) -> AS150349: not reached [-] => not reached [AS139609]
+  - AS132468 Honiara (SB) -> AS150403: reached [AS150403] => reached [AS139609 AS150403]
+  - AS132468 Honiara (SB) -> AS152477: not reached [AS6939] => not reached [AS135409]
+  - AS132468 Honiara (SB) -> AS152706: reached [AS4637 AS6453 AS152706] => reached [AS139609 AS4637 AS152706]
+  - AS132468 Honiara (SB) -> AS152735: reached [AS152735] => reached [AS6939 AS152735]
+  - AS132468 Honiara (SB) -> AS153781: reached [AS139609 AS4637 AS17828 AS153781] => reached [AS4637 AS17828 AS153781]
+  - AS132468 Honiara (SB) -> AS154100: not reached [AS139609 AS4637 AS6453] => not reached [AS4637 AS6453]
+  - AS132468 Honiara (SB) -> AS154229: not reached [AS4648] => not reached [-]
+  - AS132468 Honiara (SB) -> AS395400: not reached [AS4637 AS3605] => not reached [AS4637 AS395400]
 
 Faster than fibre allows (the probe or the target is not where it is labelled):
   (none)
 
 Domestic (SB -> SB): 7 traces
-  SB AS132468  Honiara        -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (1.1 ms)   AS139609(SB)
-  SB AS132468  Honiara        -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (6.1 ms)     AS45891(SB)
-  SB AS132468  Honiara        -> SB AS139277  103.140.178.1   reached 1.8 ms                       AS139277(SB)
-  SB AS132468  Honiara        -> SB AS139609  103.142.98.1    reached 0.8 ms                       AS139609(SB)
-  SB AS132468  Honiara        -> SB AS142279  103.166.98.1    reached 1.0 ms                       AS142279(SB)
-  SB AS132468  Honiara        -> SB AS150349  103.175.40.1    dark after 10.1.1.1 (0.6 ms)         -
-  SB AS132468  Honiara        -> SB AS150403  103.89.36.1     reached 1.1 ms                       AS150403(SB)
+  SB AS132468  Honiara        -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (0.8 ms)   AS139609(SB)
+  SB AS132468  Honiara        -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (6.0 ms)     AS139609(SB) AS45891(SB)
+  SB AS132468  Honiara        -> SB AS139277  103.140.178.1   reached 1.3 ms                       AS139277(SB)
+  SB AS132468  Honiara        -> SB AS139609  103.142.98.1    reached 1.0 ms                       AS139609(SB)
+  SB AS132468  Honiara        -> SB AS142279  103.166.98.1    reached 1.5 ms                       AS142279(SB)
+  SB AS132468  Honiara        -> SB AS150349  103.175.40.1    dark after 103.142.98.133 (0.6 ms)   AS139609(SB)
+  SB AS132468  Honiara        -> SB AS150403  103.89.36.1     reached 1.1 ms                       AS139609(SB) AS150403(SB)
 
 Inbound (other Pacific -> SB): 40 traces
-  GU AS152735  Dededo Village -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (273.7 ms) AS152735(GU) AS7131(MP) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
+  GU AS152735  Dededo Village -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (273.7 ms) AS152735(GU) AS7131(MP) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
   GU AS395400  Dededo Village -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (285.0 ms) AS395400(GU) AS3605(GU) AS3356 AS4637 AS139609(SB)
   NC AS45345   Noumea         -> SB AS45891   103.2.88.1      dark after 103.142.98.131 (81.5 ms)  AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.5 ms
-  NC AS45345   Noumea         -> SB AS45891   103.2.88.1      dark after 103.142.98.131 (81.3 ms)  AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.4 ms | IX MegaIX Sydney (out of region) 81.2 ms
-  PF AS9471    Papeete        -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (287.3 ms) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 287.6 ms
+  NC AS45345   Noumea         -> SB AS45891   103.2.88.1      dark after 103.142.98.131 (81.4 ms)  AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  PF AS9471    Papeete        -> SB AS45891   103.2.88.1      dark after 103.142.98.129 (285.7 ms) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 285.7 ms
   GU AS152735  Dededo Village -> SB AS132468  103.115.80.1    dark after 218.100.53.47 (273.2 ms)  AS152735(GU) AS7131(MP) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
   GU AS395400  Dededo Village -> SB AS132468  103.115.80.1    dark after 210.176.152.242 (301.4 ms) AS395400(GU) AS6360 AS11164 AS11537 AS4637
-  NC AS45345   Noumea         -> SB AS132468  103.115.80.1    dark after 103.26.69.75 (81.5 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.5 ms
-  NC AS45345   Noumea         -> SB AS132468  103.115.80.1    dark after 103.26.69.75 (81.2 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.5 ms | IX MegaIX Sydney (out of region) 81.2 ms
-  PF AS9471    Papeete        -> SB AS132468  103.115.80.1    dark after 218.100.53.47 (282.6 ms)  AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 282.6 ms
-  GU AS152735  Dededo Village -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (278.9 ms)   AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS45891(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
-  GU AS395400  Dededo Village -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (306.8 ms)   AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS45891(SB)
-  NC AS45345   Noumea         -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (87.3 ms)    AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.3 ms
-  NC AS45345   Noumea         -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (87.3 ms)    AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.6 ms
-  PF AS9471    Papeete        -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (289.4 ms)   AS6939 AS139609(SB) AS45891(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 285.3 ms
-  GU AS152735  Dededo Village -> SB AS139277  103.140.178.1   reached 273.8 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS139277(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.3 ms
-  GU AS395400  Dededo Village -> SB AS139277  103.140.178.1   reached 302.4 ms                     AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS139277(SB)
-  NC AS45345   Noumea         -> SB AS139277  103.140.178.1   reached 99.3 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS139277(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
-  NC AS45345   Noumea         -> SB AS139277  103.140.178.1   reached 82.6 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS139277(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.5 ms
-  PF AS9471    Papeete        -> SB AS139277  103.140.178.1   reached 335.9 ms                     AS6939 AS139609(SB) AS139277(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 335.2 ms
+  NC AS45345   Noumea         -> SB AS132468  103.115.80.1    dark after 103.26.69.75 (81.4 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.5 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  NC AS45345   Noumea         -> SB AS132468  103.115.80.1    dark after 103.26.69.75 (81.2 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.2 ms
+  PF AS9471    Papeete        -> SB AS132468  103.115.80.1    dark after 218.100.53.47 (302.3 ms)  AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 302.3 ms
+  GU AS152735  Dededo Village -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (276.6 ms)   AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS45891(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
+  GU AS395400  Dededo Village -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (306.2 ms)   AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS45891(SB)
+  NC AS45345   Noumea         -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (86.4 ms)    AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) | IX MegaIX Sydney (out of region) 97.3 ms | IX MegaIX Sydney (out of region) 81.5 ms
+  NC AS45345   Noumea         -> SB AS134525  202.1.171.1     dark after 202.1.191.27 (86.5 ms)    AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) | IX MegaIX Sydney (out of region) 81.9 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  PF AS9471    Papeete        -> SB AS134525  202.1.171.1     dark after 202.1.191.25 (287.3 ms)   AS6939 AS139609(SB) AS45891(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 282.3 ms
+  GU AS152735  Dededo Village -> SB AS139277  103.140.178.1   reached 273.9 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS139277(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
+  GU AS395400  Dededo Village -> SB AS139277  103.140.178.1   reached 302.2 ms                     AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS139277(SB)
+  NC AS45345   Noumea         -> SB AS139277  103.140.178.1   reached 82.1 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS139277(SB) | IX MegaIX Sydney (out of region) 82.2 ms | IX MegaIX Sydney (out of region) 81.5 ms
+  NC AS45345   Noumea         -> SB AS139277  103.140.178.1   reached 82.4 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS139277(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  PF AS9471    Papeete        -> SB AS139277  103.140.178.1   reached 286.8 ms                     AS6939 AS139609(SB) AS139277(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 287.0 ms
   GU AS152735  Dededo Village -> SB AS139609  103.142.98.1    reached 273.2 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB)
   GU AS395400  Dededo Village -> SB AS139609  103.142.98.1    reached 301.4 ms                     AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB)
-  NC AS45345   Noumea         -> SB AS139609  103.142.98.1    reached 81.5 ms                      AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.5 ms
-  NC AS45345   Noumea         -> SB AS139609  103.142.98.1    reached 81.4 ms                      AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
-  PF AS9471    Papeete        -> SB AS139609  103.142.98.1    reached 286.3 ms                     AS6939 AS139609(SB)
-  GU AS152735  Dededo Village -> SB AS142279  103.166.98.1    reached 273.6 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS142279(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
-  GU AS395400  Dededo Village -> SB AS142279  103.166.98.1    reached 303.8 ms                     AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS142279(SB)
-  NC AS45345   Noumea         -> SB AS142279  103.166.98.1    reached 81.3 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS142279(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.2 ms
-  NC AS45345   Noumea         -> SB AS142279  103.166.98.1    reached 81.7 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS142279(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
-  PF AS9471    Papeete        -> SB AS142279  103.166.98.1    reached 283.4 ms                     AS6939 AS139609(SB) AS142279(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 283.6 ms
-  GU AS152735  Dededo Village -> SB AS150349  103.175.40.1    dark after 218.100.53.47 (273.2 ms)  AS152735(GU) AS7131(MP) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
+  NC AS45345   Noumea         -> SB AS139609  103.142.98.1    reached 81.3 ms                      AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  NC AS45345   Noumea         -> SB AS139609  103.142.98.1    reached 81.5 ms                      AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 82.0 ms | IX MegaIX Sydney (out of region) 81.6 ms
+  PF AS9471    Papeete        -> SB AS139609  103.142.98.1    reached 281.0 ms                     AS6939 AS139609(SB)
+  GU AS152735  Dededo Village -> SB AS142279  103.166.98.1    reached 273.5 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS142279(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
+  GU AS395400  Dededo Village -> SB AS142279  103.166.98.1    reached 303.7 ms                     AS395400(GU) AS6360 AS11164 AS11537 AS4637 AS139609(SB) AS142279(SB)
+  NC AS45345   Noumea         -> SB AS142279  103.166.98.1    reached 81.7 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS142279(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.5 ms
+  NC AS45345   Noumea         -> SB AS142279  103.166.98.1    reached 81.4 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS142279(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  PF AS9471    Papeete        -> SB AS142279  103.166.98.1    reached 282.4 ms                     AS6939 AS139609(SB) AS142279(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 282.8 ms
+  GU AS152735  Dededo Village -> SB AS150349  103.175.40.1    dark after 218.100.53.47 (273.1 ms)  AS152735(GU) AS7131(MP) AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
   GU AS395400  Dededo Village -> SB AS150349  103.175.40.1    dark after 210.176.152.242 (285.0 ms) AS395400(GU) AS3605(GU) AS3356 AS4637
-  NC AS45345   Noumea         -> SB AS150349  103.175.40.1    dark after 103.26.69.75 (81.4 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.4 ms
-  NC AS45345   Noumea         -> SB AS150349  103.175.40.1    dark after 103.26.69.75 (81.2 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.5 ms | IX MegaIX Sydney (out of region) 81.2 ms
-  PF AS9471    Papeete        -> SB AS150349  103.175.40.1    dark after 218.100.53.47 (283.9 ms)  AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 283.9 ms
-  GU AS152735  Dededo Village -> SB AS150403  103.89.36.1     reached 264.0 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS150403(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.2 ms
-  GU AS395400  Dededo Village -> SB AS150403  103.89.36.1     reached 285.4 ms                     AS395400(GU) AS3605(GU) AS3356 AS4637 AS139609(SB) AS150403(SB)
-  NC AS45345   Noumea         -> SB AS150403  103.89.36.1     reached 81.7 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) AS150403(SB) | IX MegaIX Sydney (out of region) 81.5 ms | IX MegaIX Sydney (out of region) 81.3 ms
-  NC AS45345   Noumea         -> SB AS150403  103.89.36.1     reached 81.9 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) AS150403(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.5 ms
-  PF AS9471    Papeete        -> SB AS150403  103.89.36.1     reached 283.7 ms                     AS6939 AS139609(SB) AS150403(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 284.0 ms
+  NC AS45345   Noumea         -> SB AS150349  103.175.40.1    dark after 103.26.69.75 (81.6 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 82.0 ms | IX MegaIX Sydney (out of region) 81.6 ms
+  NC AS45345   Noumea         -> SB AS150349  103.175.40.1    dark after 103.26.69.75 (81.4 ms)    AS45345(NC) AS18200(NC) AS139609(SB) | IX MegaIX Sydney (out of region) 81.7 ms | IX MegaIX Sydney (out of region) 81.4 ms
+  PF AS9471    Papeete        -> SB AS150349  103.175.40.1    dark after 218.100.53.47 (298.6 ms)  AS6939 AS139609(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 298.6 ms
+  GU AS152735  Dededo Village -> SB AS150403  103.89.36.1     reached 264.0 ms                     AS152735(GU) AS7131(MP) AS6939 AS139609(SB) AS150403(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 273.1 ms
+  GU AS395400  Dededo Village -> SB AS150403  103.89.36.1     reached 285.2 ms                     AS395400(GU) AS3605(GU) AS3356 AS4637 AS139609(SB) AS150403(SB)
+  NC AS45345   Noumea         -> SB AS150403  103.89.36.1     reached 81.9 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) AS150403(SB) | IX MegaIX Sydney (out of region) 81.8 ms | IX MegaIX Sydney (out of region) 81.5 ms
+  NC AS45345   Noumea         -> SB AS150403  103.89.36.1     reached 81.5 ms                      AS45345(NC) AS18200(NC) AS139609(SB) AS45891(SB) AS150403(SB) | IX MegaIX Sydney (out of region) 81.6 ms | IX MegaIX Sydney (out of region) 81.3 ms
+  PF AS9471    Papeete        -> SB AS150403  103.89.36.1     reached 333.7 ms                     AS6939 AS139609(SB) AS150403(SB) | IX IX Australia Sydney (NSW-IX) (out of region) 334.3 ms
 
 Outbound (SB -> other Pacific economies): 111 traces
-  SB AS132468  Honiara        -> AS AS9751    38.101.165.1    dark after 174.127.150.87 (231.0 ms) AS4637 AS11404
-  SB AS132468  Honiara        -> AS AS23657   38.134.236.1    reached 285.5 ms                     AS139609(SB) AS4637 AS23657(AS)
-  SB AS132468  Honiara        -> CK AS10131   202.65.32.1     reached 324.2 ms                     AS4637 AS2914 AS45177 AS10131(CK)
-  SB AS132468  Honiara        -> FJ AS4638    45.112.224.1    reached 95.4 ms                      AS45349(FJ) AS4638(FJ) | IX MegaIX Sydney (out of region) 39.9 ms
-  SB AS132468  Honiara        -> FJ AS9241    113.20.64.1     dark after 202.170.33.17 (75.4 ms)   AS139609(SB) AS4648 AS9241(FJ) | IX IX Australia Sydney (NSW-IX) (out of region) 38.3 ms
-  SB AS132468  Honiara        -> FJ AS24390   144.120.0.1     dark after 202.158.204.194 (75.2 ms) AS139609(SB) AS7575 | IX IX Australia Sydney (NSW-IX) (out of region) 38.0 ms
-  SB AS132468  Honiara        -> FJ AS38442   27.123.128.1    dark after 183.81.136.212 (74.9 ms)  AS38442(FJ) | IX MegaIX Sydney (out of region) 39.3 ms
-  SB AS132468  Honiara        -> FJ AS45349   202.137.176.1   reached 88.8 ms                      AS45349(FJ) | IX MegaIX Sydney (out of region) 40.7 ms
-  SB AS132468  Honiara        -> FJ AS45355   103.1.180.1     reached 76.0 ms                      AS1221 AS45355(FJ)
-  SB AS132468  Honiara        -> FJ AS132248  103.71.204.1    reached 81.1 ms                      AS139609(SB) AS45349(FJ) AS132248(FJ) | IX MegaIX Sydney (out of region) 39.1 ms
-  SB AS132468  Honiara        -> FJ AS135647  103.137.129.1   dark after 10.1.1.1 (2.6 ms)         -
-  SB AS132468  Honiara        -> FJ AS136921  103.99.43.1     dark after 202.158.204.226 (73.9 ms) AS139609(SB) AS7575 | IX IX Australia Sydney (NSW-IX) (out of region) 38.2 ms
-  SB AS132468  Honiara        -> FJ AS137890  103.116.156.1   reached 76.3 ms                      AS38442(FJ) AS137890(FJ)
-  SB AS132468  Honiara        -> FJ AS141470  124.108.24.1    dark after 183.81.136.54 (74.6 ms)   AS139609(SB) AS4637 AS38442(FJ)
-  SB AS132468  Honiara        -> FJ AS141695  202.0.156.1     reached 73.9 ms                      AS45349(FJ) AS141695(FJ) | IX MegaIX Sydney (out of region) 39.5 ms
-  SB AS132468  Honiara        -> FJ AS142245  198.15.17.1     reached 74.8 ms                      AS45355(FJ) AS142245(FJ)
-  SB AS132468  Honiara        -> FJ AS149429  103.178.195.1   reached 82.2 ms                      AS4637 AS149429(FJ)
-  SB AS132468  Honiara        -> FJ AS153509  151.158.177.1   dark after 202.137.178.52 (88.9 ms)  AS45349(FJ) | IX MegaIX Sydney (out of region) 39.1 ms
-  SB AS132468  Honiara        -> FJ AS154229  203.55.68.1     dark after 202.50.236.22 (38.8 ms)   AS4648 | IX MegaIX Sydney (out of region) 38.9 ms
-  SB AS132468  Honiara        -> FM AS38875   119.252.120.1   dark after 202.84.141.145 (139.1 ms) AS139609(SB) AS4637
-  SB AS132468  Honiara        -> FM AS45193   103.39.252.1    reached 194.3 ms                     AS4637 AS139759(FM) AS45193(FM)
-  SB AS132468  Honiara        -> FM AS58524   119.252.126.1   reached 200.7 ms                     AS4637 AS58524(FM)
-  SB AS132468  Honiara        -> FM AS139759  119.252.112.1   reached 173.1 ms                     AS4637 AS139759(FM)
-  SB AS132468  Honiara        -> FM AS142139  103.166.208.1   reached 250.7 ms                     AS4637 AS142139(FM)
-  SB AS132468  Honiara        -> GU AS3605    101.99.128.1    reached 237.3 ms                     AS4637 AS3605(GU)
-  SB AS132468  Honiara        -> GU AS9246    103.7.100.1     dark after 202.84.140.221 (150.4 ms) AS4637
-  SB AS132468  Honiara        -> GU AS17456   103.212.24.1    reached 236.8 ms                     AS139609(SB) AS4637 AS17456(GU)
-  SB AS132468  Honiara        -> GU AS21996   103.17.113.1    dark after 202.40.149.30 (218.7 ms)  AS139609(SB) AS4637
-  SB AS132468  Honiara        -> GU AS23676   103.115.192.1   reached 239.4 ms                     AS139609(SB) AS4637 AS23676(GU)
-  SB AS132468  Honiara        -> GU AS56200   203.215.52.1    dark after 72.52.92.112 (199.2 ms)   AS6939 | IX IX Australia Sydney (NSW-IX) (out of region) 40.2 ms
-  SB AS132468  Honiara        -> GU AS152735  103.142.152.1   reached 265.2 ms                     AS152735(GU)
-  SB AS132468  Honiara        -> GU AS395400  168.123.0.1     dark after 202.128.15.74 (303.4 ms)  AS4637 AS3605(GU)
-  SB AS132468  Honiara        -> KI AS132486  103.73.80.1     dark after 202.1.22.29 (275.4 ms)    AS139609(SB) AS4637 AS6453 AS154100(KI)
-  SB AS132468  Honiara        -> KI AS134783  103.250.0.1     dark after 202.1.22.25 (282.0 ms)    AS4637 AS6453 AS154100(KI)
-  SB AS132468  Honiara        -> KI AS154100  202.1.22.1      dark after 180.87.60.178 (233.5 ms)  AS139609(SB) AS4637 AS6453
-  SB AS132468  Honiara        -> MH AS24439   103.202.148.1   dark after 180.87.60.178 (229.1 ms)  AS4637 AS6453
-  SB AS132468  Honiara        -> MP AS7131    43.247.60.1     reached 181.8 ms                     AS139609(SB) AS6939 AS7131(MP) | IX IX Australia Sydney (NSW-IX) (out of region) 42.3 ms
-  SB AS132468  Honiara        -> MP AS9839    202.88.64.1     dark after 64.71.131.186 (302.3 ms)  AS4637 AS6939
-  SB AS132468  Honiara        -> NC AS17480   103.23.52.1     dark after 202.87.128.134 (82.7 ms)  AS38195 AS18200(NC) | IX MegaIX Sydney (out of region) 39.7 ms
-  SB AS132468  Honiara        -> NC AS18200   101.101.0.1     dark after 202.87.131.38 (81.8 ms)   AS38195 AS18200(NC) | IX MegaIX Sydney (out of region) 40.7 ms
-  SB AS132468  Honiara        -> NC AS45345   103.2.184.1     dark after 10.1.1.1 (1.1 ms)         -
-  SB AS132468  Honiara        -> NC AS45461   113.20.32.1     reached 82.3 ms                      AS38195 AS45461(NC)
-  SB AS132468  Honiara        -> NC AS56055   103.17.44.1     reached 88.0 ms                      AS139609(SB) AS38195 AS18200(NC) AS56055(NC) | IX MegaIX Sydney (out of region) 42.3 ms
-  SB AS132468  Honiara        -> NC AS56089   103.24.112.1    reached 148.1 ms                     AS38195 AS56089(NC) | IX MegaIX Sydney (out of region) 41.7 ms
-  SB AS132468  Honiara        -> NC AS131248  203.20.74.1     dark after 172.30.37.46 (82.3 ms)    AS38195 | IX MegaIX Sydney (out of region) 41.7 ms
-  SB AS132468  Honiara        -> NC AS134405  103.123.232.1   dark after 202.87.128.102 (82.5 ms)  AS139609(SB) AS38195 AS18200(NC) | IX MegaIX Sydney (out of region) 42.2 ms
-  SB AS132468  Honiara        -> NC AS136402  45.114.232.1    reached 82.2 ms                      AS38195 AS136402(NC) | IX MegaIX Sydney (out of region) 42.3 ms
-  SB AS132468  Honiara        -> NC AS137243  103.105.191.1   dark after 125.63.12.158 (61.0 ms)   AS38195 | IX MegaIX Sydney (out of region) 42.0 ms
-  SB AS132468  Honiara        -> NC AS140718  103.152.32.1    dark after 125.63.12.158 (61.9 ms)   AS38195 | IX MegaIX Sydney (out of region) 42.0 ms
-  SB AS132468  Honiara        -> NC AS141197  202.0.159.1     reached 83.2 ms                      AS139609(SB) AS38195 AS141197(NC) | IX MegaIX Sydney (out of region) 43.4 ms
-  SB AS132468  Honiara        -> NC AS147030  103.173.58.1    reached 84.0 ms                      AS38195 AS18200(NC) AS147030(NC) | IX MegaIX Sydney (out of region) 41.1 ms
-  SB AS132468  Honiara        -> NR AS55722   203.98.224.1    reached 200.6 ms                     AS139609(SB) AS6939 AS55722(NR) | IX IX Australia Sydney (NSW-IX) (out of region) 39.2 ms
-  SB AS132468  Honiara        -> NR AS140504  103.20.124.1    dark after 202.128.5.115 (173.4 ms)  AS4637 AS3605(GU)
-  SB AS132468  Honiara        -> NR AS141368  203.98.226.1    dark after 203.98.228.82 (211.4 ms)  AS139609(SB) AS6939 | IX MegaIX Sydney (out of region) 40.3 ms
-  SB AS132468  Honiara        -> NR AS152706  103.36.150.1    reached 264.8 ms                     AS4637 AS6453 AS152706(NR)
-  SB AS132468  Honiara        -> NU AS10025   202.59.4.1      reached 627.7 ms                     AS3356 AS7594 AS135409 AS10025(NU) | satellite Kacific Broadband Satellites (GEO)
-  SB AS132468  Honiara        -> NU AS55885   49.156.48.1     dark after 202.84.251.62 (174.2 ms)  AS4637
-  SB AS132468  Honiara        -> PF AS9471    50.21.80.1      dark after 202.84.251.62 (173.9 ms)  AS139609(SB) AS4637
-  SB AS132468  Honiara        -> PF AS55943   103.254.232.1   dark after 202.84.251.62 (173.8 ms)  AS4637
-  SB AS132468  Honiara        -> PF AS56017   38.51.136.1     dark after 72.52.92.134 (182.4 ms)   AS139609(SB) AS6939 | IX MegaIX Sydney (out of region) 41.3 ms
-  SB AS132468  Honiara        -> PF AS138179  103.129.120.1   dark after 202.84.251.62 (173.9 ms)  AS4637
-  SB AS132468  Honiara        -> PF AS139263  103.166.70.1    dark after 202.84.251.62 (173.7 ms)  AS4637
-  SB AS132468  Honiara        -> PG AS17828   103.20.76.1     dark after 103.26.68.216 (76.6 ms)   AS17828(PG) | IX MegaIX Sydney (out of region) 76.6 ms
-  SB AS132468  Honiara        -> PG AS38009   103.15.113.1    reached 75.7 ms                      AS139609(SB) AS6939 AS17828(PG) AS38009(PG) | IX IX Australia Sydney (NSW-IX) (out of region) 40.0 ms
-  SB AS132468  Honiara        -> PG AS45411   103.153.158.1   reached 96.4 ms                      AS139609(SB) AS17828(PG) AS45411(PG) | IX MegaIX Sydney (out of region) 76.0 ms
-  SB AS132468  Honiara        -> PG AS45924   202.1.52.1      dark after 203.50.6.102 (40.0 ms)    AS4637 AS1221
-  SB AS132468  Honiara        -> PG AS55792   27.122.16.1     dark after 202.165.194.4 (75.8 ms)   AS17828(PG) | IX MegaIX Sydney (out of region) 76.8 ms
-  SB AS132468  Honiara        -> PG AS58460   14.192.72.1     reached 107.6 ms                     AS17828(PG) AS58460(PG)
-  SB AS132468  Honiara        -> PG AS63945   103.103.182.1   dark after 103.43.144.181 (75.6 ms)  AS139609(SB) AS17828(PG) AS63945(PG) | IX MegaIX Sydney (out of region) 76.9 ms
-  SB AS132468  Honiara        -> PG AS132786  103.153.108.1   reached 76.2 ms                      AS4637 AS58460(PG) AS45411(PG) AS132786(PG)
-  SB AS132468  Honiara        -> PG AS134151  103.53.176.1    reached 75.3 ms                      AS139609(SB) AS17828(PG) AS134151(PG) | IX MegaIX Sydney (out of region) 76.0 ms
-  SB AS132468  Honiara        -> PG AS134605  103.110.130.1   reached 92.9 ms                      AS17828(PG) AS134605(PG)
-  SB AS132468  Honiara        -> PG AS136239  103.110.30.1    dark after 114.31.192.39 (39.3 ms)   AS139609(SB) AS4826 | IX IX Australia Sydney (NSW-IX) (out of region) 39.4 ms
-  SB AS132468  Honiara        -> PG AS136587  103.122.73.1    dark after 202.165.205.100 (75.7 ms) AS17828(PG) | IX MegaIX Sydney (out of region) 77.2 ms
-  SB AS132468  Honiara        -> PG AS136802  103.96.134.1    reached 92.4 ms                      AS4637 AS17828(PG) AS136802(PG)
-  SB AS132468  Honiara        -> PG AS136940  103.99.174.1    reached 76.6 ms                      AS6939 AS17828(PG) AS136940(PG)
-  SB AS132468  Honiara        -> PG AS137054  160.191.118.1   reached 75.3 ms                      AS139609(SB) AS17828(PG) AS137054(PG) | IX MegaIX Sydney (out of region) 76.6 ms
-  SB AS132468  Honiara        -> PG AS138506  103.127.90.1    reached 76.3 ms                      AS139609(SB) AS17828(PG) AS138506(PG) | IX MegaIX Sydney (out of region) 76.4 ms
-  SB AS132468  Honiara        -> PG AS138902  103.136.226.1   reached 76.1 ms                      AS17828(PG) AS138902(PG)
-  SB AS132468  Honiara        -> PG AS139778  103.145.26.1    dark after 202.165.194.30 (76.0 ms)  AS17828(PG) | IX MegaIX Sydney (out of region) 76.1 ms
-  SB AS132468  Honiara        -> PG AS139898  103.25.140.1    dark after 10.215.1.1 (76.5 ms)      AS139609(SB) AS139898(PG) | IX MegaIX Sydney (out of region) 39.5 ms
-  SB AS132468  Honiara        -> PG AS140665  103.123.12.1    reached 92.0 ms                      AS139609(SB) AS4637 AS17828(PG) AS140665(PG)
-  SB AS132468  Honiara        -> PG AS142269  103.167.47.1    dark after 103.167.47.250 (77.4 ms)  AS13335 AS142269(PG)
+  SB AS132468  Honiara        -> AS AS9751    38.101.165.1    dark after 174.127.150.87 (233.1 ms) AS4637 AS11404
+  SB AS132468  Honiara        -> AS AS23657   38.134.236.1    reached 284.0 ms                     AS139609(SB) AS4637 AS23657(AS)
+  SB AS132468  Honiara        -> CK AS10131   202.65.32.1     dark after 210.176.152.234 (42.2 ms) AS139609(SB) AS4637
+  SB AS132468  Honiara        -> FJ AS4638    45.112.224.1    reached 449.8 ms                     AS45349(FJ) AS4638(FJ)
+  SB AS132468  Honiara        -> FJ AS9241    113.20.64.1     dark after 202.170.33.17 (73.6 ms)   AS9241(FJ)
+  SB AS132468  Honiara        -> FJ AS24390   144.120.0.1     dark after 202.158.204.194 (74.1 ms) AS7575
+  SB AS132468  Honiara        -> FJ AS38442   27.123.128.1    dark after 183.81.136.212 (74.5 ms)  AS139609(SB) AS38442(FJ) | IX MegaIX Sydney (out of region) 38.2 ms
+  SB AS132468  Honiara        -> FJ AS45349   202.137.176.1   reached 88.7 ms                      AS45349(FJ) | IX MegaIX Sydney (out of region) 39.9 ms
+  SB AS132468  Honiara        -> FJ AS45355   103.1.180.1     reached 76.2 ms                      AS1221 AS45355(FJ)
+  SB AS132468  Honiara        -> FJ AS132248  103.71.204.1    reached 81.4 ms                      AS139609(SB) AS45349(FJ) AS132248(FJ) | IX MegaIX Sydney (out of region) 39.0 ms
+  SB AS132468  Honiara        -> FJ AS135647  103.137.129.1   dark after 210.57.5.11 (39.7 ms)     AS4637
+  SB AS132468  Honiara        -> FJ AS136921  103.99.43.1     dark after 202.158.204.226 (74.1 ms) AS7575
+  SB AS132468  Honiara        -> FJ AS137890  103.116.156.1   reached 75.6 ms                      AS4637 AS38442(FJ) AS137890(FJ)
+  SB AS132468  Honiara        -> FJ AS141470  124.108.24.1    dark after 27.123.187.46 (77.2 ms)   AS4637 AS38442(FJ)
+  SB AS132468  Honiara        -> FJ AS141695  202.0.156.1     reached 74.4 ms                      AS139609(SB) AS45349(FJ) AS141695(FJ) | IX MegaIX Sydney (out of region) 39.2 ms
+  SB AS132468  Honiara        -> FJ AS142245  198.15.17.1     reached 74.7 ms                      AS4637 AS45355(FJ) AS142245(FJ)
+  SB AS132468  Honiara        -> FJ AS149429  103.178.195.1   reached 82.0 ms                      AS4637 AS149429(FJ)
+  SB AS132468  Honiara        -> FJ AS153509  151.158.177.1   dark after 202.137.178.52 (89.2 ms)  AS45349(FJ) | IX MegaIX Sydney (out of region) 38.9 ms
+  SB AS132468  Honiara        -> FJ AS154229  203.55.68.1     dark after 202.50.236.22 (39.1 ms)   -
+  SB AS132468  Honiara        -> FM AS38875   119.252.120.1   dark after 119.252.112.143 (179.9 ms) AS4637 AS139759(FM)
+  SB AS132468  Honiara        -> FM AS45193   103.39.252.1    reached 194.1 ms                     AS4637 AS139759(FM) AS45193(FM)
+  SB AS132468  Honiara        -> FM AS58524   119.252.126.1   reached 200.5 ms                     AS4637 AS58524(FM)
+  SB AS132468  Honiara        -> FM AS139759  119.252.112.1   reached 172.8 ms                     AS4637 AS139759(FM)
+  SB AS132468  Honiara        -> FM AS142139  103.166.208.1   reached 250.5 ms                     AS4637 AS142139(FM)
+  SB AS132468  Honiara        -> GU AS3605    101.99.128.1    reached 235.3 ms                     AS4637 AS3605(GU)
+  SB AS132468  Honiara        -> GU AS9246    103.7.100.1     dark after 202.84.140.221 (151.2 ms) AS4637
+  SB AS132468  Honiara        -> GU AS17456   103.212.24.1    reached 236.7 ms                     AS139609(SB) AS4637 AS17456(GU)
+  SB AS132468  Honiara        -> GU AS21996   103.17.113.1    dark after 202.40.149.30 (219.5 ms)  AS4637
+  SB AS132468  Honiara        -> GU AS23676   103.115.192.1   reached 239.4 ms                     AS4637 AS6939 AS23676(GU)
+  SB AS132468  Honiara        -> GU AS56200   203.215.52.1    dark after 184.105.64.254 (200.7 ms) AS6939
+  SB AS132468  Honiara        -> GU AS152735  103.142.152.1   reached 265.0 ms                     AS6939 AS152735(GU)
+  SB AS132468  Honiara        -> GU AS395400  168.123.0.1     dark after 168.123.136.3 (302.0 ms)  AS4637 AS395400(GU)
+  SB AS132468  Honiara        -> KI AS132486  103.73.80.1     dark after 202.1.22.29 (273.1 ms)    AS4637 AS6453 AS154100(KI)
+  SB AS132468  Honiara        -> KI AS134783  103.250.0.1     dark after 202.1.22.25 (279.2 ms)    AS4637 AS6453 AS154100(KI)
+  SB AS132468  Honiara        -> KI AS154100  202.1.22.1      dark after 180.87.60.189 (274.5 ms)  AS4637 AS6453
+  SB AS132468  Honiara        -> MH AS24439   103.202.148.1   dark after 180.87.60.178 (229.9 ms)  AS4637 AS6453
+  SB AS132468  Honiara        -> MP AS7131    43.247.60.1     reached 271.5 ms                     AS6939 AS7131(MP)
+  SB AS132468  Honiara        -> MP AS9839    202.88.64.1     dark after 103.57.233.0 (2229.1 ms)  AS4637 AS6939 AS7131(MP)
+  SB AS132468  Honiara        -> NC AS17480   103.23.52.1     dark after 202.87.128.134 (82.2 ms)  AS139609(SB) AS38195 AS18200(NC) | IX MegaIX Sydney (out of region) 40.6 ms
+  SB AS132468  Honiara        -> NC AS18200   101.101.0.1     dark after 202.87.131.38 (81.9 ms)   AS139609(SB) AS38195 AS18200(NC) | IX MegaIX Sydney (out of region) 39.9 ms
+  SB AS132468  Honiara        -> NC AS45345   103.2.184.1     dark after 103.26.68.62 (40.3 ms)    AS139609(SB) AS38195 | IX MegaIX Sydney (out of region) 40.3 ms
+  SB AS132468  Honiara        -> NC AS45461   113.20.32.1     reached 82.7 ms                      AS139609(SB) AS38195 AS45461(NC) | IX MegaIX Sydney (out of region) 40.2 ms
+  SB AS132468  Honiara        -> NC AS56055   103.17.44.1     reached 85.7 ms                      AS139609(SB) AS38195 AS18200(NC) AS56055(NC) | IX MegaIX Sydney (out of region) 41.2 ms
+  SB AS132468  Honiara        -> NC AS56089   103.24.112.1    reached 83.8 ms                      AS38195 AS56089(NC) | IX MegaIX Sydney (out of region) 41.3 ms
+  SB AS132468  Honiara        -> NC AS131248  203.20.74.1     dark after 172.30.37.46 (82.4 ms)    AS38195 | IX MegaIX Sydney (out of region) 41.9 ms
+  SB AS132468  Honiara        -> NC AS134405  103.123.232.1   dark after 202.87.128.102 (82.4 ms)  AS38195 AS18200(NC)
+  SB AS132468  Honiara        -> NC AS136402  45.114.232.1    reached 81.8 ms                      AS38195 AS136402(NC) | IX MegaIX Sydney (out of region) 41.0 ms
+  SB AS132468  Honiara        -> NC AS137243  103.105.191.1   dark after 125.63.12.158 (61.5 ms)   AS38195
+  SB AS132468  Honiara        -> NC AS140718  103.152.32.1    dark after 125.63.12.158 (61.1 ms)   AS38195
+  SB AS132468  Honiara        -> NC AS141197  202.0.159.1     reached 84.3 ms                      AS38195 AS141197(NC)
+  SB AS132468  Honiara        -> NC AS147030  103.173.58.1    reached 83.9 ms                      AS139609(SB) AS38195 AS18200(NC) AS147030(NC) | IX MegaIX Sydney (out of region) 41.6 ms
+  SB AS132468  Honiara        -> NR AS55722   203.98.224.1    reached 200.7 ms                     AS6939 AS55722(NR)
+  SB AS132468  Honiara        -> NR AS140504  103.20.124.1    dark after 202.84.141.145 (137.3 ms) AS139609(SB) AS4637
+  SB AS132468  Honiara        -> NR AS141368  203.98.226.1    dark after 203.98.228.82 (211.9 ms)  AS139609(SB) AS6939 | IX MegaIX Sydney (out of region) 40.6 ms
+  SB AS132468  Honiara        -> NR AS152706  103.36.150.1    reached 264.4 ms                     AS139609(SB) AS4637 AS152706(NR)
+  SB AS132468  Honiara        -> NU AS10025   202.59.4.1      reached 623.1 ms                     AS139609(SB) AS7594 AS3356 AS7594 AS135409 AS10025(NU) | IX IX Australia Sydney (NSW-IX) (out of region) 38.5 ms | satellite Kacific Broadband Satellites (GEO)
+  SB AS132468  Honiara        -> NU AS55885   49.156.48.1     dark after 202.84.251.62 (174.3 ms)  AS4637
+  SB AS132468  Honiara        -> PF AS9471    50.21.80.1      dark after 202.84.251.62 (173.9 ms)  AS4637
+  SB AS132468  Honiara        -> PF AS55943   103.254.232.1   dark after 202.84.251.62 (174.3 ms)  AS4637
+  SB AS132468  Honiara        -> PF AS56017   38.51.136.1     dark after 72.52.92.134 (182.5 ms)   AS6939 | IX MegaIX Sydney (out of region) 40.7 ms
+  SB AS132468  Honiara        -> PF AS138179  103.129.120.1   dark after 202.84.251.62 (174.0 ms)  AS4637
+  SB AS132468  Honiara        -> PF AS139263  103.166.70.1    dark after 202.84.251.62 (173.9 ms)  AS139609(SB) AS4637
+  SB AS132468  Honiara        -> PG AS17828   103.20.76.1     dark after 103.26.68.216 (76.1 ms)   AS17828(PG) | IX MegaIX Sydney (out of region) 76.1 ms
+  SB AS132468  Honiara        -> PG AS38009   103.15.113.1    reached 75.7 ms                      AS6939 AS17828(PG) AS38009(PG)
+  SB AS132468  Honiara        -> PG AS45411   103.153.158.1   reached 95.2 ms                      AS4826 AS45411(PG)
+  SB AS132468  Honiara        -> PG AS55792   27.122.16.1     dark after 202.165.194.4 (75.8 ms)   AS17828(PG) | IX MegaIX Sydney (out of region) 76.0 ms
+  SB AS132468  Honiara        -> PG AS58460   14.192.72.1     reached 105.4 ms                     AS139609(SB) AS17828(PG) AS58460(PG) | IX MegaIX Sydney (out of region) 76.3 ms
+  SB AS132468  Honiara        -> PG AS63945   103.103.182.1   dark after 103.43.144.181 (75.9 ms)  AS139609(SB) AS17828(PG) AS63945(PG) | IX MegaIX Sydney (out of region) 76.0 ms
+  SB AS132468  Honiara        -> PG AS132786  103.153.108.1   reached 76.2 ms                      AS139609(SB) AS4637 AS58460(PG) AS45411(PG) AS132786(PG)
+  SB AS132468  Honiara        -> PG AS134151  103.53.176.1    reached 75.1 ms                      AS139609(SB) AS17828(PG) AS134151(PG) | IX MegaIX Sydney (out of region) 75.7 ms
+  SB AS132468  Honiara        -> PG AS134605  103.110.130.1   reached 91.6 ms                      AS17828(PG) AS134605(PG)
+  SB AS132468  Honiara        -> PG AS136239  103.110.30.1    dark after 114.31.192.39 (39.1 ms)   AS139609(SB) AS4826 | IX IX Australia Sydney (NSW-IX) (out of region) 38.9 ms
+  SB AS132468  Honiara        -> PG AS136587  103.122.73.1    dark after 202.165.205.100 (76.1 ms) AS139609(SB) AS17828(PG) | IX MegaIX Sydney (out of region) 78.2 ms
+  SB AS132468  Honiara        -> PG AS136802  103.96.134.1    reached 91.3 ms                      AS4637 AS17828(PG) AS136802(PG)
+  SB AS132468  Honiara        -> PG AS136940  103.99.174.1    reached 77.3 ms                      AS6939 AS17828(PG) AS136940(PG)
+  SB AS132468  Honiara        -> PG AS137054  160.191.118.1   reached 75.3 ms                      AS139609(SB) AS17828(PG) AS137054(PG) | IX MegaIX Sydney (out of region) 77.7 ms
+  SB AS132468  Honiara        -> PG AS138506  103.127.90.1    reached 75.7 ms                      AS17828(PG) AS138506(PG) | IX MegaIX Sydney (out of region) 76.1 ms
+  SB AS132468  Honiara        -> PG AS138902  103.136.226.1   reached 76.1 ms                      AS139609(SB) AS17828(PG) AS138902(PG) | IX MegaIX Sydney (out of region) 76.1 ms
+  SB AS132468  Honiara        -> PG AS139778  103.145.26.1    dark after 202.165.194.30 (75.6 ms)  AS139609(SB) AS17828(PG) | IX MegaIX Sydney (out of region) 75.8 ms
+  SB AS132468  Honiara        -> PG AS139898  103.25.140.1    dark after 10.215.1.1 (76.6 ms)      AS139898(PG) | IX MegaIX Sydney (out of region) 39.2 ms
+  SB AS132468  Honiara        -> PG AS140665  103.123.12.1    reached 91.9 ms                      AS139609(SB) AS4637 AS17828(PG) AS140665(PG)
+  SB AS132468  Honiara        -> PG AS142269  103.167.47.1    dark after 103.167.47.250 (76.9 ms)  AS13335 AS142269(PG) | IX IX Australia Sydney (NSW-IX) (out of region) 38.3 ms
   SB AS132468  Honiara        -> PG AS146949  103.172.16.1    reached 76.9 ms                      AS4637 AS146949(PG)
-  SB AS132468  Honiara        -> PG AS147024  103.173.32.1    dark after 202.165.192.220 (91.4 ms) AS17828(PG)
-  SB AS132468  Honiara        -> PG AS151398  103.215.92.1    dark after 162.158.168.8 (39.8 ms)   AS13335 | IX IX Australia Sydney (NSW-IX) (out of region) 40.0 ms
-  SB AS132468  Honiara        -> PG AS152477  103.213.10.1    dark after 72.52.92.112 (133.0 ms)   AS6939 | IX IX Australia Sydney (NSW-IX) (out of region) 41.2 ms
-  SB AS132468  Honiara        -> PG AS153621  103.77.24.1     dark after 10.1.1.1 (1.6 ms)         -
-  SB AS132468  Honiara        -> PG AS153781  163.227.43.1    reached 92.2 ms                      AS139609(SB) AS4637 AS17828(PG) AS153781(PG)
-  SB AS132468  Honiara        -> PW AS17893   103.159.28.1    reached 306.1 ms                     AS4637 AS17893(PW)
-  SB AS132468  Honiara        -> PW AS58932   103.30.248.1    reached 253.8 ms                     AS4637 AS58932(PW)
-  SB AS132468  Honiara        -> PW AS133897  103.251.132.1   reached 253.9 ms                     AS139609(SB) AS4637 AS133897(PW)
-  SB AS132468  Honiara        -> TO AS38198   202.43.12.1     dark after 203.50.13.93 (39.7 ms)    AS139609(SB) AS4637 AS1221
-  SB AS132468  Honiara        -> TO AS38201   103.239.160.1   dark after 184.104.192.114 (199.5 ms) AS139609(SB) AS6939 | IX MegaIX Sydney (out of region) 40.7 ms
-  SB AS132468  Honiara        -> TO AS132579  103.245.160.1   dark after 103.245.160.22 (370.5 ms) AS4637 AS174 AS132579(TO)
-  SB AS132468  Honiara        -> TO AS132831  103.124.187.1   dark after 218.100.52.217 (39.8 ms)  AS139609(SB) AS135069 | IX IX Australia Sydney (NSW-IX) (out of region) 39.8 ms
-  SB AS132468  Honiara        -> VU AS9249    103.100.10.1    dark after 183.81.137.2 (89.8 ms)    AS38442(FJ) | IX MegaIX Sydney (out of region) 38.5 ms
-  SB AS132468  Honiara        -> VU AS45495   202.4.251.1     dark after 51.162.232.135 (38.8 ms)  AS4826
-  SB AS132468  Honiara        -> VU AS45935   103.36.144.1    reached 99.2 ms                      AS139609(SB) AS38195 AS45935(VU) | IX MegaIX Sydney (out of region) 42.3 ms
-  SB AS132468  Honiara        -> VU AS132228  103.226.23.1    reached 86.6 ms                      AS4826 AS15830 AS132228(VU)
-  SB AS132468  Honiara        -> VU AS132254  103.72.90.1     reached 87.4 ms                      AS4826 AS15830 AS132254(VU)
-  SB AS132468  Honiara        -> VU AS132429  103.20.232.1    dark after 203.50.6.117 (40.3 ms)    AS139609(SB) AS4637 AS1221
-  SB AS132468  Honiara        -> VU AS132797  103.25.229.1    reached 86.7 ms                      AS38195 AS132797(VU) | IX MegaIX Sydney (out of region) 41.0 ms
-  SB AS132468  Honiara        -> VU AS133383  103.226.22.1    dark after 27.122.122.129 (39.2 ms)  AS38195 | IX MegaIX Sydney (out of region) 42.8 ms
-  SB AS132468  Honiara        -> WF AS45879   103.235.110.1   dark after 202.40.149.30 (219.4 ms)  AS139609(SB) AS4637
-  SB AS132468  Honiara        -> WS AS17993   110.5.112.1     reached 233.6 ms                     AS139609(SB) AS4648 AS17993(WS) | IX IX Australia Sydney (NSW-IX) (out of region) 38.7 ms
-  SB AS132468  Honiara        -> WS AS38227   123.176.72.1    reached 88.1 ms                      AS4637 AS132528 AS38227(WS)
-  SB AS132468  Honiara        -> WS AS38800   103.131.62.1    reached 88.1 ms                      AS4637 AS132528 AS38800(WS)
-  SB AS132468  Honiara        -> WS AS139679  103.143.149.1   dark after 10.173.0.33 (89.2 ms)     AS4637 AS132528
-  SB AS132468  Honiara        -> WS AS150321  103.55.178.1    dark after 154.18.97.50 (364.1 ms)   AS6939 AS174
-  SB AS132468  Honiara        -> WS AS153053  160.25.96.1     reached 79.6 ms                      AS56030 AS153053(WS)
+  SB AS132468  Honiara        -> PG AS147024  103.173.32.1    dark after 202.165.192.220 (91.4 ms) AS139609(SB) AS4637 AS17828(PG)
+  SB AS132468  Honiara        -> PG AS151398  103.215.92.1    dark after 172.69.60.120 (38.7 ms)   AS13335
+  SB AS132468  Honiara        -> PG AS152477  103.213.10.1    dark after 103.103.62.19 (154.6 ms)  AS135409 | satellite Kacific Broadband Satellites (GEO)
+  SB AS132468  Honiara        -> PG AS153621  103.77.24.1     dark after 10.1.1.1 (0.6 ms)         -
+  SB AS132468  Honiara        -> PG AS153781  163.227.43.1    reached 91.4 ms                      AS4637 AS17828(PG) AS153781(PG)
+  SB AS132468  Honiara        -> PW AS17893   103.159.28.1    reached 306.0 ms                     AS4637 AS174 AS17893(PW)
+  SB AS132468  Honiara        -> PW AS58932   103.30.248.1    reached 253.7 ms                     AS4637 AS58932(PW)
+  SB AS132468  Honiara        -> PW AS133897  103.251.132.1   reached 254.7 ms                     AS4637 AS133897(PW)
+  SB AS132468  Honiara        -> TO AS38198   202.43.12.1     dark after 203.50.13.93 (41.4 ms)    AS4637 AS1221
+  SB AS132468  Honiara        -> TO AS38201   103.239.160.1   dark after 184.104.192.114 (200.0 ms) AS139609(SB) AS6939 | IX MegaIX Sydney (out of region) 40.6 ms
+  SB AS132468  Honiara        -> TO AS132579  103.245.160.1   dark after 103.245.160.22 (370.3 ms) AS4637 AS174 AS132579(TO)
+  SB AS132468  Honiara        -> TO AS132831  103.124.187.1   dark after 218.100.52.217 (38.8 ms)  AS139609(SB) AS135069 | IX IX Australia Sydney (NSW-IX) (out of region) 38.8 ms
+  SB AS132468  Honiara        -> TV AS23917   202.2.104.1     dark after 202.170.41.134 (74.4 ms)  AS139609(SB) AS4648 AS9241(FJ) | IX IX Australia Sydney (NSW-IX) (out of region) 38.0 ms
+  SB AS132468  Honiara        -> VU AS9249    103.100.10.1    dark after 183.81.137.2 (87.9 ms)    AS38442(FJ) | IX MegaIX Sydney (out of region) 38.5 ms
+  SB AS132468  Honiara        -> VU AS45495   202.4.251.1     dark after 51.162.232.135 (39.2 ms)  AS4826
+  SB AS132468  Honiara        -> VU AS45935   103.36.144.1    reached 94.8 ms                      AS38195 AS45935(VU)
+  SB AS132468  Honiara        -> VU AS132228  103.226.23.1    reached 87.1 ms                      AS139609(SB) AS4826 AS15830 AS132228(VU) | IX IX Australia Sydney (NSW-IX) (out of region) 38.9 ms
+  SB AS132468  Honiara        -> VU AS132254  103.72.90.1     reached 86.6 ms                      AS15830 AS132254(VU)
+  SB AS132468  Honiara        -> VU AS132429  103.20.232.1    dark after 203.50.6.117 (40.5 ms)    AS139609(SB) AS4637 AS1221
+  SB AS132468  Honiara        -> VU AS132797  103.25.229.1    reached 86.9 ms                      AS38195 AS132797(VU)
+  SB AS132468  Honiara        -> VU AS133383  103.226.22.1    dark after 27.122.122.129 (38.8 ms)  AS139609(SB) AS38195 | IX MegaIX Sydney (out of region) 40.5 ms
+  SB AS132468  Honiara        -> WF AS45879   103.235.110.1   dark after 202.40.149.30 (219.7 ms)  AS4637
+  SB AS132468  Honiara        -> WS AS17993   110.5.112.1     reached 236.3 ms                     AS139609(SB) AS4648 AS17993(WS) | IX IX Australia Sydney (NSW-IX) (out of region) 38.2 ms
+  SB AS132468  Honiara        -> WS AS38227   123.176.72.1    reached 87.9 ms                      AS132528 AS38227(WS)
+  SB AS132468  Honiara        -> WS AS38800   103.131.62.1    reached 88.3 ms                      AS4637 AS132528 AS38800(WS)
+  SB AS132468  Honiara        -> WS AS139679  103.143.149.1   dark after 10.173.0.33 (89.2 ms)     AS132528
+  SB AS132468  Honiara        -> WS AS150321  103.55.178.1    dark after 154.18.97.50 (364.3 ms)   AS6939 AS174
+  SB AS132468  Honiara        -> WS AS153053  160.25.96.1     reached 79.9 ms                      AS56030 AS153053(WS) | IX IX Australia Sydney (NSW-IX) (out of region) 39.1 ms
 
-Globalping measurement IDs (public, kept about six months): 2Is1ehD7B7sQzZVsr00021Z0f, 2u3855xP5rnfNP6iO00021Z0f, 2s0EZcTuo2E0dy4nD00021Z0f, 2aLYJahBpOsIyUi4s00021Z0f, 21QpsjkngjGAbRZM400021Z0f, 2v6qHMNbM1HRQx5hO00021Z0f, 2Vb5WyDVDtXVq6t4400021Z0f, 2SilxEYSGY5wqmtBn00021Z0f, 22pwjgwnBQr8RZQ0900021Z0f, 2t17oXRoYqNjwuAUj00021Z0f, 23CYhiT1YShCo7iuU00021Z0f, 2PqAiPAysMvwChMNV00021Z0f, 2yV3JSiuJ6cwYLc7T00021Z0f, 203slKmetjLdgSwfU00021Z0f, 2bCV2ZfTOOyj4McVa00021Z0f, 2jBDd4vZaTsrTDMEU00021Z0f, 2fh4uHLAQXGx32Fq700021Z0f, 2CHKMIJMR2V8KMqhX00021Z0f, 2jfc2HT9uA374otI900021Z0f, 2UHwkQ0WZJI0qmpNP00021Z0f, 2HuGgxnvPbkDmOS5o00021Z0f, 2aRu4dmRT2yaHLClI00021Z0f, 2yc9UJmhv5hasATbz00021Z0f, 2TmpdQCDQ4PHNMlo600021Z0f, 2XaWQuPKRBDTgnmLF00021Z0f, 2HD6O6KirD6owyXSb00021Z0f, 2n0JmWLx8Ed2Lw9sq00021Z0f, 2Hu2wFbAYG5l9oSKi00021Z0f, 2RMwd58yYWtXD7ZBQ00021Z0f, 2RQzS5Q73WkO1wZOT00021Z0f, 2Fx8neSybu4a1PVMP00021Z0f, 2e13RjHC2GTyWQecS00021Z0f, 2bAh5VCRNddwuF4Dh00021Z0f, 2ooaTsMR1ZnUzPYXy00021Z0f, 2l6av24menMkCslMM00021Z0f, 2WKpZdlZIZLesrhuQ00021Z0f, 2kU8akAN9OEaPGGdH00021Z0f, 2W2H0zU1doAUB1MUz00021Z0f, 2tXk3yoyqvBvgwXlP00021Z0f, 2W7J1L568khLHbVRr00021Z0f, 2jr1L0qSMsLQWWR9200021Z0f, 2wcM5Vvdq3NUrxG0V00021Z0f, 2lHHSEWsVFJ8lRVDP00021Z0f, 2TJcR1bnIpq9KiXfy00021Z0f, 21lGN38nIZFcGfW9600021Z0f, 2xKL0TX2l8PWErxTe00021Z0f, 2PVawMIWJOb8BjDPH00021Z0f, 2K5MO0tEDPwHD4xzc00021Z0f, 2atZoO25GShADqvMJ00021Z0g, 2GhhKbFyNtLfbQRCl00021Z0g, 2LiE3Xm3B79BsZLtD00021Z0g, 2sXiepLzmdatLJn2c00021Z0g, 2gbhJ8qGaFs2fl0qo00021Z0g, 2CxZsM7qxucUFEzfM00021Z0g, 2oMrNF4r1E7YJm3rf00021Z0g, 2FZZ6yaRAEtInkl7000021Z0g, 2Xx8dVIiVgVycHVfq00021Z0g, 2yceNo9k0QfkikmkD00021Z0g, 2yLkgjaZTRwHsJqPV00021Z0g, 2Ce0CgMAPBKrPcp4200021Z0g, 2TjH99cJ6nPUsYiYl00021Z0g, 2y2tIY3BMVF3TbKh500021Z0g, 2phgizn65CCS7jTBd00021Z0g, 2afvmrx0wQC9WG3Aj00021Z0g, 2ZUZZOMRz2QQ8efvc00021Z0g, 2WWdprlEOsvelg65a00021Z0g, 2SpvrMt3q0zId9Uvz00021Z0g, 2U6C66pp7enbPlMrt00021Z0g, 29pOtYxHMOgXH7eIc00021Z0g, 2W6qO0v4gV5KOMMkf00021Z0g, 2NjabEzcEqkePLpug00021Z0g, 2JlVFqW5CnqVwDzS400021Z0g, 2usuilngrDbVUT1EE00021Z0g, 2WJW2kJnP7kbfM0pR00021Z0g, 2Q1MdMMihhk74l4Uq00021Z0g, 2E3OivIlKdvfvThW800021Z0g, 2gwU7bhDnMYV8riun00021Z0g, 2Ko2IbYJY5KmDcoQq00021Z0g, 2P16BwNymaqrDt8Ov00021Z0g, 2w3I6aMbqZEQ34l3R00021Z0g, 24VrVbdM5DKxLqdy600021Z0g, 2WNQgUXjH4cnnl7jE00021Z0g, 2mTBzC6i0m6HGJ9yY00021Z0g, 2yibuofXJl6vrCj9100021Z0g, 28M6TqWttuHjjL0pA00021Z0g, 2AjOfMNpfZsmlEzJn00021Z0g, 2lB4h458StHB3iKgi00021Z0g, 2nZZ12WhJwCg8OKKq00021Z0g, 25XkUTtdOL5VW56Q400021Z0g, 2hcOIQGmhbdB1ZdgO00021Z0g, 2mCMWc7E64FaNeTjQ00021Z0g, 2DDB1PrykX9l0T7qf00021Z0g, 2HOqDhWkuSeCL4H8C00021Z0g, 23P86WoXdF19Oo2vl00021Z0g, 29SExNzKHZ4X5DrdC00021Z0g, 2O0Swt9lUl1VdmKoq00021Z0g, 2RplwAn4Kvwpg45x600021Z0g, 2Mvp5tfq7Q7nzQzdF00021Z0g, 2FkyuYhI17hAMKRp100021Z0g, 2musJ88za2CMsgG1400021Z0g, 2DdAjvhpAFYGvyGuk00021Z0g, 2N3UTln3hh7QaurDx00021Z0g, 2sGkbOXpMzhgJE5mc00021Z0g, 2P8foxm9MRKRMmkt300021Z0g, 2Xq7HWshhuT3AxtJ400021Z0g, 2kNJgRoznRC9dGNKA00021Z0g, 24c6XIGqtfvtMtPuP00021Z0g, 2h2CzAGEPTTCOQMcW00021Z0g, 2g04UFN3RBLf4myq500021Z0g, 2Y7BlEwNNlVIwFUnC00021Z0g, 2A2m4E01ok74uxGpI00021Z0g, 2t26vMFnCkvICvh4z00021Z0g, 21ZW1BXcFNDxQR3wX00021Z0g, 25QQ1URuRGdLyGYLU00021Z0g, 2TaUlbtM5f8OOnIFK00021Z0g, 2kbJWaXyL4EsqRDYR00021Z0g, 2c4sJJQCxcXs7LiAD00021Z0g, 2rjeIGdGpxaJsYocf00021Z0g, 2RjCcxXS2OdIRVRi800021Z0g
+Globalping measurement IDs (public, kept about six months): 2mzVjDcOCWWSk9g1A00021bdG, 2g73ZtvxVFNmEAaEv00021bdG, 2Gx6mAJx9UwRm9Y7v00021bdG, 224w2pjdnxo0NmVai00021bdG, 2oj4x0N3L6QG7XJhl00021bdG, 2q7SpmZGcXNEDxeoF00021bdG, 2SGu54h9wO0AJhVR800021bdG, 2FK1Tki9PLHw8mWeJ00021bdG, 2UcwHmK6CSWMenX9I00021bdG, 2WOF1buC85KTNMm8a00021bdG, 25LH6ZR8cg04ATYd800021bdG, 2SLikxmyeWnTgdBqR00021bdG, 2l8u5sec005AyWI3R00021bdG, 2yJhqSw74NPXUm8e600021bdG, 28rJrYlmmoM1Wlemg00021bdG, 2Ey5bx8QYUDKJSbYl00021bdG, 2Q18JSp1qY2qrBhiK00021bdG, 2D0hjN36utTtVZkWh00021bdG, 20jjgxqRZBur00ihr00021bdG, 2j2qK8qgykUnSnTsD00021bdG, 2byVrWs5wETk47pQx00021bdG, 2obE93BhLTosXf0qJ00021bdG, 2b1y5LELUfkL6088300021bdG, 2nJDVHsvaJW5wbPhx00021bdG, 23Dy0xqqlSuHk8FOE00021bdG, 2SbxK0kbXWEO6dPWA00021bdG, 2X3LDI6uLHJkHE48V00021bdG, 2nBvYfJsAK5hRiv5b00021bdG, 2JnMcmERSo1oWgy7l00021bdG, 244U6t3AMwJOXTvZd00021bdG, 2nD034NqUTUAS93MR00021bdG, 2Bqbn7Dv31Hr5p0jY00021bdG, 2q0IICT2KJnTybIWL00021bdG, 2wwdF90TiCjYLizha00021bdG, 2eGbTFkY9p5oOrPez00021bdG, 2dQav6hYAxDMDNSfu00021bdG, 2jURuAw603soZHvCv00021bdG, 25SBf3ZsASUyhnGLD00021bdG, 2acEGFaC7JuB7DIuY00021bdG, 20mi572tvDGAiBYrz00021bdG, 20LO1WoECrAaY7vec00021bdG, 2Dfz5ZmtgMxBy51Cp00021bdG, 2edlikHrqL38pkKy200021bdG, 2sQTYqGNGguaD3NmK00021bdG, 2Pz3ALwDzqfmcy88A00021bdG, 22Ndv1Wd8hMB7Rpo800021bdG, 2HY3GlsThIZSiJb7100021bdG, 2yXLrtqaSc2jo0cK000021bdG, 2RujQ281wKj3UK2Ax00021bdG, 2Lw8a4JJcpj6JG5FB00021bdG, 2x5d34b98tBcmUYbQ00021bdG, 21y7bvLbMQmQmBMx000021bdG, 2DaQJDtrZiayVPZLT00021bdG, 25E56aLKIxHDRIgJ900021bdG, 29wLIOANJyKrYnknX00021bdG, 25OHIb12gLpazVq5i00021bdG, 20NiIgQ4MhM6Wguws00021bdG, 2MESDeoRdzeUjvsBd00021bdG, 2hT0QfA9ZJNM48XQN00021bdG, 2vRiclCeIPp6nX0UJ00021bdG, 2BGlgBJRsziD76JUu00021bdG, 2C2NGGAmjiMg1azOV00021bdG, 2pDdApEW23TZPkknO00021bdG, 2Blwgwb6z1vwrO7cr00021bdG, 2HWBVpJCJ3W7blpO000021bdG, 2vFg9Eb4dV0g4tbC300021bdH, 2sb3lGx26MnDuWuIl00021bdH, 2etE8atgYeMrEGBG600021bdH, 23BjErRrDQPxRRAnS00021bdH, 2A1vk6bgT8FYFhn6100021bdH, 2kDfMmuBBoJPvHg4z00021bdH, 21axEWDiI5fF6p4n300021bdH, 2H2879CW4EF88ko4700021bdH, 2c2H1ZKGyYMGpHJQH00021bdH, 2YXwLBJQSP0vIPYKR00021bdH, 23G1tGzr0Kkall2TN00021bdH, 2444GWIgO5ZwN7eyJ00021bdH, 2nKpfPMz6ZmZ0XXik00021bdH, 2BEUChwI16ZebBMkC00021bdH, 2luo6UElQUs8DygcM00021bdH, 2KcjO1iH33HiMM76a00021bdH, 2A0eD5ya7embjmJLu00021bdH, 22LuASDq0zwNRAPKO00021bdH, 2CjbqnLd1QXv27xk600021bdH, 2C2Ph0DUs5yTJpNKp00021bdH, 2rOcM1MvisIujkdff00021bdH, 2yYyNsPzfUqa4qso200021bdH, 2yVtPR0M6mIREb67B00021bdH, 2aGj4gGggeM0QGxPV00021bdH, 2Brei7zXYBw22h1Bq00021bdH, 2THIsvzoF1rFP0puB00021bdH, 2ksEgeMoknfTMYcGu00021bdH, 2WvFwRlFhDBNWQBCS00021bdH, 2W4Ujph0lULpbgdRc00021bdH, 2L7MIohXahIdYvfDU00021bdH, 2ygdKXNlzLxIfkDFv00021bdH, 2aYFHyZXy0DOYyFNh00021bdH, 2xYbAvlmT4ZpSEUty00021bdH, 2sq4h2fMcn4qNPVnT00021bdH, 2tpBTi8svQOvufslN00021bdH, 2ilZBe6F3EdnJHHAE00021bdH, 271sDjkjmTOFs4PRm00021bdH, 2kMOTrn4F9SBmJ2xR00021bdH, 27FCF9xeASfhfZC4000021bdH, 2zE2gZiFhAEAtOVoN00021bdH, 2sjwLdKO4jbJIXaOs00021bdH, 2ssHp1a0umhbB8oZ100021bdH, 2J2104WjNL9M4M8QA00021bdH, 2VszUKYkmkktZzhIl00021bdH, 2UhAddtrqcWSaaFcP00021bdH, 2bzJGETUBd2eLI3q100021bdH, 2gvsDABRxdz1ePASn00021bdH, 2CSGHUAEfBSA8ftd200021bdH, 2BNxjV7eL8KWierMl00021bdH, 2HQ5Pz3Qd2QeYPy6400021bdH, 2nU4AfZe4mSCIFyIx00021bdH, 2f0M4vdmxbWQtiOVY00021bdH, 27JD3d1btLLHg3eAb00021bdH, 2HZQrrP8Lt7IkMrUL00021bdH
