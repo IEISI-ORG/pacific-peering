@@ -4177,3 +4177,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   target-reaching runs corroborate. Report: Portland 13, San Jose 6. Next nightly retests of #35/#40/#41 trace
   103.117.168.1; check they corroborate Portland on rotation.
 
+- **2026-12-02 — Portland hub router confirmed by ping from Portland probes (owner's measurement 247423264).** Target
+  174.127.151.44 `be3.cr4-pdx.bb.as11404.net`, the Wave hub of #35 and #41 (AS9751). Two probes within 24 km answered
+  in about 1 ms: 1018772 Hetzner AS212317 (Hillsboro) min 1.09 ms, and 1015302 Elevate AS26038 min 1.36 ms. 1 ms of RTT is
+  about 100 km of fibre each way, so the router is in the Portland metro. Five other Portland-area probes on eyeball
+  networks took 21-50 ms (CenturyLink AS209 21-22, Comcast AS7922 40-41, Verizon AS6167 50), probably because their
+  paths to Wave leave the metro. A slow reply from a nearby probe doesn't disprove a location, which is why the check
+  should use datacentre probes. This is the first triangulation of a hub router beyond the fibre-floor lower bound;
+  the 8th probe had not reported yet.
