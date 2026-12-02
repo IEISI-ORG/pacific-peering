@@ -4198,3 +4198,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   `100ge0-0-0-4.core3.syd1.he.net` (Sydney, both NR findings), from each finding's two latest traces, which the current
   code agrees with. Hubs unchanged. Neither router was in today's ping check (it ran on the old names); add them to
   the next run.
+- **2026-12-02 — Ping check of the two renamed hub routers (owner: "ping those two routers").** GTT `ae0.cr3-sjc1`
+  (141.136.105.130, #306) is confirmed in San Jose: 0.75 ms, 5/8 networks fast (247429885). HE `100ge0-0-0-4.core3.syd1`
+  (184.104.194.234, #312/#321) is likely Sydney (247429860): DigiCert anchor 6976 at 1.26 ms and HawkNet anchor 7830 at
+  2.15 ms, just over the 200 km bound. Other anchors were 15.6-330 ms (Telstra 330 ms), so replies from HE take long
+  routes back to networks it doesn't meet in Sydney. Both hubs stand. Appended to router_ping_check_history.jsonl;
+  the report file still holds the 17-router run.
