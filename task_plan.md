@@ -4160,5 +4160,5 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   `system-flash-drive-filesystem-corrupted`. The `country=CK` fallback got 400 from Atlas: 3 tracebacks on 12-01 and 5 on
   12-02 (retests of #49, #68, #73, #108, #118). Fix `444cdbe`: outcome `no_source_probe`, no Atlas call, finding keeps
   its turn. Those five stay staged each night, using about 5 of the ~22 ration slots, until a CK probe returns.
-- Nudge drafted (not sent) to the Vodafone CK contact in the October 22761 thread: the stick has likely failed; did the promised
+- Nudge sent 2026-12-02 ~08:35Z to the Vodafone CK contact in the October 22761 thread: the stick has likely failed; did the promised
   Rarotonga software probe go ahead; is never-connected probe 52425 (PacNOG 36 customer probe) still on hand.
