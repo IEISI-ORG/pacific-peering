@@ -4210,3 +4210,21 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   never relabel on a slow HE ping. Proposed: mark slow-responder ASNs in `router_ping_check`, so their verdict reads
   "no contradiction", with thresholds unchanged. Owner: "hold off on the code change". Revisit only if a second carrier
   shows the same pattern.
+- **2026-12-02 — Audit: which location and adjacency labels rest on one source (owner: "what other labels and markers
+  are missing multiple sources").** Read-only, using findings.db plus today's ping-check history.
+  - Detour hubs (210): 118 rest on one source. 75 are hubs named after an IX fabric, where the city comes only from
+    PeeringDB IX-LAN membership (62 Sydney, 11 Tokyo). 41 are hubs written as carrier text ("AS174 (Cogent) --
+    international transit"), where the city is a carrier-level guess; that is the PF->Tokyo failure mode in the
+    hop_geolocation docstring. Router-hostname hubs (32) mostly have 2-3 sources (hostname, fibre floor, ping).
+  - Conflicts: on 26 detours, the two latest corroborations both put the last off-region router in another city than
+    the hub. All of those runs predate the 11-16 last-city rule, so they may be first-router artefacts. Retests since
+    then are 19 inconclusive only, 3 lost, 2 escalated (#66, #172), 1 corroborated (#109) and 1 local transit (#139),
+    so none has been re-evidenced under the current rule.
+  - Candidate peerings (48): none has RIS support, which is what "candidate" means. 46 were seen from one vantage
+    network. 21 have not been corroborated since before 11-01. Of those, the 3 latest retests of #2, 6, 7, 16, 17
+    and 19 all came back as detours. #273, 286, 288, 291 and 294 have no retest attempts at all.
+  - Local transit (54): all agree with RIS; 29 were seen from one vantage network.
+  - Hostname patterns (19): 10 cite at most one measurement and no owner confirmation. The ping check can confirm a
+    pattern from one router.
+  - Probe locations: Atlas host-set coordinates vs ASN registry (probe_geo_audit). Both are declared, not measured.
+  - IX LAN to city: PeeringDB plus manual overrides only.
