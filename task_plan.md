@@ -4252,3 +4252,23 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   mapping used for the free hub sweep attributed measurements to the wrong finding when 5 workers' lines interleaved:
   696 of its 1,215 pairs don't survive worker-safe matching. The sweep's 20 disagree / 18 mixed counts are void until
   it is re-run from the backfilled table.
+- **2026-12-02 — In-country peering by latency to shared upstream routers and IX route servers (owner's suggestion).**
+  A probe on one network pings the other network, the local IX route server and a router of the upstream they share.
+  A few ms to the route server shows a local IX port, not remote peering. Similar, small times to the shared upstream
+  router and to the far network show the path stays in-country. Fit check against the PeeringDB cache: 11 in-economy
+  adjacencies have both networks on the same IX. Candidate peerings: GU #225 (AS3605-AS9246, MARIIX), #229
+  (AS17456-AS23676, MARIIX), #256 (AS17456-AS9246, MARIIX) and #260 (AS17456-AS152735, Guam IX); FJ #276
+  (AS45349-AS38442) and #313 (AS45349-AS45355) on Fiji-IXP. Local transit: GU #189/227/258, PG #203/206 (PNG Neutral
+  IX). The GU four have probes on the source network now, so they could be tested first. Not built.
+- **2026-12-02 — Route-server ping test built, Guam four run once (owner).** `pacific-peering-ix-rs-ping-check`.
+  #225 AS3605->AS9246: **local_peering** at MARIIX (1.47 ms to MARIIX .1, 1.50 ms to Teleguam's port .9, from
+  Docomo probes 329 and 64953). The two route servers .252/.253 answer in 9.5-10 ms against 1.5 ms for .1 on the same
+  LAN, so they reply slowly and aren't far away. #229/#256/#260 are **not_measured**: probe 23039, the only AS17456
+  probe, went offline today. Re-run when it returns: `--findings 229,256,260 --fire`. For #229 and #260 the target runs
+  the route servers itself (MARIIX AS23676, Guam IX AS152735).
+- **2026-12-02 — Hub sweep re-run from the backfilled table (replaces the void counts above).** Of 92 hubs, using
+  traces since 11-16: 64 agree, 18 disagree, 1 mixed, 9 no evidence (before: 48/16/12/16). Disagreements: MH AS24439
+  #74/75/78/81 and #172 (Tokyo seen, LA labelled; the AS9751 dark-trace trap, as before). Portland seen: #30
+  (labelled Tokyo), #32 (San Jose, 3 traces), #36 (Sydney). Sydney seen: #31 (San Jose, 2), #123 (LA, 3), #126,
+  #129. LA seen: #118, #122, #125 (Tokyo, 6 traces), #176 (Sydney). San Jose seen for #128 (LA). #34 (Honolulu
+  labelled, Any2West seen). Single-trace ones are weak. Relabels stay the owner's call (procedure in memory).

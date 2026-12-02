@@ -266,7 +266,7 @@ def _create(router: HubRouter, probe_ids: list[int]) -> int | None:
         return None
 
 
-def _wait(ids: list[int], max_wait_s: float = WAIT_S, poll_s: float = 20.0) -> None:
+def wait_until_done(ids: list[int], max_wait_s: float = WAIT_S, poll_s: float = 20.0) -> None:
     deadline, pending = time.monotonic() + max_wait_s, set(ids)
     while pending and time.monotonic() < deadline:
         time.sleep(poll_s)
@@ -289,7 +289,7 @@ def fire(planned: list[tuple[HubRouter, list[dict]]]) -> list[dict]:
         if probes:
             wait_for_headroom(1)
             ids[router.address] = _create(router, [p["id"] for p in probes])
-    _wait([m for m in ids.values() if m])
+    wait_until_done([m for m in ids.values() if m])
     records = []
     for router, probes in planned:
         mid = ids.get(router.address)

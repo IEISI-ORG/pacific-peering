@@ -1,0 +1,7 @@
+IX route-server ping check, 2026-12-02T12:41Z
+From probes on the source network: the shared IX's route servers, the target's IX port and a target address. Local <= 5 ms, leaves >= 25 ms. Fastest reply per kind.
+
+#225 AS3605 -> AS9246 at MARIIX: local_peering  (route servers 1.47 ms, target IX port 1.50 ms, target -; probes [329, 64953])
+#229 AS17456 -> AS23676 at MARIIX: not_measured  (route servers -, target IX port -, target -; probes [23039]; target runs the route servers)
+#256 AS17456 -> AS9246 at MARIIX: not_measured  (route servers -, target IX port -, target -; probes [23039])
+#260 AS17456 -> AS152735 at Guam IX: not_measured  (route servers -, target IX port -, target -; probes [23039]; target runs the route servers)
