@@ -4204,3 +4204,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   2.15 ms, just over the 200 km bound. Other anchors were 15.6-330 ms (Telstra 330 ms), so replies from HE take long
   routes back to networks it doesn't meet in Sydney. Both hubs stand. Appended to router_ping_check_history.jsonl;
   the report file still holds the 17-router run.
+- **2026-12-02 — HE routers answer pings slowly; no code change for now (owner).** Owner: HE uses cheap Linux-based
+  hardware and doesn't answer pings at line speed, which matches all three HE routers falling short of `confirmed`.
+  `unclear` or `likely` on an AS6939 router means "no contradiction". Place it by hostname plus trace adjacency, and
+  never relabel on a slow HE ping. Proposed: mark slow-responder ASNs in `router_ping_check`, so their verdict reads
+  "no contradiction", with thresholds unchanged. Owner: "hold off on the code change". Revisit only if a second carrier
+  shows the same pattern.
