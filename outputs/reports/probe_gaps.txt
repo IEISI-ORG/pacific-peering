@@ -77,10 +77,10 @@ ADEQUATE -- 2+ connected probes (6/20):
       Probes: 8 listed, 3 actually useful
         Useful (Connected): 7448, 50897, 62046
         Not useful yet -- fix the data or get it back online: 1057 (Written Off), 24222 (Abandoned), 24900 (Abandoned), 25082 (Abandoned), 26163 (Abandoned)
-  GU  Guam (9 connected)
-      Probes: 25 listed, 11 actually useful
-        Useful (Connected): 329, 6923, 7385, 7662, 23039, 60689, 60703, 62689, 64953, 65337, 1012513
-        Not useful yet -- fix the data or get it back online: 22639 (Abandoned), 22667 (Abandoned), 22668 (Abandoned), 22672 (Abandoned), 22745 (Abandoned), 22751 (Abandoned), 22813 (Abandoned), 29899 (Abandoned), 61368 (Abandoned), 62018 (Never Connected), 62232 (Never Connected), 62456 (Abandoned), 1002128 (Written Off), 1010445 (Abandoned)
+  GU  Guam (8 connected)
+      Probes: 25 listed, 10 actually useful
+        Useful (Connected): 329, 6923, 7385, 7662, 60689, 60703, 62689, 64953, 65337, 1012513
+        Not useful yet -- fix the data or get it back online: 22639 (Abandoned), 22667 (Abandoned), 22668 (Abandoned), 22672 (Abandoned), 22745 (Abandoned), 22751 (Abandoned), 22813 (Abandoned), 23039 (Disconnected), 29899 (Abandoned), 61368 (Abandoned), 62018 (Never Connected), 62232 (Never Connected), 62456 (Abandoned), 1002128 (Written Off), 1010445 (Abandoned)
       Local IXP: GOREX (Piti) -- members: AS395400
       Local IXP: GU-IX (Guam) -- members: AS3605
       Local IXP: Guam IX (Tamuning) -- members: AS17456, AS152735, AS395400

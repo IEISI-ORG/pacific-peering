@@ -957,3 +957,21 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-01T15:10:14.368453+00:00
 - resolved: 2026-12-02 -- relabelled Sydney -> Portland (owner: "relabel to Portland"; retest first). Probe 7588's path is unchanged since 09-16: Suva, HE syd1 (58ms), HE sjc (206ms), Wave AS11404 Portland cr4-pdx then cr4-stack/cr2-fdcp (220ms), Wave 216.243.25.207 and the target at 311ms (+91ms, the long-haul leg to Pago Pago). Only the HE -> Wave handoff moved, from private at pao1 (to 11-18) to Equinix San Jose (12-01 on); dark traces to the nightly 38.101.165.1 stop at that fabric and read as San Jose. Retests 247373144 (38.111.133.1) and 247373149 (103.117.168.1) reached the target and corroborate Portland; 247373142 (38.101.165.1) went dark as before. AS9751 target pin rehearsal on #35/#41 pending.
 
+## AS9471 (PF) -> AS17893 (PW)
+- measurement: 247527293
+- reason: detour hub differs from the filed finding
+- detail: finding #55 is filed via Los Angeles; this run left the region via Tokyo (BBIX Tokyo) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-02T15:07:04.055026+00:00
+
+## AS139759 (FM) -> AS9751 (AS)
+- measurement: 247527256
+- reason: detour hub differs from the filed finding
+- detail: finding #32 is filed via San Jose; this run left the region via Portland (be2467.ccr51.pdx02.atlas.cogentco.com (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-02T15:07:05.008625+00:00
+
+## AS23917 (TV) -> AS45879 (WF)
+- measurement: 247529142
+- reason: detour hub differs from the filed finding
+- detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-02T15:13:28.593786+00:00
+
