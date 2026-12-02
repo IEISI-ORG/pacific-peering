@@ -4228,3 +4228,22 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
     pattern from one router.
   - Probe locations: Atlas host-set coordinates vs ASN registry (probe_geo_audit). Both are declared, not measured.
   - IX LAN to city: PeeringDB plus manual overrides only.
+- **2026-12-02 — In-economy adjacencies can be tested by latency (owner: "peering inside each economy should be easy to
+  test on latency, once a probe is available").** A ping from a probe on one end to the other end's address within the
+  same economy: a few ms means the path stays local, tens of ms or more means it leaves the economy and comes back.
+  This adds a measured source to the traces-only candidate peerings. Coverage today, from probe_listing.json: 63
+  in-economy adjacency findings (22 candidate peerings, 41 local transit). 25 have a connected probe on at least one
+  end: candidates VU #210/212/216/217, GU #225/229/256/260 (#260 both ends), NC #267/268/269/331; local transit FJ
+  #274/333, FM #233, GU #189/227/258/325, MP #298, NC #207/236, NR #187, PG #203/206. 38 have no probe on either end
+  (all of SB and WS, most of FJ and NC, KI). Not built yet.
+- **2026-12-02 — Free hub sweep, step 2 (owner: "do step 2, the free sweep").** Report only, no credits, nothing
+  changed. Covered 90 detours: the 89 carrier-text hubs plus #59, #66 and #109 from the conflict list. Each hub was
+  re-derived from every stored trace (corroborations, retests and log-recovered retest measurements) under the current
+  rule. Results: 52 agree (48 on post-11-16 runs), 20 disagree, 18 mixed. Of the 26 earlier conflicts, 5 now agree
+  (#39, 59, 66, 72, 109), 17 disagree and 4 are mixed. Main patterns:
+  (a) MH AS24439 targets #74/75/78/81, labelled Los Angeles: every post-11-16 retest is dark, and the last router is
+  Tata `tv2-tokyo`. This is the AS9751 trap again, and MH now has probe 52382 on AS24439 itself.
+  (b) #172 NC->NR AS152706, labelled Los Angeles: 3/3 post-11-16 traces reach the target via Tata Tokyo.
+  (c) Multi-vantage findings (#145, #146, #37) vary by source probe, which is expected.
+  Gap found: reverification_attempts stores no measurement_id for `inconclusive` outcomes, although the traces are
+  saved. 1,215 retest measurements were mapped back from logs/cron.log. Files: temp/hub_sweep_2026-12-02/.
