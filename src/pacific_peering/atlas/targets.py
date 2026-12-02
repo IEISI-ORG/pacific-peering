@@ -106,6 +106,15 @@ PINNED_TARGET_IPS: dict[int, tuple[str, ...]] = {
     # Portland. 38.111.133.1 answers too, but from VU it is routed NTT -> Cogent
     # Portland rather than Telstra -> Wave (same city, different carrier).
     9751: ("103.117.168.1", "38.111.133.1"),
+    # AS24439 NTA (MH): owner, 2026-12-02, "apply all five and both pins" after a
+    # retest of #74/75/78/81. The cached first pick 103.202.148.1 never answers,
+    # so retests went dark after Tata tv2-tokyo. All three answer, via Tata Tokyo
+    # -> Tata Piti (Guam). 64.86.23.1 (nta-ip-64.86.23.1.nta.mh, Tata-assigned
+    # space NTA announces) first; 103.202.148.254/.230 are dynamic hosts.
+    24439: ("64.86.23.1", "103.202.148.254", "103.202.148.230"),
+    # AS152706 (NR): same ruling, for #172. The nightly 103.36.150.1 already
+    # answers; pinned so a RIS refresh can't move it. 103.36.151.1 is the alternate.
+    152706: ("103.36.150.1", "103.36.151.1"),
 }
 
 

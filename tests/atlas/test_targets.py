@@ -220,3 +220,32 @@ def test_as9751_pins_lie_in_announced_astca_space():
     astca = [ipaddress.ip_network(p) for p in ("103.117.168.0/22", "38.111.133.0/24")]
     for ip in targets.PINNED_TARGET_IPS[9751]:
         assert any(ipaddress.ip_address(ip) in net for net in astca), ip
+
+
+# AS24439 (NTA, MH): the cached first pick 103.202.148.1 never answers, so every
+# #74/75/78/81 retest went dark after Tata tv2-tokyo. 64.86.23.1 (named
+# nta-ip-64.86.23.1.nta.mh) and 103.202.148.254/.230 (dynamic hosts) answer, all
+# via Tata Tokyo -> Piti (owner, 2026-12-02: "apply all five and both pins").
+AS24439_CACHE = ["103.202.148.0/22", "117.103.88.0/21", "203.78.152.0/22", "64.86.23.0/24", "64.86.76.0/24"]
+
+
+def test_as24439_retests_trace_the_answering_addresses_only(tmp_path):
+    cache = _cache(tmp_path, 24439, AS24439_CACHE)
+    assert targets.list_target_ips(24439, cache) == ["64.86.23.1", "103.202.148.254", "103.202.148.230"]
+
+
+# AS152706 (NR): the nightly 103.36.150.1 already answers; pinned so a RIS refresh
+# can't move #172's retests, with 103.36.151.1 (same /23) as the alternate.
+def test_as152706_pins_stay_put_whatever_the_cache_says(tmp_path):
+    cache = _cache(tmp_path, 152706, ["103.36.150.0/23"])
+    assert targets.list_target_ips(152706, cache) == ["103.36.150.1", "103.36.151.1"]
+
+
+def test_mh_and_nr_pins_lie_in_announced_space():
+    import ipaddress
+
+    space = {24439: ("103.202.148.0/22", "64.86.23.0/24"), 152706: ("103.36.150.0/23",)}
+    for asn, prefixes in space.items():
+        nets = [ipaddress.ip_network(p) for p in prefixes]
+        for ip in targets.PINNED_TARGET_IPS[asn]:
+            assert any(ipaddress.ip_address(ip) in net for net in nets), ip

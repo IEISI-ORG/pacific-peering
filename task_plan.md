@@ -4284,3 +4284,7 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   LA. #172's escalation (escalations.md, "filed via Los Angeles ... via Tokyo") is still open. **Proposed, not applied
   (owner's call):** relabel all five to Tokyo; pin AS24439 ("64.86.23.1", "103.202.148.254", "103.202.148.230") and
   AS152706 ("103.36.150.1", "103.36.151.1"). 103.202.148.254/.230 are dynamic hosts, hence 64.86.23.1 first.
+- **2026-12-02 — Applied: #74/75/78/81/172 -> Tokyo, AS24439 and AS152706 pinned (owner: "apply all five and both
+  pins").** detour_ix_name is the existing `if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)`.
+  10/10 retests corroborate live. Tests added in tests/atlas/test_targets.py. Nightly retests of these now trace the
+  pinned addresses, so a future LA run would be a real path change. #172's escalation resolved.

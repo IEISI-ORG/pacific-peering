@@ -847,6 +847,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #172 is filed via Los Angeles; this run left the region via Tokyo (if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-11-19T15:13:29.119481+00:00
+- resolved: 2026-12-02 -- relabelled Los Angeles -> Tokyo with #74/75/78/81 (owner: "apply all five and both pins"; retest first). Retests 247479973 (103.36.150.1) and 247479974 (103.36.151.1) from NC 33674/63050/7018 reach AS152706 via Cogent tyo01 -> Tata tv2-tokyo -> Tata pv4-piti (Guam) -> target, 36 ms past Piti; 6/6 corroborate Tokyo. Rehearsed on tree copies: Tokyo corroborates both, LA control escalates both. AS152706 pinned to 103.36.150.1, 103.36.151.1. Backup data/analysis/findings.db.bak-20261202-pre-74-75-78-81-172-relabel.
 
 ## AS139759 (FM) -> AS38201 (TO)
 - measurement: 240687613
