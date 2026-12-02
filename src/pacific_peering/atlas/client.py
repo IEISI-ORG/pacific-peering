@@ -284,6 +284,25 @@ def fetch_probes(probe_ids: list[int], fields: str, timeout: float = _DEFAULT_TI
     return _get_json(f"{ATLAS_BASE_URL}/probes/?{query}", timeout)["results"]
 
 
+def fetch_probes_near(
+    latlon: tuple[float, float], radius_km: float, fields: str, timeout: float = _DEFAULT_TIMEOUT
+) -> list[dict]:
+    """Connected probes within `radius_km` of `latlon`, every page, retrying transient failures.
+
+    Added 2026-12-02 for `atlas.router_ping_check`, which picks probes near a
+    hub city rather than by country.
+    """
+    lat, lon = latlon
+    query = urlencode({"radius": f"{lat},{lon}:{radius_km:g}", "status": 1, "fields": fields, "page_size": 500})
+    url: str | None = f"{ATLAS_BASE_URL}/probes/?{query}"
+    probes: list[dict] = []
+    while url:
+        page = _get_json(url, timeout)
+        probes.extend(page.get("results", []))
+        url = page.get("next")
+    return probes
+
+
 def fetch_measurement_status(measurement_id: int, timeout: float = _DEFAULT_TIMEOUT) -> str:
     """Return a measurement's current status name (e.g. 'Ongoing', 'Stopped')."""
     return _get_json(f"{ATLAS_BASE_URL}/measurements/{measurement_id}/", timeout)["status"]["name"]

@@ -4185,3 +4185,12 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   paths to Wave leave the metro. A slow reply from a nearby probe doesn't disprove a location, which is why the check
   should use datacentre probes. This is the first triangulation of a hub router beyond the fibre-floor lower bound;
   the 8th probe had not reported yet.
+- **2026-12-02 — Hub-router ping check built and run once (owner: "build it, run it once").** `atlas/router_ping_check.py`
+  (`pacific-peering-router-ping-check`, `--fire` to spend). Probes: anchors, then probes tagged as in a data centre, then
+  hosting networks, all within 50 km of the named city. `confirmed` needs 2 networks to put the router within 200 km.
+  Result: 13/17 confirmed, 2 HE unclear (1.99 and 3.21 ms), 1 silent (Superloop, unannounced space), and 1 doubtful that
+  the traces resolve: Cogent `be3578.agr51.syd01` answers pings from Sydney in 183+ ms, but in traces it sits right
+  behind the confirmed Sydney `ccr71` router, so its replies take a long way back. Lesson: a slow ping can't move a
+  router that the traces pin next to a confirmed one. Not scheduled; rerun by hand when a new hub router appears.
+  Correction to this morning: `be14.cr3-pdx.bb.as1104.net` (Wave's DNS typo) still resolves to Portland through
+  the generic `pdx` pattern.

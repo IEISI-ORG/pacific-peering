@@ -1,0 +1,28 @@
+Hub-router ping check, 2026-12-02T11:01Z
+Each router pinged from data-centre probes within 50 km of the city its hostname names. 'within' = probe distance + min RTT x 100 km/ms: an upper bound on how far the router is from that city.
+
+confirmed (13)
+  Los Angeles  209.120.142.149  et-0-0-25.cr8-lax2.ip4.gtt.net  within 83 km (probe 7514, 0.82 ms), 8/8 networks fast  [#306] msm 247426529
+  Los Angeles  207.45.218.210   if-ae-44-2.tcore2.lvw-losangeles.as6453.net  within 81 km (probe 6811, 0.79 ms), 8/8 networks fast  [#301] msm 247426566
+  Los Angeles  207.45.219.128   if-bundle-34-2.qcore2.lvw-losangeles.as6453.net  within 57 km (probe 7360, 0.56 ms), 8/8 networks fast  [#340] msm 247426589
+  Portland     174.127.149.91   be1.cr4-pdx.bb.as11404.net  within 116 km (probe 1015302, 1.15 ms), 2/3 networks fast  [#40] msm 247426407
+  Portland     154.54.164.22    be2378.ccr51.pdx02.atlas.cogentco.com  within 100 km (probe 1018243, 0.76 ms), 2/2 networks fast  [#65, #66, #67, #311] msm 247426424
+  Portland     154.54.46.162    be2467.ccr51.pdx02.atlas.cogentco.com  within 103 km (probe 1018243, 0.79 ms), 2/2 networks fast  [#237, #335] msm 247426436
+  Portland     174.127.151.44   be3.cr4-pdx.bb.as11404.net  within 120 km (probe 1015302, 1.19 ms), 2/3 networks fast  [#35, #41] msm 247426445
+  Sydney       202.77.88.142    as7594.syd.edgeix.net.au  within 54 km (probe 7323, 0.53 ms), 3/3 networks fast  [#332] msm 247426400
+  Sydney       154.54.29.222    be4131.ccr71.syd01.atlas.cogentco.com  within 85 km (probe 7078, 0.8 ms), 2/8 networks fast  [#326] msm 247426485
+  Sydney       202.84.222.82    i-90.sydp10.telstraglobal.net  within 164 km (probe 6503, 1.59 ms), 2/8 networks fast  [#337, #342, #345] msm 247426544
+  Sydney       202.84.222.86    i-91.sydp10.telstraglobal.net  within 151 km (probe 7326, 1.45 ms), 2/8 networks fast  [#338, #339, #343] msm 247426557
+  Sydney       113.197.15.212   xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au  within 91 km (probe 7766, 0.9 ms), 8/8 networks fast  [#303] msm 247426598
+  Tokyo        209.58.61.40     if-ae-51-2.tcore1.tv2-tokyo.as6453.net  within 88 km (probe 6455, 0.78 ms), 4/8 networks fast  [#300] msm 247426579
+
+unclear (2)
+  Los Angeles  184.104.194.220  be5.core1.lax2.he.net  within 200 km (probe 7514, 1.99 ms), 0/8 networks fast  [#305, #320, #321] msm 247426504
+  Portland     184.104.195.46   100ge0-0-0-18.core1.pdx3.he.net  within 345 km (probe 1018772, 3.21 ms), 0/3 networks fast  [#101, #312] msm 247426393
+
+doubtful (1)
+  Sydney       154.54.47.18     be3578.agr51.syd01.atlas.cogentco.com  within 18329 km (probe 7323, 183.28 ms), 0/3 networks fast  [#334, #336, #341, #344] msm 247426458
+
+silent (1)
+  Sydney       103.200.13.67    bundle-ether42.221.bdr03-ipt-47bourke-syd.au.as38195.net  8 probes  [#143] msm 247426516
+
