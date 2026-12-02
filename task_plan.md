@@ -4154,3 +4154,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - Lia (11-30): the list is "not very active anymore", and RIPE NCC is redefining the ambassador role for software
   probes and wants ideas. That reply is still open. **Watch:** list replies and off-list ASN + probe ID notes. A new
   probe joins the weekly IPv6 and ROV runs and the Sunday corridor refresh automatically.
+
+**2026-12-02: Cook Islands has no connected probe; batch now skips it (owner: "do 2, and draft the 22761 nudge").**
+- CK probe 22761 (AS10131, Telecom Aitutaki) went Disconnected 2026-11-30 05:36Z, tagged
+  `system-flash-drive-filesystem-corrupted`. The `country=CK` fallback got 400 from Atlas: 3 tracebacks on 12-01 and 5 on
+  12-02 (retests of #49, #68, #73, #108, #118). Fix `444cdbe`: outcome `no_source_probe`, no Atlas call, finding keeps
+  its turn. Those five stay staged each night, using about 5 of the ~22 ration slots, until a CK probe returns.
+- Nudge drafted (not sent) to the Vodafone CK contact in the October 22761 thread: the stick has likely failed; did the promised
+  Rarotonga software probe go ahead; is never-connected probe 52425 (PacNOG 36 customer probe) still on hand.
