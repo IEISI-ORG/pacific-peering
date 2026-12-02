@@ -79,7 +79,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 <body>
 <div class="wrap">
     <h1>Pacific Peering — Regional Routing Report</h1>
-    <div class="meta">Generated 2026-12-01T15:44:43.871007+00:00</div>
+    <div class="meta">Generated 2026-12-02T08:59:00.206608+00:00</div>
 
     <div class="feedback-box"><strong>Found a bug?</strong> This report is generated
         automatically, and bugs very likely remain in both the code and the data. If
@@ -402,9 +402,9 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <th>Dependent economies</th></tr></thead>
         <tbody><tr>
             <td>Sydney</td>
-            <td>125</td>
-            <td>61%</td>
-            <td>26</td>
+            <td>124</td>
+            <td>60%</td>
+            <td>25</td>
             <td>Melanesia, Micronesia, Polynesia</td>
             <td>AS, CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS</td>
         </tr><tr>
@@ -423,9 +423,9 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>AS, GU, KI, MH, NC, NR, PW, SB, WF</td>
         </tr><tr>
             <td>Portland</td>
-            <td>10</td>
+            <td>11</td>
             <td>5%</td>
-            <td>3</td>
+            <td>4</td>
             <td>Polynesia</td>
             <td>AS, TO</td>
         </tr><tr>
@@ -445,7 +445,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
         </tr></tbody>
     </table>
     <div class="callout">Just the top 3 cities above account for
-        <strong>91%</strong> of every confirmed detour
+        <strong>90%</strong> of every confirmed detour
         this project has recorded &mdash; almost the entire region's
         out-of-fishbowl traffic funnels through three physical places.</div>
 
@@ -636,8 +636,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <details class="note"><summary>Palau NCC (AS17893) -&gt; American Samoa (AS9751) -- the first firing genuinely sourced from Palau to reach a target…</summary>Palau NCC (AS17893) -&gt; American Samoa (AS9751) -- the first firing genuinely sourced from Palau to reach a target. Fifth independent confirmation of the AS174(Cogent)&lt;-&gt;AS9751 adjacency (after GU, VU, PF, CK): `AS17893 -&gt; AS174 -&gt; AS9751`, RIS-agreeing with the identical *exact* match (1,055). **Geolocated with `hop_geolocation` from the start**: `lax01` -&gt; `sjc13` -&gt; `sfo01` -&gt; `pdx01` -&gt; `pdx02` -- the identical US West Coast chain already established for the corrected PF entry, ending at Portland. Kept `detour_hub` as Portland, matching that corrected entry.</details>
         </div><div class="detour-card">
             <div class="headline">TV -&gt; AS
-                (AS9751): detours via Equinix Sydney
-                (Sydney)</div>
+                (AS9751): detours via Equinix San Jose, then be1.cr4-pdx.bb.as11404.net (router in Portland)
+                (Portland)</div>
             <div>RIS observation count: 267
                 &middot; measurement 212050511</div>
             <details class="note"><summary>Tuvalu (AS23917) -&gt; American Samoa (AS9751) -- a fresh TV&lt;-&gt;AS pair, a fourth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after…</summary>Tuvalu (AS23917) -&gt; American Samoa (AS9751) -- a fresh TV&lt;-&gt;AS pair, a fourth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after MP, VU, PG): `AS23917 -&gt; AS9241 (FINTEL) -&gt; AS6939 (Hurricane Electric) -&gt; AS11404`, target actually reached directly at the end (`103.117.168.1` answered), RIS-agreeing with the identical exact match (267). Crosses **Equinix Sydney** directly (`ixp_crossings` confirms it, member AS6939) -- a genuinely different real crossing than the prior three entries&#x27; Equinix San Jose, consistent with Tuvalu&#x27;s own path (via FINTEL, then south to Australia) differing geographically from MP/VU/PG&#x27;s routes. Notable: deeper in Wave Broadband&#x27;s own backbone, a real hostname (`cr3-pdx.bb.as11404.net`) confirms a Portland touchpoint too -- kept `detour_hub` as Sydney to match the actual named-exchange crossing point, not this deeper internal hop, but the Portland evidence is worth keeping on record.</details>
@@ -3121,7 +3121,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>Equinix Sydney</td><td>Sydney</td>
             <td>AU</td><td><span class="bool-false">out-of-fishbowl</span></td>
             <td>9</td>
-            <td>37</td>
+            <td>36</td>
             <td>CK, FJ, NC, PF, PG, TO, WS</td>
         </tr><tr>
             <td>Fiji-IXP</td><td>Suva</td>

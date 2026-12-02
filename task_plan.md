@@ -4162,3 +4162,13 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   its turn. Those five stay staged each night, using about 5 of the ~22 ration slots, until a CK probe returns.
 - Nudge sent 2026-12-02 ~08:35Z to the Vodafone CK contact in the October 22761 thread: the stick has likely failed; did the promised
   Rarotonga software probe go ahead; is never-connected probe 52425 (PacNOG 36 customer probe) still on hand.
+
+**2026-12-02: #40 relabelled Sydney -> Portland (owner: "retest #40", then "relabel to Portland, rehearse the pin on #35 and #41").**
+- Retests from TV 7588 (247373142 to 38.101.165.1, dark; 247373144 to 38.111.133.1 and 247373149 to 103.117.168.1, both
+  reach the target at 311ms). Same physical path in all 7 cached runs: HE syd1 58ms, HE sjc 206ms, Wave Portland 220ms,
+  Pago Pago 311ms. Only the HE -> Wave handoff moved (private pao1 to 11-18, Equinix San Jose from 12-01).
+- Classifier behaviour to remember: a dark trace stops at the IXP crossing (San Jose); a trace that reaches the target carries on
+  to the last off-region router (Portland). Rehearsal: Portland corroborates 3 runs, San Jose 2 (the dark ones), Sydney none.
+- Applied with a DB backup, then artifacts regenerated; escalation resolved. Next: rehearse an AS9751 pin (103.117.168.1, then
+  38.111.133.1) on #35 (NC) and #41 (VU), both filed San Jose with Portland router-hub notes since 10-28.
+
