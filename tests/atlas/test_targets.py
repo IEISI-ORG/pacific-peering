@@ -199,3 +199,24 @@ def test_pinned_ip_lies_inside_the_owner_asn_prefix():
     blue_sky = [ipaddress.ip_network(p) for p in ("38.134.236.0/22", "67.218.48.0/20", "202.70.112.0/20")]
     for ip in targets.PINNED_TARGET_IPS[23657]:
         assert any(ipaddress.ip_address(ip) in net for net in blue_sky), ip
+
+
+# AS9751 (ASTCA): the cached first pick 38.101.165.1 never answers, and dark
+# traces to it stop at the Equinix San Jose crossing, so #35/#40/#41 retests
+# read as San Jose though every source enters via Wave Portland (owner,
+# 2026-12-02: pin rehearsed on #35/#41, then "apply all three").
+AS9751_CACHE = ["38.101.165.0/24", "38.111.133.0/24", "38.134.240.0/24", "8.41.132.0/24", "8.41.134.0/24"]
+
+
+def test_as9751_retests_trace_the_answering_addresses_only(tmp_path):
+    cache = _cache(tmp_path, 9751, AS9751_CACHE)
+    assert targets.list_target_ips(9751, cache) == ["103.117.168.1", "38.111.133.1"]
+    assert "38.101.165.1" not in targets.list_target_ips(9751, cache)
+
+
+def test_as9751_pins_lie_in_announced_astca_space():
+    import ipaddress
+
+    astca = [ipaddress.ip_network(p) for p in ("103.117.168.0/22", "38.111.133.0/24")]
+    for ip in targets.PINNED_TARGET_IPS[9751]:
+        assert any(ipaddress.ip_address(ip) in net for net in astca), ip

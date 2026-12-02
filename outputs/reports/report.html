@@ -79,7 +79,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 <body>
 <div class="wrap">
     <h1>Pacific Peering — Regional Routing Report</h1>
-    <div class="meta">Generated 2026-12-02T08:59:00.206608+00:00</div>
+    <div class="meta">Generated 2026-12-02T09:36:57.546799+00:00</div>
 
     <div class="feedback-box"><strong>Found a bug?</strong> This report is generated
         automatically, and bugs very likely remain in both the code and the data. If
@@ -423,15 +423,15 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>AS, GU, KI, MH, NC, NR, PW, SB, WF</td>
         </tr><tr>
             <td>Portland</td>
-            <td>11</td>
-            <td>5%</td>
+            <td>13</td>
+            <td>6%</td>
             <td>4</td>
             <td>Polynesia</td>
             <td>AS, TO</td>
         </tr><tr>
             <td>San Jose</td>
-            <td>8</td>
-            <td>4%</td>
+            <td>6</td>
+            <td>3%</td>
             <td>2</td>
             <td>Melanesia, Polynesia</td>
             <td>AS, FJ, VU</td>
@@ -601,8 +601,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <details class="note"><summary>PTI Pacifica (AS7131, CNMI) -&gt; American Samoa (AS9751) -- a fresh MP&lt;-&gt;AS pair…</summary>PTI Pacifica (AS7131, CNMI) -&gt; American Samoa (AS9751) -- a fresh MP&lt;-&gt;AS pair. First target address (`list_target_ips`&#x27; default first prefix) dead-ended past a private hop; retried against the next candidate address per the new retry policy and both probes reached the target cleanly this time. Path: AS7131 -&gt; AS6939 (Hurricane Electric) -&gt; AS11404 (Wave Broadband) -&gt; AS9751, contiguous on probe 60689 (probe 62689 shows the same adjacency but with an unresolved gap before AS6939). Upstream of the target is AS11404, RIS-agreeing with an *exact* match (267) -- checked against AS9751&#x27;s full neighbor list (`{174: 1055, 3356: 333, 11404: 267}`, already on record from the earlier AS3605-&gt;AS9751 Cogent/Tokyo entry above): AS11404 is a real, minority-but-genuine relationship, not a fluke. A **different** carrier reaching the same target than the existing GU-&gt;AS entry (Cogent via Tokyo) -- American Samoa&#x27;s real transit mix includes at least two distinct Tier-1/backbone providers. No IXP crossing observed in this traceroute (`ixp_crossings` empty for both probes) -- `detour_hub` is Honolulu on the strength of AS9751&#x27;s own registered PeeringDB presence at DRF IX, Honolulu (see its `fishbowl.json` entry), the standard Pacific cable hub for American Samoa&#x27;s international connectivity, not a confirmed crossing point for *this specific* traceroute -- flagged here explicitly rather than implied as directly observed.</details>
         </div><div class="detour-card">
             <div class="headline">NC -&gt; AS
-                (AS9751): detours via Equinix San Jose
-                (San Jose)</div>
+                (AS9751): detours via Equinix San Jose, then be3.cr4-pdx.bb.as11404.net (router in Portland)
+                (Portland)</div>
             <div>RIS observation count: 267
                 &middot; measurement 212119891</div>
             <details class="note"><summary>New Caledonia (AS45345) -&gt; American Samoa (AS9751) -- the first NC-sourced corridor this project has tested…</summary>New Caledonia (AS45345) -&gt; American Samoa (AS9751) -- the first NC-sourced corridor this project has tested. A sixth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after MP, VU, PG, TV, FJ): `AS45345 -&gt; AS18200 (OPT-NC) -&gt; AS38195 -&gt; AS11404`, target actually reached directly at the end (`103.117.168.1` answered by all 3 probes), RIS-agreeing with the identical exact match (267). Crosses **Equinix San Jose** directly (`ixp_crossings` confirms it, member AS11404) -- matching the majority (MP/VU/PG) of prior entries for this adjacency. AS38195 is a genuinely new intermediate carrier. `has_routing_loop` correctly returned `False` on all 3 probes.</details>
@@ -643,8 +643,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <details class="note"><summary>Tuvalu (AS23917) -&gt; American Samoa (AS9751) -- a fresh TV&lt;-&gt;AS pair, a fourth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after…</summary>Tuvalu (AS23917) -&gt; American Samoa (AS9751) -- a fresh TV&lt;-&gt;AS pair, a fourth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after MP, VU, PG): `AS23917 -&gt; AS9241 (FINTEL) -&gt; AS6939 (Hurricane Electric) -&gt; AS11404`, target actually reached directly at the end (`103.117.168.1` answered), RIS-agreeing with the identical exact match (267). Crosses **Equinix Sydney** directly (`ixp_crossings` confirms it, member AS6939) -- a genuinely different real crossing than the prior three entries&#x27; Equinix San Jose, consistent with Tuvalu&#x27;s own path (via FINTEL, then south to Australia) differing geographically from MP/VU/PG&#x27;s routes. Notable: deeper in Wave Broadband&#x27;s own backbone, a real hostname (`cr3-pdx.bb.as11404.net`) confirms a Portland touchpoint too -- kept `detour_hub` as Sydney to match the actual named-exchange crossing point, not this deeper internal hop, but the Portland evidence is worth keeping on record.</details>
         </div><div class="detour-card">
             <div class="headline">VU -&gt; AS
-                (AS9751): detours via Equinix San Jose
-                (San Jose)</div>
+                (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)
+                (Portland)</div>
             <div>RIS observation count: 267
                 &middot; measurement 211613571</div>
             <details class="note"><summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward…</summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward AS9471, dead-ended on the first address). Path: AS9249 -&gt; AS38442 (Vodafone Fiji) -&gt; AS4637 (Telstra Global) -&gt; AS11404 (Wave Broadband) -&gt; AS9751. Upstream of the target is AS11404, RIS-agreeing with an *exact* match (267) -- landing on the existing MP(AS7131)-&gt;AS adjacency (Wave Broadband&lt;-&gt;AS9751), a second independent confirmation. **A genuine improvement on that original entry**: this traceroute directly crosses a real, named exchange -- **Equinix San Jose** (`ixp_crossings` confirms it, `in_fishbowl: false`) -- where the original found no IXP crossing at all. A new external hub for this project (added `&quot;San Jose&quot;: (37.3382, -121.8863)` to `economy_coordinates.EXTERNAL_HUB_LATLON`), directly observed rather than inferred.</details>
@@ -3109,7 +3109,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>Equinix San Jose</td><td>San Jose</td>
             <td>US</td><td><span class="bool-false">out-of-fishbowl</span></td>
             <td>0</td>
-            <td>3</td>
+            <td>1</td>
             <td></td>
         </tr><tr>
             <td>Equinix Singapore</td><td>Singapore</td>

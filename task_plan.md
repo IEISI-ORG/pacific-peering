@@ -4171,4 +4171,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   to the last off-region router (Portland). Rehearsal: Portland corroborates 3 runs, San Jose 2 (the dark ones), Sydney none.
 - Applied with a DB backup, then artifacts regenerated; escalation resolved. Next: rehearse an AS9751 pin (103.117.168.1, then
   38.111.133.1) on #35 (NC) and #41 (VU), both filed San Jose with Portland router-hub notes since 10-28.
+- **Applied (owner: "apply all three"):** AS9751 pin `103.117.168.1`, `38.111.133.1`; #35 and #41 relabelled San Jose -> Portland.
+  Rehearsal runs 08:59Z from NC 7018/33674/63050 and VU 64783: every source enters via Wave Portland, then +82-91ms to Pago
+  Pago. From VU, 38.111.133.1 goes NTT -> Cogent Portland (the retry alternate only; same city). Relabelled, all 4
+  target-reaching runs corroborate. Report: Portland 13, San Jose 6. Next nightly retests of #35/#40/#41 trace
+  103.117.168.1; check they corroborate Portland on rotation.
 

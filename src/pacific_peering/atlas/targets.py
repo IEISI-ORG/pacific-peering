@@ -99,6 +99,13 @@ PINNED_TARGET_IPS: dict[int, tuple[str, ...]] = {
     # on the same Portland path; not 67.218.48.1, a border router that replies
     # via Sydney.
     23657: ("38.134.236.1", "67.218.49.1", "202.70.115.1"),
+    # AS9751 ASTCA (AS): owner, 2026-12-02, "apply all three" after a rehearsal on
+    # #35/#40/#41. The cached first pick 38.101.165.1 never answers; traces to it
+    # go dark after Wave's cr1-fdcp and stop at the Equinix San Jose crossing, so
+    # they read as San Jose. 103.117.168.1 answers from TV, NC and VU via Wave
+    # Portland. 38.111.133.1 answers too, but from VU it is routed NTT -> Cogent
+    # Portland rather than Telstra -> Wave (same city, different carrier).
+    9751: ("103.117.168.1", "38.111.133.1"),
 }
 
 
