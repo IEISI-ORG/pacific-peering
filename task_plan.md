@@ -4194,3 +4194,7 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   router that the traces pin next to a confirmed one. Not scheduled; rerun by hand when a new hub router appears.
   Correction to this morning: `be14.cr3-pdx.bb.as1104.net` (Wave's DNS typo) still resolves to Portland through
   the generic `pdx` pattern.
+- **2026-12-02 — Stale router names on #306/#312/#321 fixed (owner).** Now `ae0.cr3-sjc1.ip4.gtt.net` (San Jose) and
+  `100ge0-0-0-4.core3.syd1.he.net` (Sydney, both NR findings), from each finding's two latest traces, which the current
+  code agrees with. Hubs unchanged. Neither router was in today's ping check (it ran on the old names); add them to
+  the next run.

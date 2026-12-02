@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-02T09:36:56.417988+00:00                  
+                 Generated: 2026-12-02T11:03:48.217792+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -740,7 +740,7 @@ NU -> TO (AS38201): detours via AS174 (Cogent Communications), then AS7594 (On Q
 MH -> WS (AS38227): detours via i-91.sydp10.telstraglobal.net (router in Sydney, no IXP crossing) (Sydney)
     RIS observation count: 987  [measurement 245840979]
     measurement 245840979 (from MH); chain: AS24439 -> AS6453 -> AS4637 -> AS132528 -> AS38800 -> AS38227; RIS count 987; RIS agrees.
-NR -> WS (AS38227): detours via 100ge0-0-0-18.core1.pdx3.he.net (router in Portland, no IXP crossing) (Sydney)
+NR -> WS (AS38227): detours via 100ge0-0-0-4.core3.syd1.he.net (router in Sydney, no IXP crossing) (Sydney)
     RIS observation count: 987  [measurement 231076198]
     measurement 231076198 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS132528 -> AS38800 -> AS38227; RIS count 987; RIS agrees. measurement 238219753 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS132528 -> AS38800 -> AS38227; RIS count 981; RIS agrees. measurement 238220541 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS132528 -> AS38800 -> AS38227; RIS count 981; RIS agrees. measurement 245838480 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS132528 -> AS38800 -> AS38227; RIS count 987; RIS agrees. measurement 245838969 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS132528 -> AS38800 -> AS38227; RIS count 987; RIS agrees.
 TO -> WS (AS38227): detours via Equinix Sydney (Sydney)
@@ -927,7 +927,7 @@ FM -> TO (AS132579): detours via AS4637 (Telstra Global), then AS174 (Cogent Com
 MH -> TO (AS132579): detours via be3578.agr51.syd01.atlas.cogentco.com (router in Sydney, no IXP crossing) (Sydney)
     RIS observation count: 576  [measurement 245845342]
     measurement 245845342 (from MH); chain: AS24439 -> AS6453 -> AS174 -> AS132579; RIS count 576; RIS agrees.
-NU -> VU (AS132797): detours via et-0-0-25.cr8-lax2.ip4.gtt.net (router in Los Angeles, no IXP crossing) (San Jose)
+NU -> VU (AS132797): detours via ae0.cr3-sjc1.ip4.gtt.net (router in San Jose, no IXP crossing) (San Jose)
     RIS observation count: 0  [measurement 228735990]
     measurement 228735990 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235634521 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235635623 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242768548 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242771180 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees.
 NU -> VU (AS133383): detours via Equinix Sydney (Sydney)
@@ -1002,7 +1002,7 @@ PG -> NR (AS141368): detours via IX Australia Sydney (NSW-IX) (Sydney)
 NR -> FJ (AS141470): detours via be5.core1.lax2.he.net (router in Los Angeles, no IXP crossing) (Los Angeles)
     RIS observation count: 1059  [measurement 231753743]
     measurement 231753743 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS4637 -> AS38442; RIS count 1059; RIS agrees.
-NR -> FJ (AS142245): detours via be5.core1.lax2.he.net (router in Los Angeles, no IXP crossing) (Sydney)
+NR -> FJ (AS142245): detours via 100ge0-0-0-4.core3.syd1.he.net (router in Sydney, no IXP crossing) (Sydney)
     RIS observation count: 330  [measurement 231754568]
     measurement 231754568 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS45355 -> AS142245; RIS count 330; RIS agrees. measurement 246309309 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS45355 -> AS142245; RIS count 328; RIS agrees. measurement 246312650 (from NR); chain: AS55722 -> AS7131 -> AS6939 -> AS45355 -> AS142245; RIS count 328; RIS agrees.
 NU -> SB (AS142279): detours via AS6939 (Hurricane Electric), then AS139609 (SISCC) (Sydney)
