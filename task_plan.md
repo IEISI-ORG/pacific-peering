@@ -4247,3 +4247,8 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   (c) Multi-vantage findings (#145, #146, #37) vary by source probe, which is expected.
   Gap found: reverification_attempts stores no measurement_id for `inconclusive` outcomes, although the traces are
   saved. 1,215 retest measurements were mapped back from logs/cron.log. Files: temp/hub_sweep_2026-12-02/.
+- **2026-12-02 — Missing measurement IDs on retests fixed and backfilled (owner).** Worker stamps now carry
+  `ClassifyResult.measurement_id`. 723/732 old rows were backfilled from logs/cron.log. **Correction:** the first log
+  mapping used for the free hub sweep attributed measurements to the wrong finding when 5 workers' lines interleaved:
+  696 of its 1,215 pairs don't survive worker-safe matching. The sweep's 20 disagree / 18 mixed counts are void until
+  it is re-run from the backfilled table.

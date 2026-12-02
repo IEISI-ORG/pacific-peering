@@ -263,6 +263,10 @@ class ClassifyResult:
     outcome: str
     finding_id: int | None = None
     escalations: list[_Escalation] = field(default_factory=list)
+    # The measurement this result was classified from (the last one fired, or
+    # the collected one), so a scheduled retest's attempt row links to its
+    # trace whatever the outcome (2026-12-02: worker stamps had none).
+    measurement_id: int | None = None
 
 
 def _asn_holder_name(asn: int, cache: dict[int, str]) -> str:
@@ -690,7 +694,10 @@ def classify_corridor(
     """
     progress = _Progress()
     try:
-        return _classify_corridor(candidate, lock, regenerate, measurement_id, progress)
+        result = _classify_corridor(candidate, lock, regenerate, measurement_id, progress)
+        if result.measurement_id is None:
+            result.measurement_id = progress.fired if progress.fired is not None else measurement_id
+        return result
     except Exception as exc:
         # A measurement fired in this call is paid for. If the failure came
         # before any finding, corroboration or escalation was written, park
@@ -705,6 +712,7 @@ def classify_corridor(
                 )
         # Tell a caller re-classifying a parked measurement whether it may re-park it.
         exc.classify_writing_started = progress.writing  # type: ignore[attr-defined]
+        exc.classify_measurement_id = progress.fired  # type: ignore[attr-defined]
         raise
 
 
@@ -1927,7 +1935,7 @@ def run_batch(time_budget_seconds: float, max_concurrent: int = 5) -> list[Class
                 ):
                     with write_lock:
                         skip_this_run.add((candidate.source_asn, candidate.target_asn))
-                _note_reverification_attempt(candidate, _attempt_outcome(result), write_lock)
+                _note_reverification_attempt(candidate, _attempt_outcome(result), write_lock, result.measurement_id)
             except Exception as exc:  # noqa: BLE001 - one corridor's failure must not sink the worker
                 logger.exception(
                     "AS%d -> AS%d: classification failed, leaving untested for a future pull",
@@ -1938,7 +1946,9 @@ def run_batch(time_budget_seconds: float, max_concurrent: int = 5) -> list[Class
                 # Failed before writing began: either parked (stamped on
                 # collection) or never fired (not an attempt at all).
                 if getattr(exc, "classify_writing_started", False):
-                    _note_reverification_attempt(candidate, "error", write_lock)
+                    _note_reverification_attempt(
+                        candidate, "error", write_lock, getattr(exc, "classify_measurement_id", None)
+                    )
             finally:
                 with write_lock:
                     in_flight.discard(candidate.source_asn)
