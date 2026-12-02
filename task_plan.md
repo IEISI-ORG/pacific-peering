@@ -4288,3 +4288,29 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   pins").** detour_ix_name is the existing `if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)`.
   10/10 retests corroborate live. Tests added in tests/atlas/test_targets.py. Nightly retests of these now trace the
   pinned addresses, so a future LA run would be a real path change. #172's escalation resolved.
+- **2026-12-03 — Retest of the single-probe hub disagreements (owner: "retest the single-trace disagreements with
+  answering targets").** Report only, no findings or pins changed. Targets: AS9751's two pins; AS45879 27.125.192.1 (the
+  nightly 103.235.110.1 has 0 replies in 146 cached traces); AS154100 202.1.22.25/.29 (live in the offshore sweep).
+  - **#36** (NU -> AS, labelled Sydney): 2/2 reach the target via Wave Portland (247687372, 247687385).
+  - **#176** (NU -> KI AS154100, labelled Sydney): 2/2 reach via GTT and Tata Los Angeles, then Tata Piti (Guam)
+    (247687399, 247687409).
+  - **#126** (PG -> WF, labelled Los Angeles): reaches (247687429) via Vocus Sydney, then NTT 61.213.146.170, which is in
+    **Tokyo** (0.97 and 1.27 ms from two Tokyo networks, 99 ms from LA; 247697709). The next hop, OpenTransit
+    193.251.150.119, is unplaced.
+  - **#129** (VU -> WF, labelled Tokyo): reaches (247687460) via Telstra Sydney, then Telstra 202.40.149.30, which is in
+    **California**: 8.6-11.4 ms from three LA networks (within ~865 km, so LA or the Bay Area), 105+ ms from Tokyo
+    (247697887). The next hop, OpenTransit 81.52.186.132, doesn't answer ping.
+  - **#122** (MP -> WF, labelled Tokyo): not settled. Dark twice (247687422 after HE Los Angeles, 247697984 after HE
+    Honolulu); the 12-01 run reached the target but showed nothing between Honolulu and it.
+  - **#30, #118** (CK): not retested, probe 22761 is down and CK has no other connected probe.
+  - **Correction to the sweep above:** "Sydney seen" for #126 and #129 was wrong. The hub rule takes the last *named*
+    off-region router, and both paths go on through routers with no city in their name. #123 and #31 were also read as
+    Sydney and need the same check. Pinning AS45879 alone won't fix #126/#129: the classifier would still read Sydney.
+- **2026-12-03 — HE `core1.hnl1` location (owner: "try testing core1.hnl1.he.net from probes on the same island").**
+  184.105.223.249, ping 247691549, traces 247691558 and 247695066. The name holds: Guam 62689 gets 70.9 ms (fibre
+  floor to Honolulu 61, to LA 98, so not the mainland) and Oahu 1001816 gets 59.6 ms (floor from Guam 61, so not Guam).
+  No probe on Oahu gets a local reply. Vultr 1010871 (106.6 ms) goes Honolulu -> Los Angeles -> Bay Area -> Los Angeles
+  -> Honolulu. Spectrum 1001816 goes from Charter in Honolulu (9 ms) straight to HE `core2.hnl1` at 56 ms; a return
+  path through the mainland would explain it, not shown. The "10 ms from Saipan" reading on 246952719 was an analysis
+  error: that hop had replies from HE Guam (64.71.131.185, 10.2 ms) and HE Honolulu (131.7 ms), and parsed files keep
+  one minimum per hop. `find_router_hub` already skips such hops. Saipan has one Atlas probe, 65653.
