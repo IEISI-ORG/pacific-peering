@@ -259,6 +259,7 @@ class ClassifyResult:
     candidate: CorridorCandidate
     # "confirmed_detour" | "confirmed_local_transit" | "candidate_peering" | "inconclusive" | "escalated"
     # | "pending" (measurement parked for a later run -- see pending_measurements.py)
+    # | "no_source_probe" (no connected probe in the source economy; nothing fired)
     outcome: str
     finding_id: int | None = None
     escalations: list[_Escalation] = field(default_factory=list)
@@ -486,9 +487,26 @@ def _source_probe_ids(
     ][:_PROBE_COUNT]
 
 
+OUTCOME_NO_SOURCE_PROBE = "no_source_probe"
+
+
+class NoSourceProbe(Exception):
+    """Tonight's probe listing has no connected probe in the source economy,
+    so `country=` sourcing would only get a 400 from Atlas (CK, 2026-12-01)."""
+
+
 def _fire_measurement(candidate: CorridorCandidate, target_ip: str) -> int:
-    """Fire from the source ASN's own probes; `country=` only when it has none."""
-    probe_ids = _source_probe_ids(candidate)
+    """Fire from the source ASN's own probes; `country=` only when it has none.
+
+    Raises `NoSourceProbe` instead of firing when tonight's listing shows no
+    connected probe anywhere in the source economy. An empty listing means it
+    couldn't be read, so country sourcing goes ahead as before."""
+    listing = _load_listing_or_empty()
+    probe_ids = _source_probe_ids(candidate, listing)
+    if not probe_ids and listing and not any(
+        p.get("status") == "Connected" for p in listing.get(candidate.source_cc, [])
+    ):
+        raise NoSourceProbe(candidate.source_cc)
     if probe_ids:
         return run_probe_sourced_traceroute(
             probe_ids, candidate.target_asn, target_ip=target_ip, purpose="corridor",
@@ -728,6 +746,13 @@ def _classify_corridor(
         try:
             measurement_id = _fire_measurement(candidate, target_ip)
             progress.fired = measurement_id
+        except NoSourceProbe:
+            # Nothing fired, nothing learned: not marked tested, no escalation.
+            logger.info(
+                "AS%d -> AS%d: no connected probe in %s tonight; skipped",
+                candidate.source_asn, candidate.target_asn, candidate.source_cc,
+            )
+            return ClassifyResult(candidate, OUTCOME_NO_SOURCE_PROBE)
         except MeasurementPending as exc:
             # Still running and already paid for: park it for a later run
             # rather than fail the corridor or fire it again. Not marked tested.
@@ -1757,7 +1782,7 @@ def _note_reverification_attempt(
     learned; it keeps its turn). Never raises: bookkeeping must not sink a
     result that's already been filed.
     """
-    if candidate.reverify_finding_id is None or outcome == "pending":
+    if candidate.reverify_finding_id is None or outcome in ("pending", OUTCOME_NO_SOURCE_PROBE):
         return
     with lock:
         try:
@@ -1853,7 +1878,7 @@ def run_batch(time_budget_seconds: float, max_concurrent: int = 5) -> list[Class
     write_lock = threading.Lock()
     in_flight: set[int] = set()
     # (source_asn, target_asn) pairs this run has already tried and gotten
-    # zero probe data (or an uncaught exception) for -- neither leaves the
+    # zero probe data, no source probe, or an uncaught exception for -- none leaves the
     # corridor marked tested, so without tracking it here separately from
     # `in_flight` (which frees up again the instant the worker finishes),
     # the exact same still-untested pair gets re-picked and re-fired for
@@ -1897,7 +1922,9 @@ def run_batch(time_budget_seconds: float, max_concurrent: int = 5) -> list[Class
                     candidate.source_asn, candidate.target_asn, result.outcome,
                     f" ({len(result.escalations)} escalation(s))" if result.escalations else "",
                 )
-                if any(e.reason == "no probe data returned" for e in result.escalations):
+                if result.outcome == OUTCOME_NO_SOURCE_PROBE or any(
+                    e.reason == "no probe data returned" for e in result.escalations
+                ):
                     with write_lock:
                         skip_this_run.add((candidate.source_asn, candidate.target_asn))
                 _note_reverification_attempt(candidate, _attempt_outcome(result), write_lock)
