@@ -4268,7 +4268,19 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   the route servers itself (MARIIX AS23676, Guam IX AS152735).
 - **2026-12-02 — Hub sweep re-run from the backfilled table (replaces the void counts above).** Of 92 hubs, using
   traces since 11-16: 64 agree, 18 disagree, 1 mixed, 9 no evidence (before: 48/16/12/16). Disagreements: MH AS24439
-  #74/75/78/81 and #172 (Tokyo seen, LA labelled; the AS9751 dark-trace trap, as before). Portland seen: #30
+  #74/75/78/81 and #172 (Tokyo seen, LA labelled; not the AS9751 trap after all, see the pin retest below). Portland seen: #30
   (labelled Tokyo), #32 (San Jose, 3 traces), #36 (Sydney). Sydney seen: #31 (San Jose, 2), #123 (LA, 3), #126,
   #129. LA seen: #118, #122, #125 (Tokyo, 6 traces), #176 (Sydney). San Jose seen for #128 (LA). #34 (Honolulu
   labelled, Any2West seen). Single-trace ones are weak. Relabels stay the owner's call (procedure in memory).
+- **2026-12-02 — Pin retest of MH AS24439 #74/75/78/81 and NR AS152706 #172 (owner: "retest ... with pinned targets").**
+  10 one-off traceroutes 247479958..247479977 from each finding's usual probes, to addresses that answer:
+  AS24439 103.202.148.254 (NTA's own space; the nightly 103.202.148.1 never answers) and 64.86.23.1
+  (`nta-ip-64.86.23.1.nta.mh`, Tata-assigned space NTA announces); AS152706 103.36.150.1 (nightly) and 103.36.151.1.
+  **All 20 traces reach the target, all via Tata `tv2-tokyo` -> Tata `pv4-piti` (Guam) -> target**, from FJ/TO 11691,
+  FM 50897/62046/7448, NC 33674/63050/7018 and PG 50365. The Tokyo and Piti hops show the same RTT (NC 243.5 ms), as
+  a Tata MPLS leg would; the target is 31-36 ms past Piti. FM shows the hairpin: 87 ms to Tokyo from Pohnpei, back
+  through Guam to Majuro. Not the dark-trace trap: earlier dark runs stopped at the same Tata Tokyo router, not an IX.
+  Rehearsed on tree copies: Tokyo corroborates 10/10, the LA control escalates 10/10. No earlier owner ruling to keep
+  LA. #172's escalation (escalations.md, "filed via Los Angeles ... via Tokyo") is still open. **Proposed, not applied
+  (owner's call):** relabel all five to Tokyo; pin AS24439 ("64.86.23.1", "103.202.148.254", "103.202.148.230") and
+  AS152706 ("103.36.150.1", "103.36.151.1"). 103.202.148.254/.230 are dynamic hosts, hence 64.86.23.1 first.
