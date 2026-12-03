@@ -80,7 +80,7 @@ def test_a_confirmed_router_is_filed_with_its_replies(conn, atlas):
     assert (row.verdict, row.city, row.measurement_ids) == ("confirmed", "Los Angeles", (100,))
     assert (row.asn, row.hostname) == (1299, "telstra-ic-357282.ip.twelve99-cust.net")
     assert row.replies[0] == rs.Reply(0.83, "Los Angeles", 20473, 6598)
-    assert (row.probes_asked, row.probes_reported, len(row.replies)) == (16, 16, 3)
+    assert (row.probes_asked, row.probes_reported, len(row.replies)) == (len(ALL_PROBES), len(ALL_PROBES), 3)
     assert row.measured_at == "2026-12-03T05:20:00+00:00"
 
 
@@ -135,7 +135,8 @@ def test_probe_groups_take_three_networks_a_city_and_skip_an_empty_one(monkeypat
 
     monkeypatch.setattr(rl, "fetch_probes_near", near)
     groups = rl.probe_groups()
-    assert list(groups) == ["Sydney", "Tokyo", "Los Angeles", "San Francisco Bay Area", "Hong Kong", "Singapore", "Auckland"]
+    assert list(groups) == ["Sydney", "Tokyo", "Los Angeles", "San Francisco Bay Area", "Hong Kong", "Singapore",
+                            "Auckland", "Guam"]
     assert groups["Tokyo"] == [(1, 1), (2, 2), (3, 3)]
 
 
@@ -143,6 +144,15 @@ def test_scenic_routing_can_count_the_cities_it_is_meant_to():
     sydney = (-33.8688, 151.2093)
     counted = {g.label for g in rl.CITY_GROUPS.values() if detour_stops._city_latlon(g.label, sydney)}
     assert counted == {"Sydney", "Portland", "Tokyo", "Los Angeles", "San Francisco Bay Area", "Hong Kong"}
+
+
+def test_a_router_on_guam_is_confirmed_there(conn, atlas):
+    """180.87.60.185 (Tata) answers Tokyo in 32 ms, so only a Guam group can place it (owner, 2026-12-03)."""
+    assert "Guam" in PROBES
+    near, far = [p for p, _ in PROBES["Guam"]], PROBES["Tokyo"][0][0]
+    atlas["results"]["62.115.162.135"] = _all({near[0]: (0.4,), near[1]: (1.2,), far: (32.28,)})
+    rl.fire(conn, TARGETS[:1], PROBES)
+    assert rs.confirmed_cities(conn) == {"62.115.162.135": "Guam"}
 
 
 def test_the_report_shows_each_routers_latest_ping_and_its_detours():

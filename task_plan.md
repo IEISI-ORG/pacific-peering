@@ -4407,3 +4407,12 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - Code review fixes: a verdict other than confirmed is filed only when two networks in every city reported; the export fills an older
     database before anything is pinged; the cron jobs commit only their own paths; the 15-ping limit and `--fire` are tested.
   - First Sunday run is 6 December. 39 routers are waiting, some of them in Suva and Guam, which will come out unplaced.
+- **2026-12-03 — The 15 unnamed routers pinged and filed.** Rounds: Sydney, Portland, Tokyo; then eight cities and Guam for the 12 not
+  confirmed; then 25 Singapore networks, IT&E Guam (62689) and Majuro (52382) for the two Tata routers. Raw files:
+  `temp/unnamed_routers_2026-12-03/`. Backup `findings.db.bak-20261203-pre-unnamed-12`. 42 of 79 routers are confirmed.
+  - Guam is the ninth city in the weekly job (owner). Its three anchors reach Tata the long way round (162 ms or more), so they can't
+    place Tata's Guam routers. IT&E's probe takes 230 ms although AS7131 is an AS6453 neighbour in RIS.
+  - Tata 180.87.60.185 is Guam or Saipan: 32.3 ms from Tokyo and 35.3 ms from Majuro leave no other cable hub in reach. Filed
+    unplaced, since nothing answers within 5 ms. 180.87.60.189 is 40-41 ms further from Tokyo, Singapore and Majuro alike: the Kiribati end.
+  - No Atlas or Globalping probe is connected on AS6453. Two in India are on other Tata companies (50525 AS4755, 61639 AS134674).
+  - For the owner: #306's last stop is now Sydney and its hub label is San Jose.

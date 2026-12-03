@@ -1,11 +1,11 @@
 Router locations by ping, to 2026-12-03
-64 routers, 65 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+79 routers, 92 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
 confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
 Detours: 'now' = the detour's latest supporting run crosses the router.
 
-confirmed (38)
+confirmed (42)
   Hong Kong              202.84.157.38    AS4637 Telstra International Limited  i-96.hkck-core01.telstraglobal.net
       1.6 Hong Kong/AS138997, 1.71 Hong Kong/AS32167, 3.68 Hong Kong/AS3491 ms  [2026-12-03, 247811091]
       on no current detour; earlier runs only: #50, #133
@@ -36,6 +36,12 @@ confirmed (38)
   Los Angeles            213.248.92.107   AS1299 Arelion (fka. Telia Carrier)  telstra-ic-357281.ip.twelve99-cust.net
       1.12 Los Angeles/AS16552, 1.24 Los Angeles/AS20473, 1.53 Los Angeles/AS21699 ms  [2026-12-03, 247812504]
       on no current detour; earlier runs only: #139
+  Los Angeles            4.68.111.54      AS3356 Lumen (Level 3)  (no name)
+      0.85 Los Angeles/AS20473, 1.06 Los Angeles/AS16552, 6.81 Los Angeles/AS21699 ms  [2026-12-03, 247985044, 247988241]
+      now on 1 detour: #301
+  Portland               38.104.108.130   AS174 Cogent Communications  (no name)
+      0.45 Portland/AS16276, 1.13 Portland/AS212317, 1.36 Portland/AS212317 ms  [2026-12-03, 247973506, 247977484, 247981464]
+      now on 6 detours: #65, #66, #67, #237, #311, #335
   San Francisco Bay Area 184.104.194.233  AS6939 Hurricane Electric LLC  100ge0-0-0-9.core1.sjc1.he.net
       2.79 San Francisco Bay Area/AS2497, 3.28 San Francisco Bay Area/AS20473, 8.95 Los Angeles/AS16552 ms  [2026-12-03, 247747269]
       now on 5 detours: #40, #83, #114, #128, #163; earlier runs only: #24, #28, #161
@@ -75,6 +81,12 @@ confirmed (38)
   Singapore              202.84.141.109   AS4637 Telstra International Limited  i-15152.sgcn-core01.telstraglobal.net
       2.28 Singapore/AS141235, 2.67 Singapore/AS3491, 31.55 Hong Kong/AS3491 ms  [2026-12-03, 247810955]
       now on 1 detour: #337
+  Sydney                 154.18.97.50     AS174 Cogent Communications  (no name)
+      0.3 Sydney/AS16552, 0.56 Sydney/AS3491, 91.73 Sydney/AS4826 ms  [2026-12-03, 247973475, 247977457, 247981448]
+      now on 5 detours: #58, #62, #163, #334, #344; earlier runs only: #57, #65
+  Sydney                 202.167.227.222  AS15830 Equinix  (no name)
+      0.55 Sydney/AS4826, 0.56 Sydney/AS153346, 0.65 Sydney/AS16552 ms  [2026-12-03, 247973538, 247977513, 247981482]
+      now on 7 detours: #142, #143, #148, #149, #154, #214, #306
   Sydney                 210.57.5.11      AS4637 Telstra International Limited  unknown.telstraglobal.net
       2.05 Sydney/AS4826, 2.54 Sydney/AS63956, 12.64 Melbourne/AS4826 ms  [2026-12-03, 247805197]
       now on 4 detours: #105, #158, #338, #339; earlier runs only: #90, #91, #97
@@ -121,13 +133,19 @@ confirmed (38)
       0.69 Tokyo/AS3491, 2.11 Tokyo/AS2497, 11.7 Osaka/AS2523 ms  [2026-12-03, 247815188]
       on no current detour
 
-likely (9)
+likely (12)
   Auckland               202.84.227.54    AS4637 Telstra International Limited  i-92.hptw05.telstraglobal.net
       2.37 Auckland/AS38064, 26.6 Sydney/AS4826, 27.55 Sydney/AS63956 ms  [2026-12-03, 247810831]
       now on 1 detour: #175
   Auckland               210.176.42.82    AS4637 Telstra International Limited  unknown.telstraglobal.net
       1.77 Auckland/AS38064, 24.03 Sydney/AS20473, 24.19 Sydney/AS4826 ms  [2026-12-03, 247808144]
       now on 1 detour: #175
+  Los Angeles            81.52.166.62     AS5511 Orange S.A.  (no name)
+      1.64 Los Angeles/AS21699, 8.59 Los Angeles/AS20473, 9.42 San Francisco Bay Area/AS20473 ms  [2026-12-03, 247985004, 247988186]
+      now on 11 detours: #118, #119, #120, #121, #122, #123, #124, #125, #126, #127, #129; earlier runs only: #128
+  Los Angeles            193.251.249.81   AS5511 Orange S.A.  (no name)
+      0.86 Los Angeles/AS21699, 60.44 Los Angeles/AS20473, 64.13 Portland/AS26038 ms  [2026-12-03, 247985042, 247988238]
+      now on 3 detours: #118, #124, #125; earlier runs only: #120
   Los Angeles            206.72.210.65    AS4637 Telstra International Limited  telstra.as4637.any2ix.coresite.com
       0.93 Los Angeles/AS16552, 142.71 Auckland/AS133075, 218.54 Seattle/AS55002 ms  [2026-12-03, 247808060]
       now on 2 detours: #27, #320
@@ -146,6 +164,9 @@ likely (9)
   Sydney                 202.84.141.26    AS4637 Telstra International Limited  i-20208.sydp-core04.telstraglobal.net
       1.49 Sydney/AS20473, 12.18 Melbourne/AS1221, 30.36 Auckland/AS38064 ms  [2026-12-03, 247812449]
       on no current detour; earlier runs only: #28
+  Tokyo                  210.173.173.81   network unknown  (no name)
+      0.63 Tokyo/AS2497, 99.88 San Francisco Bay Area/AS2497 ms  [2026-12-03, 247985005, 247988193]
+      now on 8 detours: #21, #33, #54, #58, #76, #121, #144, #171; earlier runs only: #133
   Tokyo                  202.47.216.210   AS4637 Telstra International Limited  i-94.siko11.telstraglobal.net
       1.95 Tokyo/AS2497, 10.88 Osaka/AS2523, 11.37 Osaka/AS59105 ms  [2026-12-03, 247812539]
       on no current detour
@@ -161,7 +182,7 @@ bound (3)
       11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
       now on 3 detours: #75, #170, #300
 
-unplaced (13)
+unplaced (19)
   -                      114.142.196.166  AS9246 Teleguam Holdings  114-142-196-166.core.static.teleguam.net
       29.52 Tokyo/AS3491, 30.23 Tokyo/AS2497, 37.73 Osaka/AS2523 ms  [2026-12-03, 247744929]
       now on 9 detours: #57, #65, #75, #151, #158, #163, #170, #175, #300; earlier runs only: #32, #101, #105, #120, #153
@@ -171,12 +192,30 @@ unplaced (13)
   -                      202.84.140.222   AS4637 Telstra International Limited  i-10242.sydp-core04.telstraglobal.net
       12.99 Melbourne/AS1221, 30.51 Auckland/AS38064, 36.48 Auckland/AS138398 ms  [2026-12-03, 247802355]
       now on 10 detours: #57, #132, #151, #156, #158, #163, #175, #338, #339, #343; earlier runs only: #90, #133
+  -                      103.73.110.38    AS132528 DIGICEL (AUS) PTY LTD  (no name)
+      50.84 Sydney/AS4826, 51.43 Sydney/AS63956, 51.73 Sydney/AS20473 ms  [2026-12-03, 247985002, 247988180]
+      now on 10 detours: #105, #106, #107, #158, #240, #241, #247, #312, #338, #339
+  -                      216.243.25.207   AS11404 Astound (fka. Wave Broadband)  (no name)
+      91.61 Portland/AS212317, 91.77 Portland/AS26038, 106.61 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247985040, 247988231]
+      now on 4 detours: #35, #36, #37, #40; earlier runs only: #31, #32, #34, #38, #41
   -                      210.176.152.242  AS4637 Telstra International Limited  unknown.telstraglobal.net
       38.06 Sydney/AS4826, 38.44 Sydney/AS63956, 48.39 Melbourne/AS1221 ms  [2026-12-03, 247802381]
       now on 7 detours: #132, #133, #138, #139, #151, #342, #345; earlier runs only: #137
+  -                      38.142.108.162   AS174 Cogent Communications  (no name)
+      92.15 Portland/AS212317, 92.16 Portland/AS26038, 122.18 San Francisco Bay Area/AS2497 ms  [2026-12-03, 247985026, 247988206]
+      now on 3 detours: #32, #33, #39; earlier runs only: #30, #34, #35, #36, #37
+  -                      180.87.60.185    AS6453 TATA Communications (America) Inc  (no name)
+      33.51 Tokyo/AS2497, 35.28 Majuro/AS24439, 46.39 Tokyo/AS59105 ms  [2026-12-03, 247985036, 247988222, 247990170, 247991363]
+      now on 4 detours: #74, #75, #78, #81
+  -                      180.87.60.189    AS6453 TATA Communications (America) Inc  (no name)
+      74.51 Tokyo/AS2497, 76.62 Majuro/AS24439, 86.82 Tokyo/AS59105 ms  [2026-12-03, 247985010, 247988202, 247990179, 247991383]
+      now on 3 detours: #176, #300, #301
   -                      210.57.5.98      AS4637 Telstra International Limited  unknown.telstraglobal.net
       53.59 Sydney/AS4826, 54.18 Sydney/AS63956, 64 Melbourne/AS4826 ms  [2026-12-03, 247808100]
       now on 1 detour: #86; earlier runs only: #50
+  -                      38.120.183.3     AS174 Cogent Communications  (no name)
+      119.8 San Francisco Bay Area/AS2497, 119.98 San Francisco Bay Area/AS20473, 120.03 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247985048, 247988248]
+      now on 2 detours: #21, #22
   -                      134.159.95.229   AS4637 Telstra International Limited  (no name)
       125.02 Los Angeles/AS20473, 125.11 Los Angeles/AS16552, 125.26 Los Angeles/AS21699 ms  [2026-12-03, 247812515]
       on no current detour; earlier runs only: #137
@@ -202,7 +241,13 @@ unplaced (13)
       61.28 San Francisco Bay Area/AS55002, 61.38 San Francisco Bay Area/AS13925, 61.5 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247815212]
       on no current detour
 
-silent (1)
+silent (3)
+  -                      81.52.188.158    AS5511 Orange S.A.  (no name)
+      no reply ms  [2026-12-03, 247985008, 247988197]
+      now on 9 detours: #118, #119, #120, #121, #122, #124, #125, #128, #129
+  -                      51.162.232.133   network unknown  (no name)
+      no reply ms  [2026-12-03, 247985029, 247988212]
+      now on 6 detours: #116, #142, #148, #149, #154, #306; earlier runs only: #117, #214
   -                      202.84.138.89    AS4637 Telstra International Limited  i-10156.sydp-core03.telstraglobal.net
       no reply ms  [2026-12-03, 247811128]
       on no current detour; earlier runs only: #50, #133

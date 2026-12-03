@@ -7,7 +7,7 @@ Owner, 2026-12-03: "code to cover new routers that emerge". Run every Sunday by
    in 10 or more corridor traces, with no city in their name and no ping on
    record (`analysis.router_sightings`).
 2. Ping up to 15 of them, those on most detours first, from data-centre probes
-   on up to three networks in each of eight cities. Confirmed routers are
+   on up to three networks in each of nine cities. Confirmed routers are
    pinged again after 180 days.
 3. File every result in `router_locations` (`analysis.router_store`), rebuild
    `router_detours`, and rewrite the export and the report.
@@ -15,7 +15,8 @@ Owner, 2026-12-03: "code to cover new routers that emerge". Run every Sunday by
 `confirmed` means replies within 5 ms (500 km of fibre) from two networks in one
 city. Any other verdict is filed only when two networks in every city reported,
 because it stands for good: a router is pinged again only if it was confirmed.
-Routers at the Pacific end of a link come out `unplaced`: no group is near.
+Routers at the Pacific end of a link, other than in Guam, come out `unplaced`:
+no group is near.
 
 `uv run pacific-peering-router-locations` only lists what it would ping.
 `--fire` spends credits and writes.
@@ -45,7 +46,7 @@ from pacific_peering.atlas.probes import load_probe_listing
 from pacific_peering.atlas.rate_limit import wait_for_headroom
 from pacific_peering.atlas.router_ping_check import PROBE_RADIUS_KM, create_ping, select_probes, wait_until_done
 from pacific_peering.discovery import bgp_tools
-from pacific_peering.discovery.economy_coordinates import EXTERNAL_HUB_LATLON
+from pacific_peering.discovery.economy_coordinates import ECONOMY_LATLON, EXTERNAL_HUB_LATLON
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +72,7 @@ CITY_GROUPS: dict[str, CityGroup] = {
     "Hong Kong": CityGroup("Hong Kong", EXTERNAL_HUB_LATLON["Hong Kong"]),
     "Singapore": CityGroup("Singapore", (1.3521, 103.8198)),
     "Auckland": CityGroup("Auckland", (-36.8485, 174.7633)),
+    "Guam": CityGroup("Guam", ECONOMY_LATLON["GU"]),  # owner, 2026-12-03; in the region, so never a stop
 }
 
 ProbeGroups = Mapping[str, Sequence[tuple[int, int | None]]]  # city -> (probe ID, its network)

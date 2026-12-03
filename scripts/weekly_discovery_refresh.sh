@@ -60,7 +60,7 @@ echo "=== weekly discovery refresh: $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
 "$UV" run pacific-peering-convergence || echo "Convergence report failed (see above); continuing."
 # Router locations (atlas/router_locations.py, owner 2026-12-03): pings up to
 # 15 routers outside the region that turn up in many corridor traces and that
-# neither a name nor an earlier ping places, from eight cities. Files each
+# neither a name nor an earlier ping places, from nine cities. Files each
 # result in findings.db, then rewrites router_locations_export.jsonl and
 # outputs/reports/router_locations.txt. Spends Atlas credits. Runs before the
 # scenic routing page, which counts stops from the confirmed ones.

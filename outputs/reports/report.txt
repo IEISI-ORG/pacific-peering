@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T10:59:02.792004+00:00                  
+                 Generated: 2026-12-03T11:23:12.658795+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -126,11 +126,11 @@ Just the top 3 cities above account for 90% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 97 make two or more stops and 90 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 98 make two or more stops and 89 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
-US west coast > Sydney                          54      20    23,500    3,000
+US west coast > Sydney                          55      21    23,400    3,000
 Sydney > US west coast                          15       9    23,100    2,600
 Tokyo > Sydney                                  11      10    15,200    3,000
 Sydney > Tokyo                                  10       6    15,000    2,700
@@ -1023,6 +1023,7 @@ MH -> TO (AS132579): detours via be3578.agr51.syd01.atlas.cogentco.com (router i
     RIS observation count: 576  [measurement 245845342]
     measurement 245845342 (from MH); chain: AS24439 -> AS6453 -> AS174 -> AS132579; RIS count 576; RIS agrees.
 NU -> VU (AS132797): detours via ae0.cr3-sjc1.ip4.gtt.net (router in San Jose, no IXP crossing) (San Jose)
+    2 STOPS: Los Angeles/San Jose > Sydney (23 Nov 2026)
     RIS observation count: 0  [measurement 228735990]
     measurement 228735990 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235634521 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235635623 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242768548 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242771180 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees.
 NU -> VU (AS133383): detours via Equinix Sydney (Sydney)
