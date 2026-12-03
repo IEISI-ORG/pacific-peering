@@ -4314,3 +4314,17 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   path through the mainland would explain it, not shown. The "10 ms from Saipan" reading on 246952719 was an analysis
   error: that hop had replies from HE Guam (64.71.131.185, 10.2 ms) and HE Honolulu (131.7 ms), and parsed files keep
   one minimum per hop. `find_router_hub` already skips such hops. Saipan has one Atlas probe, 65653.
+- **2026-12-03 — Applied: #36 -> Portland, #176 -> Los Angeles, AS154100 pinned (owner: "rehearse and apply #36 and
+  #176, pin AS154100").** Rehearsed on tree copies: new labels corroborate 2/2 each, the Sydney controls escalate 2/2
+  each. Live: 4 corroborations, 4 retest rows with measurement IDs, no escalations. Names:
+  `be1.cr4-pdx.bb.as11404.net` and `if-ae-15-2.tcore3.lvw-losangeles.as6453.net` (router form, no IXP crossing).
+  Pin `154100: ("202.1.22.25", "202.1.22.29")`, test-first. Backup `findings.db.bak-20261203-pre-36-176-relabel`.
+  - **Side effect, owner's call: #266** (NC -> KI AS154100, filed Sydney via Equinix Sydney) is the other finding on this
+    target. Traced to the new pin (247731370, probes 33674/63050/7018), 3/3 reach it via Superloop Sydney -> Superloop
+    Tokyo -> Cogent Tokyo -> Tata Tokyo -> Tata Piti: hub Tokyo. Not relabelled; its next nightly retest will escalate.
+- **2026-12-03 — Design started: provenance (where and who) for routers that recur in traces (owner: "shall we design a
+  test framework for those?").** Nothing built. Read-only scan of the cache: 2,298 traces have a router placed off-region
+  by its hostname; 1,463 of them carry on through a later non-Pacific router with no place. That is 361 addresses (136
+  in 5+ measurements, 46 with no owner ASN, 200 with a hostname but no city), seen in runs behind 120 confirmed detours;
+  the 25 most frequent cover 85. Upper bound: some are in-region (AARNet Suva) or customer links. Related: the paused
+  2026-11-17 relabel guard for unnamed hops after the hub.

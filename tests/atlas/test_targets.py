@@ -249,3 +249,10 @@ def test_mh_and_nr_pins_lie_in_announced_space():
         nets = [ipaddress.ip_network(p) for p in prefixes]
         for ip in targets.PINNED_TARGET_IPS[asn]:
             assert any(ipaddress.ip_address(ip) in net for net in nets), ip
+
+
+# AS154100 (KI): the cached first pick 202.1.22.1 never answered in 48 cached traces, so #176's
+# retests ended wherever the last named router was (owner, 2026-12-03: "pin AS154100").
+def test_as154100_retests_trace_the_answering_addresses_only(tmp_path):
+    cache = _cache(tmp_path, 154100, ["202.1.22.0/23", "202.1.22.0/24", "202.1.23.0/24"])
+    assert targets.list_target_ips(154100, cache) == ["202.1.22.25", "202.1.22.29"]

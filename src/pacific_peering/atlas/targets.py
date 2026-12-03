@@ -115,6 +115,11 @@ PINNED_TARGET_IPS: dict[int, tuple[str, ...]] = {
     # AS152706 (NR): same ruling, for #172. The nightly 103.36.150.1 already
     # answers; pinned so a RIS refresh can't move it. 103.36.151.1 is the alternate.
     152706: ("103.36.150.1", "103.36.151.1"),
+    # AS154100 (KI): owner, 2026-12-03, "rehearse and apply #36 and #176, pin
+    # AS154100". The cached first pick 202.1.22.1 never answers (0 of 48 cached
+    # traces). Both answered the offshore sweep and #176's retest from NU, via
+    # Tata Los Angeles -> Tata Piti (Guam).
+    154100: ("202.1.22.25", "202.1.22.29"),
 }
 
 
