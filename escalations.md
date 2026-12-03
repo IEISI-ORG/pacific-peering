@@ -975,3 +975,21 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-02T15:13:28.593786+00:00
 
+## AS9471 (PF) -> AS10131 (CK)
+- measurement: 248068523
+- reason: detour hub differs from the filed finding
+- detail: finding #329 is filed via Sydney; this run left the region via Los Angeles (ae11.cr4-lax2.ip4.gtt.net (router in Los Angeles, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-03T15:16:42.093415+00:00
+
+## AS9471 (PF) -> AS10131 (CK)
+- measurement: 248068918
+- reason: detour hub differs from the filed finding
+- detail: finding #329 is filed via Sydney; this run left the region via Los Angeles (ae11.cr4-lax2.ip4.gtt.net (router in Los Angeles, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-03T15:19:51.006755+00:00
+
+## AS10131 (CK) -> AS9751 (AS)
+- measurement: 248070054
+- reason: detour hub differs from the filed finding
+- detail: finding #30 is filed via Tokyo; this run left the region via Portland (be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-03T15:23:00.791599+00:00
+
