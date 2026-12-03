@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T21:24:29.671822+00:00                  
+                 Generated: 2026-12-03T21:57:22.815884+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -126,12 +126,12 @@ Just the top 3 cities above account for 90% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 102 make two or more stops and 85 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 103 make two or more stops and 84 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
 US west coast > Sydney                          55      21    23,400    3,000
-Sydney > US west coast                          19       9    23,100    2,400
+Sydney > US west coast                          20      10    23,100    2,300
 Tokyo > Sydney                                  11      10    15,200    3,000
 Sydney > Tokyo                                  10       6    15,000    2,700
 US west coast > Tokyo                            4       4    20,000    6,500
@@ -524,6 +524,7 @@ TV -> AS (AS9751): detours via Equinix San Jose, then be1.cr4-pdx.bb.as11404.net
     RIS observation count: 267  [measurement 212050511]
     Tuvalu (AS23917) -> American Samoa (AS9751) -- a fresh TV<->AS pair, a fourth independent confirmation of the Wave-Broadband(AS11404)<->AS9751 adjacency (after MP, VU, PG): `AS23917 -> AS9241 (FINTEL) -> AS6939 (Hurricane Electric) -> AS11404`, target actually reached directly at the end (`103.117.168.1` answered), RIS-agreeing with the identical exact match (267). Crosses **Equinix Sydney** directly (`ixp_crossings` confirms it, member AS6939) -- a genuinely different real crossing than the prior three entries' Equinix San Jose, consistent with Tuvalu's own path (via FINTEL, then south to Australia) differing geographically from MP/VU/PG's routes. Notable: deeper in Wave Broadband's own backbone, a real hostname (`cr3-pdx.bb.as11404.net`) confirms a Portland touchpoint too -- kept `detour_hub` as Sydney to match the actual named-exchange crossing point, not this deeper internal hop, but the Portland evidence is worth keeping on record.
 VU -> AS (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing) (Portland)
+    2 STOPS: Sydney > Los Angeles/San Jose/San Francisco/Portland (2 Dec 2026)
     RIS observation count: 267  [measurement 211613571]
     Telecom Vanuatu (AS9249) -> American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward AS9471, dead-ended on the first address). Path: AS9249 -> AS38442 (Vodafone Fiji) -> AS4637 (Telstra Global) -> AS11404 (Wave Broadband) -> AS9751. Upstream of the target is AS11404, RIS-agreeing with an *exact* match (267) -- landing on the existing MP(AS7131)->AS adjacency (Wave Broadband<->AS9751), a second independent confirmation. **A genuine improvement on that original entry**: this traceroute directly crosses a real, named exchange -- **Equinix San Jose** (`ixp_crossings` confirms it, `in_fishbowl: false`) -- where the original found no IXP crossing at all. A new external hub for this project (added `"San Jose": (37.3382, -121.8863)` to `economy_coordinates.EXTERNAL_HUB_LATLON`), directly observed rather than inferred.
 MP -> NU (AS10025): detours via as7594.syd.edgeix.net.au (router in Sydney, no IXP crossing) (Sydney)

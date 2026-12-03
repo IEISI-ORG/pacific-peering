@@ -337,6 +337,57 @@ _KNOWN_PATTERNS: tuple[tuple[re.Pattern[str], HopLocation], ...] = (
             ),
         ),
     ),
+    (
+        re.compile(r"\.sydnau\d+\.au\.(?:bb|ce)\.gin\.ntt\.net$", re.I),
+        HopLocation(
+            city="Sydney",
+            economy_cc=None,
+            matched_pattern="ntt.net sydnau",
+            evidence_note=(
+                "NTT's Sydney routers (owner, 2026-12-04, on #329). 202.68.65.33 (sydnau05), on PF -> CK "
+                "248068523, is within 1ms of Sydney probes on several networks (248205754); so are "
+                "129.250.2.225 (sydnau05, 248215750) and 129.250.4.28 (sydnau06, 248215753). Singapore "
+                "and Taipei codes are not mapped: neither city has hub coordinates."
+            ),
+        ),
+    ),
+    (
+        re.compile(r"\.tokyjp\d+\.jp\.(?:bb|ce)\.gin\.ntt\.net$", re.I),
+        HopLocation(
+            city="Tokyo",
+            economy_cc=None,
+            matched_pattern="ntt.net tokyjp",
+            evidence_note=(
+                "NTT's Tokyo routers (owner, 2026-12-04). Within 1ms of Tokyo probes: 129.250.5.48 "
+                "(tokyjp05, 248215759) and 129.250.5.91 (tokyjp09, 248215761)."
+            ),
+        ),
+    ),
+    (
+        re.compile(r"\.lsanca\d+\.us\.(?:bb|ce)\.gin\.ntt\.net$", re.I),
+        HopLocation(
+            city="Los Angeles",
+            economy_cc=None,
+            matched_pattern="ntt.net lsanca",
+            evidence_note=(
+                "NTT's Los Angeles routers (owner, 2026-12-04). Within 1ms of Los Angeles probes: "
+                "129.250.3.245 (lsanca07, 248215781) and 129.250.3.129 (lsanca20, 248215789)."
+            ),
+        ),
+    ),
+    (
+        re.compile(r"\.(?:chwa|tkok)hk\d+\.hk\.(?:bb|ce)\.gin\.ntt\.net$", re.I),
+        HopLocation(
+            city="Hong Kong",
+            economy_cc=None,
+            matched_pattern="ntt.net chwahk/tkokhk",
+            evidence_note=(
+                "NTT's Hong Kong routers at Chai Wan and Tseung Kwan O (owner, 2026-12-04). Within 2ms "
+                "of Hong Kong probes: 129.250.2.149 (chwahk03, 248215792) and 129.250.2.51 (tkokhk01, "
+                "248215794)."
+            ),
+        ),
+    ),
 )
 
 

@@ -4450,6 +4450,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - **#329 (PF -> CK, filed Sydney): the label looks right, the nightly check doesn't.** 248068523 and 248068918 go GTT Los Angeles, Telstra
     Auckland (202.84.227.54, 210.176.42.82), NTT Sydney (202.68.65.33), Devoli Sydney (163.47.204.227), then Rarotonga. All four are now
     confirmed by ping. On 11-20 it went HE to Equinix Sydney. The check says Los Angeles because it can't read NTT's names.
-  - **Open for the owner: read NTT names** (`sydnau05` = Sydney). `ntt_whatif.py` over 1,231 cached traces: #329 reads Sydney, and only #119
+  - **Done 2026-12-04, see the next entry: read NTT names** (`sydnau05` = Sydney). `ntt_whatif.py` over 1,231 cached traces: #329 reads Sydney, and only #119
     (FJ -> WF, filed Los Angeles, read as Sydney today) changes, to Singapore. Leaving out Singapore changes #329 alone.
   - #329's retest is still to do in a few days (owner agreed). Its two escalations stay open until then.
+- **2026-12-04 — NTT names read, and #119 checked (owner: "yes, teach it NTT names, and look at #119").** Work in `temp/ntt_119_2026-12-04/`.
+  - Patterns in `hop_geolocation` for `sydnau`, `tokyjp`, `lsanca`, `chwahk` and `tkokhk` under `gin.ntt.net`. No cached supporting trace of a detour
+    changes its hub (1,231 traces). Rehearsed on a tree copy: 248068523 and 248068918 both support #329 as Sydney.
+  - **#119 (FJ -> WF): Los Angeles is right, no relabel.** Path: Suva, AARNet Sydney, NTT Singapore, Orange Singapore (81.52.170.107), Orange Los Angeles
+    (81.52.166.62, confirmed by ping), Wallis. Four retests from probe 11691 (248215709, 248215718, 248215732, 248215742) agree; the two to 27.125.192.1
+    use 81.52.200.98 instead, which doesn't answer ping but is 140 ms before Wallis, like the Los Angeles router. The check reads Sydney because
+    Orange's routers have no names.
+  - **Open for the owner: add 81.52.166.62 (Orange, Los Angeles) to `LOCATED_ROUTERS`.** `whatif.py ntt+orange`: #119, #120, #123, #126 and #128 then read
+    as their filed Los Angeles; #121 (GU) and #129 (VU), filed Tokyo, read Los Angeles. #122 (MP) and #125 (PF) are the other Wallis detours filed as
+    Tokyo, and the 12-02 sweep saw Los Angeles for both. Retest all four before adding it.

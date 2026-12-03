@@ -82,7 +82,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 <body>
 <div class="wrap">
     <h1>Pacific Peering — Regional Routing Report</h1>
-    <div class="meta">Generated 2026-12-03T21:24:31.198805+00:00</div>
+    <div class="meta">Generated 2026-12-03T21:57:23.955223+00:00</div>
 
     <div class="feedback-box"><strong>Found a bug?</strong> This report is generated
         automatically, and bugs very likely remain in both the code and the data. If
@@ -453,11 +453,11 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
         out-of-fishbowl traffic funnels through three physical places.</div>
 
     <h2>Findings: scenic routing</h2>
-    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 102 make two or more stops and 85 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.</p>
+    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 103 make two or more stops and 84 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.</p>
     <table>
         <thead><tr><th>Stops, in order</th><th>Detours</th><th>Reached target</th>
             <th>Typical path (km)</th><th>Direct (km)</th></tr></thead>
-        <tbody><tr><td>US west coast &gt; Sydney</td><td>55</td><td>21</td><td>23,400</td><td>3,000</td></tr><tr><td>Sydney &gt; US west coast</td><td>19</td><td>9</td><td>23,100</td><td>2,400</td></tr><tr><td>Tokyo &gt; Sydney</td><td>11</td><td>10</td><td>15,200</td><td>3,000</td></tr><tr><td>Sydney &gt; Tokyo</td><td>10</td><td>6</td><td>15,000</td><td>2,700</td></tr><tr><td>US west coast &gt; Tokyo</td><td>4</td><td>4</td><td>20,000</td><td>6,500</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast</td><td>1</td><td>0</td><td>20,600</td><td>4,300</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
+        <tbody><tr><td>US west coast &gt; Sydney</td><td>55</td><td>21</td><td>23,400</td><td>3,000</td></tr><tr><td>Sydney &gt; US west coast</td><td>20</td><td>10</td><td>23,100</td><td>2,300</td></tr><tr><td>Tokyo &gt; Sydney</td><td>11</td><td>10</td><td>15,200</td><td>3,000</td></tr><tr><td>Sydney &gt; Tokyo</td><td>10</td><td>6</td><td>15,000</td><td>2,700</td></tr><tr><td>US west coast &gt; Tokyo</td><td>4</td><td>4</td><td>20,000</td><td>6,500</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast</td><td>1</td><td>0</td><td>20,600</td><td>4,300</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
     </table>
     <p>Three stops or more:</p><div><strong>FM -&gt; WS (AS150321)</strong>, measurement 247753999<br><div class="stops stops-3">4 STOPS: Tokyo &gt; Sydney &gt; San Jose/San Francisco/Portland &gt; Sydney (3 Dec 2026)</div></div>
     <p><a href="https://pacific-peering.ieisi.org/scenic-routing">See it as a map</a>, updated monthly.</p>
@@ -681,7 +681,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">VU -&gt; AS
                 (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)
                 (Portland)</div>
-            
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Los Angeles/San Jose/San Francisco/Portland (2 Dec 2026)</div>
             <div>RIS observation count: 267
                 &middot; measurement 211613571</div>
             <details class="note"><summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward…</summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward AS9471, dead-ended on the first address). Path: AS9249 -&gt; AS38442 (Vodafone Fiji) -&gt; AS4637 (Telstra Global) -&gt; AS11404 (Wave Broadband) -&gt; AS9751. Upstream of the target is AS11404, RIS-agreeing with an *exact* match (267) -- landing on the existing MP(AS7131)-&gt;AS adjacency (Wave Broadband&lt;-&gt;AS9751), a second independent confirmation. **A genuine improvement on that original entry**: this traceroute directly crosses a real, named exchange -- **Equinix San Jose** (`ixp_crossings` confirms it, `in_fishbowl: false`) -- where the original found no IXP crossing at all. A new external hub for this project (added `&quot;San Jose&quot;: (37.3382, -121.8863)` to `economy_coordinates.EXTERNAL_HUB_LATLON`), directly observed rather than inferred.</details>

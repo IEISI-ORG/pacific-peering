@@ -200,3 +200,32 @@ def test_hnl_only_counts_on_hurricane_electric():
     # Level3's hnl1-ar3 (one measurement, 211510435) is not yet checked against a hop.
     assert resolve_hostname("hnl1-ar3-ae21-0.3549.level3.net") is None
     assert resolve_hostname("core1.hnl1.he.net.example.com") is None
+
+
+# NTT names a router `<router>.<city><country>NN.<country>.bb|ce.gin.ntt.net` (owner, 2026-12-04, on #329).
+# Real names from the PTR cache; 202.68.65.33 is the Sydney router that #329's traces 248068523 and 248068918 cross.
+NTT_NAMES = {
+    "Sydney": ("ce-0-0-2-100.a00.sydnau05.au.ce.gin.ntt.net", "ae-2.r22.sydnau05.au.bb.gin.ntt.net",
+               "ae-3.a00.sydnau06.au.bb.gin.ntt.net"),
+    "Tokyo": ("ae-7.r35.tokyjp05.jp.bb.gin.ntt.net", "ae-10.a01.tokyjp09.jp.bb.gin.ntt.net"),
+    "Los Angeles": ("ae-3.a03.lsanca07.us.bb.gin.ntt.net", "ae-4.a03.lsanca20.us.bb.gin.ntt.net",
+                    "xe-3-5-2-1.a04.lsanca07.us.ce.gin.ntt.net"),
+    "Hong Kong": ("ae-18.a00.chwahk03.hk.bb.gin.ntt.net", "ae-13.r28.tkokhk01.hk.bb.gin.ntt.net"),
+}
+
+
+def test_ntt_site_codes():
+    for city, names in NTT_NAMES.items():
+        for name in names:
+            loc = resolve_hostname(name)
+            assert loc is not None, name
+            assert (loc.city, loc.economy_cc) == (city, None), name
+
+
+def test_ntt_codes_only_count_on_ntt_names_and_only_for_hub_cities():
+    for name in (n for names in NTT_NAMES.values() for n in names):
+        assert resolve_hostname(f"{name}.example.com") is None, name
+        assert resolve_hostname(name.replace("gin.ntt.net", "example.net")) is None, name
+    # Singapore and Taipei have no hub coordinates, so a trace ending there would be escalated (owner: leave Singapore out).
+    assert resolve_hostname("ae-18.r25.sngpsi07.sg.bb.gin.ntt.net") is None
+    assert resolve_hostname("ae-4.r24.taiptw01.tw.bb.gin.ntt.net") is None
