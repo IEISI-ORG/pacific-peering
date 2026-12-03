@@ -4329,7 +4329,8 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   the 25 most frequent cover 85. Upper bound: some are in-region (AARNet Suva) or customer links. Related: the paused
   2026-11-17 relabel guard for unnamed hops after the hub.
 - **2026-12-03 — Scenic routing (owner: 2 and 3+ stop labels highlighted in the report, and a tube map page updated
-  monthly).** Design: `docs/superpowers/specs/2026-12-03-scenic-routing-design.md`, awaiting the owner's approval. Owner's
+  monthly).** Design: `docs/superpowers/specs/2026-12-03-scenic-routing-design.md`, approved by the owner 2026-12-03 ("approved, complete
+  work on this after 4pm": build starts after 16:00 AEST that day, plan first). Owner's
   rulings: named "scenic routing", not "rim map"; Honolulu isn't a stop; 3+ shows current data only; monthly edition built
   by the Sunday job (approach A); a detour drops out as soon as one newer retest comes back as local transit.
   - Preview live at `/scenic-routing` (44d5ea3): hand-made, `noindex`, not linked. 187 current detours, 92 with 2+ stops

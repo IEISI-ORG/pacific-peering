@@ -1,6 +1,6 @@
 # Scenic routing: stops per detour in the report, and a monthly tube map page
 
-Status: written for the owner's approval, 2026-12-03. A hand-made preview of the page is live (commit 44d5ea3). The rest
+Status: approved by the owner, 2026-12-03. A hand-made preview of the page is live (commit 44d5ea3). The rest
 is not built.
 
 ## Why
