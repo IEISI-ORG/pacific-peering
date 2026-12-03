@@ -4422,3 +4422,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - Open, for the owner: the nightly check will still read San Jose and escalate "detour hub differs" at the next retest (due about
     7 December). It reads router names only, and 202.167.227.222 has none. Fixing it needs both that address read as Sydney and a longer gap
     limit. Reading the address as Sydney changes no other finding's hub (#142, #143, #148, #149, #154, #214 are Sydney already).
+- **2026-12-03 — 210.176.152.242 is in Honiara (owner: "let's try a regional 'carpet bomb' ping test", then "yes, file it and look up
+  the other registrations").** Files: `temp/carpet_210.176.152.242_2026-12-03/`. Pings 248000285, 248000287 and 248000301; Globalping
+  2PIbKycxiZuTu5Eme00021cJl. The other end, .241, is about 2 ms from three Sydney networks.
+  - Direction: .242 is in 83 Atlas and 18 Globalping traces, all from probes outside the Solomons. .241 is in 66 Globalping traces, all
+    from Honiara, and in no Atlas trace. No trace has both: a router answers from the interface the packet came in on.
+  - Registrations of the other unconfirmed routers name only large blocks, no site. The hops either side say more (not filed):
+    210.57.53.144 and .145 are probably a Telstra-Tata /31 in Tokyo; 210.57.5.98 is followed by Datec (PG) and 38.120.183.3 by FINTEL
+    (Suva), so both are probably the customer end of a link, like .242.

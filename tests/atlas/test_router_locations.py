@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import replace
 from datetime import datetime, timezone
 
 import pytest
@@ -172,6 +173,14 @@ def test_the_report_shows_each_routers_latest_ping_and_its_detours():
     assert "Los Angeles" in line and "AS1299 Arelion" in line
     assert "now on 1 detour: #57; earlier runs only: #90" in text
     assert "on no current detour" in text
+
+
+def test_the_report_shows_a_note_only_where_there_is_one():
+    plain = rs.RouterLocation("8.0.0.1", 1299, None, "likely", "Tokyo", (), 1, 1, (1,), "2026-12-03T00:00:00+00:00")
+    noted = replace(plain, address="8.0.0.2", note="customer end of a link")
+    text = rl.render([plain, noted], {}, {})
+    assert text.count("note: ") == 1
+    assert "note: customer end of a link" in text.split("8.0.0.2")[1]
 
 
 # --- the whole command, on a small copy of the project's files -------------------

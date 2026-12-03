@@ -39,7 +39,7 @@ class Reply:
     rtt_ms: float
     city: str
     asn: int | None
-    probe_id: int
+    probe_id: int | None  # None for Globalping, whose probes have no IDs
 
 
 @dataclass(frozen=True)
@@ -54,8 +54,9 @@ class RouterLocation:
     replies: tuple[Reply, ...]  # fastest first
     probes_asked: int
     probes_reported: int
-    measurement_ids: tuple[int, ...]
+    measurement_ids: tuple[int | str, ...]  # Atlas numbers, or Globalping's text IDs
     measured_at: str
+    note: str | None = None  # what the ping alone doesn't say, for rows filed by hand
 
 
 @dataclass(frozen=True)
@@ -74,10 +75,11 @@ def add(conn: sqlite3.Connection, row: RouterLocation) -> bool:
     with conn:
         cursor = conn.execute(
             "INSERT INTO router_locations (address, asn, hostname, verdict, city, replies, probes_asked, "
-            "probes_reported, measurement_ids, measured_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "probes_reported, measurement_ids, measured_at, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(address, measurement_ids) DO NOTHING",
             (row.address, row.asn, row.hostname, row.verdict, row.city, json.dumps([astuple(r) for r in row.replies]),
-             row.probes_asked, row.probes_reported, json.dumps(sorted(row.measurement_ids)), row.measured_at),
+             row.probes_asked, row.probes_reported, json.dumps(sorted(row.measurement_ids, key=str)), row.measured_at,
+             row.note),
         )
     return cursor.rowcount == 1
 
@@ -90,6 +92,7 @@ def all_locations(conn: sqlite3.Connection) -> list[RouterLocation]:
             r["address"], r["asn"], r["hostname"], r["verdict"], r["city"],
             tuple(Reply(*reply) for reply in json.loads(r["replies"])),
             r["probes_asked"], r["probes_reported"], tuple(json.loads(r["measurement_ids"])), r["measured_at"],
+            r["note"],
         )
         for r in rows
     ]
@@ -131,7 +134,11 @@ def detours_by_router(conn: sqlite3.Connection) -> dict[str, list[DetourCrossing
 
 def export_jsonl(conn: sqlite3.Connection, path: Path = DEFAULT_EXPORT_PATH) -> int:
     """Write every ping run as one JSON object per line. Old lines never change, so a week's diff is its new pings."""
-    lines = [json.dumps(asdict(row), sort_keys=True) for row in all_locations(conn)]
+    objects = [asdict(row) for row in all_locations(conn)]
+    for obj in objects:
+        if obj["note"] is None:
+            del obj["note"]
+    lines = [json.dumps(obj, sort_keys=True) for obj in objects]
     write_atomically(path, "".join(f"{line}\n" for line in lines))
     return len(lines)
 

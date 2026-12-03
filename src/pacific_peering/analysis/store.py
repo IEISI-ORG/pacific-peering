@@ -177,6 +177,7 @@ CREATE TABLE IF NOT EXISTS router_locations (
     probes_reported INTEGER NOT NULL,
     measurement_ids TEXT NOT NULL, -- JSON list
     measured_at TEXT NOT NULL,
+    note TEXT,                     -- for rows filed by hand, NULL otherwise
     UNIQUE(address, measurement_ids)
 );
 -- Which public detours cross which router. Rebuilt whole from the cached
@@ -198,8 +199,19 @@ def connect(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
-    conn.executescript(_SCHEMA)
+    _apply_schema(conn)
     return conn
+
+
+def _apply_schema(conn: sqlite3.Connection) -> None:
+    """Create what's missing, including columns added since an existing database was made."""
+    conn.executescript(_SCHEMA)
+    if "note" not in {r[1] for r in conn.execute("PRAGMA table_info(router_locations)")}:
+        try:
+            conn.execute("ALTER TABLE router_locations ADD COLUMN note TEXT")  # databases from before 2026-12-03
+        except sqlite3.OperationalError as e:
+            if "duplicate column name" not in str(e):  # otherwise another process has just added it
+                raise
 
 
 @dataclass(frozen=True)

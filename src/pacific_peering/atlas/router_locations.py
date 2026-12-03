@@ -127,7 +127,7 @@ def location_from_results(
         if rtts:
             city, asn = where[r["prb_id"]]
             replies.append(Reply(round(min(rtts), 2), city, asn, r["prb_id"]))
-    replies.sort(key=lambda r: (r.rtt_ms, r.probe_id))
+    replies.sort(key=lambda r: (r.rtt_ms, r.probe_id or 0))
     verdict, city_found = router_sightings.judge(replies)
     return RouterLocation(
         target.address, target.asn, target.hostname, verdict, city_found, tuple(replies[:REPLIES_KEPT]),
@@ -208,6 +208,8 @@ def render(
             lines.append(f"  {r.city or '-':<22} {r.address:<15}  {network}  {r.hostname or '(no name)'}")
             lines.append(f"      {fastest} ms  [{r.measured_at[:10]}, {ids}]")
             lines.append(f"      {_detour_text(detours.get(r.address, []))}")
+            if r.note:
+                lines.append(f"      note: {r.note}")
         lines.append("")
     return "\n".join(lines)
 

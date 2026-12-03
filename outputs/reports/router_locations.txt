@@ -1,5 +1,5 @@
 Router locations by ping, to 2026-12-03
-79 routers, 92 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+79 routers, 93 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
 confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
@@ -133,13 +133,17 @@ confirmed (42)
       0.69 Tokyo/AS3491, 2.11 Tokyo/AS2497, 11.7 Osaka/AS2523 ms  [2026-12-03, 247815188]
       on no current detour
 
-likely (12)
+likely (13)
   Auckland               202.84.227.54    AS4637 Telstra International Limited  i-92.hptw05.telstraglobal.net
       2.37 Auckland/AS38064, 26.6 Sydney/AS4826, 27.55 Sydney/AS63956 ms  [2026-12-03, 247810831]
       now on 1 detour: #175
   Auckland               210.176.42.82    AS4637 Telstra International Limited  unknown.telstraglobal.net
       1.77 Auckland/AS38064, 24.03 Sydney/AS20473, 24.19 Sydney/AS4826 ms  [2026-12-03, 247808144]
       now on 1 detour: #175
+  Honiara                210.176.152.242  AS4637 Telstra International Limited  unknown.telstraglobal.net
+      0.4 Honiara/AS132468 ms  [2026-12-03, 2PIbKycxiZuTu5Eme00021cJl]
+      now on 7 detours: #132, #133, #138, #139, #151, #342, #345; earlier runs only: #137
+      note: customer end of a Telstra link from Sydney, 210.176.152.240/30, registered as TELSTRA_SOLOMON_ISLANDS_SUBMARINE_CABLE; the router is probably SISCC's. Pinged from Globalping, as Atlas has no connected Solomons probe. Closest of 429 Atlas probes: 35.5 ms, Sydney (248000285, 248000287, 248000301)
   Los Angeles            81.52.166.62     AS5511 Orange S.A.  (no name)
       1.64 Los Angeles/AS21699, 8.59 Los Angeles/AS20473, 9.42 San Francisco Bay Area/AS20473 ms  [2026-12-03, 247985004, 247988186]
       now on 11 detours: #118, #119, #120, #121, #122, #123, #124, #125, #126, #127, #129; earlier runs only: #128
@@ -182,7 +186,7 @@ bound (3)
       11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
       now on 3 detours: #75, #170, #300
 
-unplaced (19)
+unplaced (18)
   -                      114.142.196.166  AS9246 Teleguam Holdings  114-142-196-166.core.static.teleguam.net
       29.52 Tokyo/AS3491, 30.23 Tokyo/AS2497, 37.73 Osaka/AS2523 ms  [2026-12-03, 247744929]
       now on 9 detours: #57, #65, #75, #151, #158, #163, #170, #175, #300; earlier runs only: #32, #101, #105, #120, #153
@@ -198,9 +202,6 @@ unplaced (19)
   -                      216.243.25.207   AS11404 Astound (fka. Wave Broadband)  (no name)
       91.61 Portland/AS212317, 91.77 Portland/AS26038, 106.61 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247985040, 247988231]
       now on 4 detours: #35, #36, #37, #40; earlier runs only: #31, #32, #34, #38, #41
-  -                      210.176.152.242  AS4637 Telstra International Limited  unknown.telstraglobal.net
-      38.06 Sydney/AS4826, 38.44 Sydney/AS63956, 48.39 Melbourne/AS1221 ms  [2026-12-03, 247802381]
-      now on 7 detours: #132, #133, #138, #139, #151, #342, #345; earlier runs only: #137
   -                      38.142.108.162   AS174 Cogent Communications  (no name)
       92.15 Portland/AS212317, 92.16 Portland/AS26038, 122.18 San Francisco Bay Area/AS2497 ms  [2026-12-03, 247985026, 247988206]
       now on 3 detours: #32, #33, #39; earlier runs only: #30, #34, #35, #36, #37

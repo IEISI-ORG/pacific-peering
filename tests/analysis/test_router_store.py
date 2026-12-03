@@ -123,3 +123,56 @@ def test_rebuilding_the_findings_db_brings_the_locations_back(conn, tmp_path: Pa
     monkeypatch.setattr(store, "connect", connect)
     store.import_jsonl(tmp_path / "findings.jsonl", db, tmp_path / "routers.jsonl")
     assert rs.confirmed_cities(connect()) == {ROUTER: "Los Angeles"}
+
+
+def _empty_db() -> sqlite3.Connection:
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    store._apply_schema(c)
+    return c
+
+
+def test_a_globalping_result_and_its_note_survive_the_export(conn, tmp_path):
+    row = rs.RouterLocation(ROUTER, 4637, None, "likely", "Honiara", (rs.Reply(0.4, "Honiara", 132468, None),),
+                            1, 1, ("2PIbKycxiZuTu5Eme00021cJl",), "2026-12-03T11:00:00+00:00", note="customer end")
+    rs.add(conn, row)
+    rs.export_jsonl(conn, tmp_path / "r.jsonl")
+    other = _empty_db()
+    assert rs.import_jsonl(other, tmp_path / "r.jsonl") == 1
+    assert rs.all_locations(other) == [row]
+
+
+def test_a_row_without_a_note_is_exported_as_before_notes_existed(conn, tmp_path):
+    rs.add(conn, _row("confirmed", "Tokyo", "2026-12-03T06:00:00+00:00"))
+    rs.export_jsonl(conn, tmp_path / "r.jsonl")
+    assert '"note"' not in (tmp_path / "r.jsonl").read_text()  # so old lines never change
+    other = _empty_db()
+    rs.import_jsonl(other, tmp_path / "r.jsonl")
+    assert rs.all_locations(other)[0].note is None
+
+
+def test_an_older_database_gains_the_note_column_and_keeps_its_rows():
+    old = _empty_db()
+    rs.add(old, _row("confirmed", "Tokyo", "2026-12-03T06:00:00+00:00"))
+    old.execute("ALTER TABLE router_locations DROP COLUMN note")
+    store._apply_schema(old)
+    store._apply_schema(old)  # the second time it is already there
+    assert [(r.city, r.note) for r in rs.all_locations(old)] == [("Tokyo", None)]
+
+
+class _BeatenToIt(sqlite3.Connection):
+    """Another process adds the column between this one's check and its ALTER."""
+
+    def execute(self, sql, *args):
+        if sql.startswith("ALTER TABLE router_locations ADD"):
+            super().execute(sql)
+        return super().execute(sql, *args)
+
+
+def test_two_processes_adding_the_note_column_at_once_both_carry_on():
+    old = sqlite3.connect(":memory:", factory=_BeatenToIt)
+    old.row_factory = sqlite3.Row
+    old.executescript(store._SCHEMA)
+    old.execute("ALTER TABLE router_locations DROP COLUMN note")
+    store._apply_schema(old)
+    assert rs.add(old, _row("confirmed", "Tokyo", "2026-12-03T06:00:00+00:00")) is True
