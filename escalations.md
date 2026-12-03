@@ -992,4 +992,5 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #30 is filed via Tokyo; this run left the region via Portland (be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-03T15:23:00.791599+00:00
+- resolved: 2026-12-04 -- relabelled Tokyo -> Portland (owner: "retest #30 and #118 now", relabel if they agree). Four retests from probe 22761 (248204957 and 248205017 to 103.117.168.1, 248205024 and 248205140 to 38.111.133.1) all go GTT Los Angeles, San Jose, then Wave Portland, and reach the target about 91 ms later.
 

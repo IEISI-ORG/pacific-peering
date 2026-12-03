@@ -82,7 +82,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 <body>
 <div class="wrap">
     <h1>Pacific Peering — Regional Routing Report</h1>
-    <div class="meta">Generated 2026-12-03T15:24:14.444934+00:00</div>
+    <div class="meta">Generated 2026-12-03T21:24:31.198805+00:00</div>
 
     <div class="feedback-box"><strong>Found a bug?</strong> This report is generated
         automatically, and bugs very likely remain in both the code and the data. If
@@ -412,21 +412,21 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS</td>
         </tr><tr>
             <td>Los Angeles</td>
-            <td>35</td>
-            <td>17%</td>
+            <td>36</td>
+            <td>18%</td>
             <td>9</td>
             <td>Melanesia, Micronesia, Polynesia</td>
             <td>FJ, FM, GU, KI, MH, NR, PF, PW, WF</td>
         </tr><tr>
             <td>Tokyo</td>
-            <td>27</td>
-            <td>13%</td>
+            <td>25</td>
+            <td>12%</td>
             <td>9</td>
             <td>Melanesia, Micronesia, Polynesia</td>
-            <td>AS, GU, KI, MH, NC, NR, PW, SB, WF</td>
+            <td>GU, KI, MH, NC, NR, PW, SB, WF</td>
         </tr><tr>
             <td>Portland</td>
-            <td>14</td>
+            <td>15</td>
             <td>7%</td>
             <td>4</td>
             <td>Polynesia</td>
@@ -453,11 +453,11 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
         out-of-fishbowl traffic funnels through three physical places.</div>
 
     <h2>Findings: scenic routing</h2>
-    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 98 make two or more stops and 89 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.</p>
+    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 102 make two or more stops and 85 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.</p>
     <table>
         <thead><tr><th>Stops, in order</th><th>Detours</th><th>Reached target</th>
             <th>Typical path (km)</th><th>Direct (km)</th></tr></thead>
-        <tbody><tr><td>US west coast &gt; Sydney</td><td>55</td><td>21</td><td>23,400</td><td>3,000</td></tr><tr><td>Sydney &gt; US west coast</td><td>15</td><td>9</td><td>23,100</td><td>2,600</td></tr><tr><td>Tokyo &gt; Sydney</td><td>11</td><td>10</td><td>15,200</td><td>3,000</td></tr><tr><td>Sydney &gt; Tokyo</td><td>10</td><td>6</td><td>15,000</td><td>2,700</td></tr><tr><td>US west coast &gt; Tokyo</td><td>4</td><td>4</td><td>20,000</td><td>6,500</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast</td><td>1</td><td>0</td><td>20,600</td><td>4,300</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
+        <tbody><tr><td>US west coast &gt; Sydney</td><td>55</td><td>21</td><td>23,400</td><td>3,000</td></tr><tr><td>Sydney &gt; US west coast</td><td>19</td><td>9</td><td>23,100</td><td>2,400</td></tr><tr><td>Tokyo &gt; Sydney</td><td>11</td><td>10</td><td>15,200</td><td>3,000</td></tr><tr><td>Sydney &gt; Tokyo</td><td>10</td><td>6</td><td>15,000</td><td>2,700</td></tr><tr><td>US west coast &gt; Tokyo</td><td>4</td><td>4</td><td>20,000</td><td>6,500</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast</td><td>1</td><td>0</td><td>20,600</td><td>4,300</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
     </table>
     <p>Three stops or more:</p><div><strong>FM -&gt; WS (AS150321)</strong>, measurement 247753999<br><div class="stops stops-3">4 STOPS: Tokyo &gt; Sydney &gt; San Jose/San Francisco/Portland &gt; Sydney (3 Dec 2026)</div></div>
     <p><a href="https://pacific-peering.ieisi.org/scenic-routing">See it as a map</a>, updated monthly.</p>
@@ -591,8 +591,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <details class="note"><summary>PNG DataCo (AS17828) -&gt; Telecom Vanuatu (AS9249) -- a genuinely untested economy pair before this measurement (PG&lt;-&gt;VU, both Melanesian), picked to check…</summary>PNG DataCo (AS17828) -&gt; Telecom Vanuatu (AS9249) -- a genuinely untested economy pair before this measurement (PG&lt;-&gt;VU, both Melanesian), picked to check whether regional Melanesian traffic stays in-region or detours externally like every other corridor tested this session. Grepped first: confirmed untested. Result: fully contiguous, zero gaps -- AS17828 -&gt; AS4826 (Vocus Connect, already established as PNG DataCo&#x27;s own upstream from an earlier tranche) -&gt; AS1221 (Telstra Limited, Australia&#x27;s domestic backbone) -&gt; AS4637 (Telstra Global, the international arm of the same company) -&gt; AS38442 (Vodafone Fiji) -&gt; AS9249. Upstream of the target is AS38442, RIS-agreeing with an *exact* match (1,346) -- this project&#x27;s very first confirmed finding, now independently reinforced a **fifth** time, from a fifth distinct vantage point. Different in kind from the NC-sourced detours to the same target: no hop landed inside any registered IXP LAN prefix this time (`ixp_crossings` empty) -- straight Tier-1 transit through Telstra&#x27;s own network (its domestic and international ASNs both appearing back-to-back) rather than a named-exchange crossing, so `detour_ix_name` records that honestly rather than implying an IXP that isn&#x27;t there, same convention already used for the AS3605-&gt;AS17893 Tokyo/Cogent entry. Five independent measurements, five different source networks, one identical destination adjacency -- AS38442&#x27;s role as Fiji&#x27;s real gateway to Vanuatu is about as solidly established as any single fact in this project.</details>
         </div><div class="detour-card">
             <div class="headline">CK -&gt; AS
-                (AS9751): detours via AS174 (Cogent Communications) -- international transit
-                (Tokyo)</div>
+                (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)
+                (Portland)</div>
             
             <div>RIS observation count: 1055
                 &middot; measurement 211719803</div>
@@ -601,7 +601,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">FJ -&gt; AS
                 (AS9751): detours via AS11404 (Wave Broadband) -- international transit
                 (San Jose)</div>
-            
+            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Portland (4 Nov 2026)</div>
             <div>RIS observation count: 267
                 &middot; measurement 212091988</div>
             <details class="note"><summary>University of the South Pacific (AS24390, Fiji) -&gt; American Samoa (AS9751) -- a fresh FJ&lt;-&gt;AS pair, sourced via the same AS24390 vantage already used once…</summary>University of the South Pacific (AS24390, Fiji) -&gt; American Samoa (AS9751) -- a fresh FJ&lt;-&gt;AS pair, sourced via the same AS24390 vantage already used once before for a FJ-&gt;VU corridor (Emalus Campus). A fifth independent confirmation of the Wave-Broadband(AS11404)&lt;-&gt;AS9751 adjacency (after MP, VU, PG, TV): `AS24390 -&gt; AS7575 (AARNet) -&gt; AS11404`, target actually reached directly at the end (`103.117.168.1` answered), RIS-agreeing with the identical exact match (267). No IXP crossing this time (`ixp_crossings` empty) -- checked AS11404&#x27;s real PeeringDB facility list directly before keeping the hub: genuine presence at multiple San Jose facilities (Equinix SV1/SV5/SV10, CoreSite SV1), matching the majority (MP/VU/PG) of prior entries for this adjacency, so kept `detour_hub` as San Jose rather than guess from the one TV entry&#x27;s different real Sydney crossing. `has_routing_loop` correctly returned `False`.</details>
@@ -1467,8 +1467,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <details class="note"><summary>Tuvalu (AS23917) -&gt; Interchange Ltd (AS45495) -- **first-ever confirmation with AS45495 as the actual target** (its only prior appearance in this dataclass was…</summary>Tuvalu (AS23917) -&gt; Interchange Ltd (AS45495) -- **first-ever confirmation with AS45495 as the actual target** (its only prior appearance in this dataclass was as an intermediate hop in the PW-&gt;AS45935/Wantok entry, and an earlier PW-&gt;AS45495 measurement this session went dark with no real signal at all). `AS23917 -&gt; AS9241 (FINTEL) -&gt; AS6939 (Hurricane Electric) -&gt; AS15830 (Equinix)`, target never resolved, but both AS6939 and AS15830 resolve via `peeringdb_netixlan` directly at **Equinix Sydney** (`ixp_crossings` confirms both hops), RIS-agreeing with the identical exact match (336) -- AS15830 (Equinix&#x27;s own route-server/fabric ASN) is exactly the real neighbor already identified for AS45495 when the earlier PW measurement was investigated and found inconclusive. This measurement resolves that gap with real evidence.</details>
         </div><div class="detour-card">
             <div class="headline">CK -&gt; WF
-                (AS45879): detours via AS5511 (Opentransit Orange S.A.) -- international transit
-                (Tokyo)</div>
+                (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.A.)
+                (Los Angeles)</div>
             
             <div>RIS observation count: 1665
                 &middot; measurement 211750685</div>
@@ -1477,7 +1477,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">FJ -&gt; WF
                 (AS45879): detours via AS2914 (NTT), then AS5511 (Opentransit Orange S.A.) -- international transit
                 (Los Angeles)</div>
-            
+            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Los Angeles (5 Nov 2026)</div>
             <div>RIS observation count: 1665
                 &middot; measurement 212097710</div>
             <details class="note"><summary>University of the South Pacific (AS24390, Fiji) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh FJ&lt;-&gt;WF pair, a ninth independent confirmation of the…</summary>University of the South Pacific (AS24390, Fiji) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh FJ&lt;-&gt;WF pair, a ninth independent confirmation of the AS5511(Opentransit Orange)&lt;-&gt;AS45879 adjacency (after GU, MP, VU, PF, CK, PG, PW, TV): `AS24390 -&gt; AS7575 (AARNet) -&gt; AS2914 (NTT) -&gt; AS5511`, target never resolved, RIS-agreeing with the identical exact match (1,665). NTT is a genuinely new intermediate carrier for this adjacency (every prior entry used Hurricane Electric or Cogent). Kept `detour_hub` as Los Angeles, matching the established convention for this adjacency (Orange itself has no PTR evidence on any prior entry). `has_routing_loop` correctly returned `False`.</details>
@@ -1517,7 +1517,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">NC -&gt; WF
                 (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.A.) -- international transit
                 (Los Angeles)</div>
-            
+            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Los Angeles (5 Nov 2026)</div>
             <div>RIS observation count: 1665
                 &middot; measurement 212136083</div>
             <details class="note"><summary>New Caledonia (AS45345) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh NC&lt;-&gt;WF pair, a tenth independent confirmation of the AS5511(Opentransit…</summary>New Caledonia (AS45345) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh NC&lt;-&gt;WF pair, a tenth independent confirmation of the AS5511(Opentransit Orange)&lt;-&gt;AS45879 adjacency (after GU, MP, VU, PF, CK, PG, PW, TV, FJ): `AS45345 -&gt; AS18200 (OPT-NC) -&gt; AS38195 (Superloop) -&gt; AS3257 (GTT) -&gt; AS5511`, target never resolved, RIS-agreeing with the identical exact match (1,665) on all 3 probes. GTT is a genuinely new intermediate carrier for this adjacency (every prior entry used Hurricane Electric, Cogent, or NTT). Kept `detour_hub` as Los Angeles, matching the established convention. `has_routing_loop` flagged `True` on all 3 probes -- hops 4 and 5 both resolve to `125.63.12.157`, inside Superloop&#x27;s own network, the same ordinary intra-carrier artifact already established twice this tranche; not escalated.</details>
@@ -1541,7 +1541,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">PG -&gt; WF
                 (AS45879): detours via AS174 (Cogent Communications), then AS5511 (Opentransit Orange S.A.) -- international transit
                 (Los Angeles)</div>
-            
+            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Los Angeles (5 Nov 2026)</div>
             <div>RIS observation count: 1665
                 &middot; measurement 211976890</div>
             <details class="note"><summary>PNG DataCo (AS17828) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh PG&lt;-&gt;WF pair, a sixth independent confirmation of the AS5511(Opentransit Orange)&lt;-&gt;AS45879…</summary>PNG DataCo (AS17828) -&gt; Orange Wallis &amp; Futuna (AS45879) -- a fresh PG&lt;-&gt;WF pair, a sixth independent confirmation of the AS5511(Opentransit Orange)&lt;-&gt;AS45879 adjacency (after GU, MP, VU, PF, CK), and the **first time this corridor has ever had real geographic evidence for its Orange leg**. `AS17828 -&gt; AS4826 (Vocus Connect) -&gt; AS174 (Cogent) -&gt; AS5511`, target never resolved, RIS-agreeing with the identical *exact* match (1,665). Cogent is a genuinely new intermediate carrier for this adjacency (after GTT). **Reverse-DNS&#x27;d the Cogent hops directly (via the new `hop_geolocation` module) rather than inheriting the existing entries&#x27; Tokyo label**: `sjc13.atlas.cogentco.com` -&gt; `lax01...` -&gt; `lax05...` -&gt; **`orange.lax05.atlas.cogentco.com`** -- a Cogent router explicitly named for the Orange handoff, located in Los Angeles. Corrected `detour_hub` to Los Angeles accordingly, on real evidence rather than the carrier&#x27;s generic Tokyo presence used elsewhere in this corridor&#x27;s other, still-unverified entries. Added a new `sjc` pattern to `hop_geolocation.py` (San Jose) while auditing these hops.</details>

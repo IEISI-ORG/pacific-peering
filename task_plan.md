@@ -4440,3 +4440,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
     from it, so it is almost certainly in PG. 38.120.183.3 is 172 ms from Fiji probe 60575, which also takes 44 ms to reach FINTEL: no
     answer. 202.84.140.110 is 47 ms from Perth, Singapore and Melbourne alike, so Perth is not confirmed. 81.52.188.158 only shows in traces to
     WF AS45879, about 160 ms past Orange Los Angeles at best; no WF probe is connected.
+- **2026-12-04 — #30 and #118 relabelled, routers on #329's new path placed (owner: "yes to all three, get those routers latency tested to
+  geolocate them more accurately, retest #30 and #118 now").** Work in `temp/hubs_30_118_329_2026-12-04/`. This closes the 12-02 "#30, #118 (CK): not
+  retested" item.
+  - **#30 -> Portland, #118 -> Los Angeles** (both were Tokyo). 8 of 8 traces from probe 22761 agree. Rehearsed on two tree copies: the new labels
+    corroborate, the old ones escalate.
+  - **#118's nightly target 103.235.110.1 has never answered** (0 of 134 traces before today, gap limit 30 included today). 27.125.192.1 does, by a
+    different last hop (81.52.186.132, not 81.52.188.158). Not pinned: a pin changes every finding on AS45879.
+  - **#329 (PF -> CK, filed Sydney): the label looks right, the nightly check doesn't.** 248068523 and 248068918 go GTT Los Angeles, Telstra
+    Auckland (202.84.227.54, 210.176.42.82), NTT Sydney (202.68.65.33), Devoli Sydney (163.47.204.227), then Rarotonga. All four are now
+    confirmed by ping. On 11-20 it went HE to Equinix Sydney. The check says Los Angeles because it can't read NTT's names.
+  - **Open for the owner: read NTT names** (`sydnau05` = Sydney). `ntt_whatif.py` over 1,231 cached traces: #329 reads Sydney, and only #119
+    (FJ -> WF, filed Los Angeles, read as Sydney today) changes, to Singapore. Leaving out Singapore changes #329 alone.
+  - #329's retest is still to do in a few days (owner agreed). Its two escalations stay open until then.
