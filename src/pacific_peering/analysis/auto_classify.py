@@ -1367,6 +1367,7 @@ def _regenerate_artifacts() -> None:
         ["findings-export", "pacific_peering.analysis.store"],
         # --write: the backlog command is a read-only query by default.
         ["corridor-backlog", "pacific_peering.analysis.corridor_backlog", "--write"],
+        ["detour-stops", "pacific_peering.analysis.detour_stops"],  # the reports read its file
         ["report-ascii", "pacific_peering.reports.ascii_report"],
         ["report-html", "pacific_peering.reports.html_report"],
         ["viz-detours", "pacific_peering.viz.geographic"],

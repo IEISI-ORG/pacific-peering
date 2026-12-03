@@ -293,3 +293,24 @@ def test_artifact_regeneration_writes_the_backlog(monkeypatch):
 
     backlog = [c for c in calls if "pacific_peering.analysis.corridor_backlog" in c]
     assert backlog and backlog[0][-1] == "--write"
+
+
+def test_artifact_regeneration_counts_stops_before_the_reports(monkeypatch):
+    """The reports tag detours from detour_stops.json. A failed count must not stop them."""
+    calls: list[str] = []
+
+    class _Done:
+        stderr = "boom"
+
+        def __init__(self, module: str) -> None:
+            self.returncode = 1 if module.endswith("detour_stops") else 0
+
+    def run(cmd, **kw):
+        calls.append(cmd[2])
+        return _Done(cmd[2])
+
+    monkeypatch.setattr(auto_classify.subprocess, "run", run)
+    auto_classify._regenerate_artifacts()
+
+    stops = calls.index("pacific_peering.analysis.detour_stops")
+    assert stops < calls.index("pacific_peering.reports.ascii_report") < calls.index("pacific_peering.reports.html_report")
