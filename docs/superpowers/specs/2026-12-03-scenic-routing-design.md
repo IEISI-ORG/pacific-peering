@@ -10,8 +10,8 @@ Many paths between two Pacific islands touch two places around the Pacific rim, 
 Sydney. The owner wants that counted, highlighted in the report, and drawn as a tube map for people who won't read a
 report: operators, PacNOG and PITA readers, and anyone following a link from a post or talk.
 
-Counts on 2026-12-03, on the rules below: of 187 current detours, 97 make two or more stops. The preview page still shows
-92, from before the Telstra routers were placed by ping (see "Pinged routers").
+Counts on 2026-12-03, on the rules below: of 187 current detours, 97 make two or more stops. The preview page still
+shows 92, from before the Telstra routers were placed by ping (see "Pinged routers").
 
 | Stops | Detours |
 |---|---|
@@ -104,7 +104,8 @@ and anything that isn't a public IPv4 address. Then:
 1. An address on an IXP LAN outside the region (`ixp_lan_registry`, `in_fishbowl is False`) is in that exchange's city.
 2. An address in the pinged-router table is in the city measured there.
 3. Otherwise its hostname is read with `hop_geolocation.resolve_hostname`, and only an off-region city counts.
-4. For a hostname or a pinged router, the address must belong to a single network outside the region. This is the owner's rule of
+4. For a hostname or a pinged router, the address must belong to a single network outside the region. This is the
+   owner's rule of
    2026-10-21, as in `_guarded_router_hub`. Ownership is read from `data/analysis/ip_resolution_cache.json`, which
    classification has already filled, so there are no new lookups. An address that isn't in it is skipped and logged.
 5. The RTT must be at least the fibre floor from the source economy to that city, less the economy's spread. This is the
@@ -113,21 +114,21 @@ and anything that isn't a public IPv4 address. Then:
 Step 4 rejects two routers today, in findings #81, #99 and #214, and changes none of their stops.
 
 **Pinged routers.** A small table in the code, private to this feature: address, city, ping measurement ID and date. It
-holds only `confirmed` routers: replies within 2 ms from probes on two networks in one city. That is 27 addresses: the 25
-confirmed in `outputs/reports/telstra_router_locations.txt`, plus 210.57.122.96 (247744958) and 202.47.216.253 (247744961),
-both in Tokyo. `likely` routers are left out; adding them changes no count. It moves six detours: #57, #90, #105, #156 and
-#175 go from Sydney to Tokyo, then Sydney, and #163 from three stops to four. It is never read by the classifier, so it
-can't change a hub label.
+holds only `confirmed` routers: replies within 2 ms from probes on two networks in one city. That is 27 addresses: the
+25 confirmed in `outputs/reports/telstra_router_locations.txt`, plus 210.57.122.96 (247744958) and 202.47.216.253
+(247744961), both in Tokyo. `likely` routers are left out; adding them changes no count. It moves six detours: #57, #90,
+#105, #156 and #175 go from Sydney to Tokyo, then Sydney, and #163 from three stops to four. It is never read by the
+classifier, so it can't change a hub label.
 
 **Coordinates.** Cities come from `EXTERNAL_HUB_LATLON`, plus a small table private to this feature: Seattle, Palo Alto,
-the San Francisco Bay Area (pinged routers that answer San Jose and Palo Alto probes equally fast), and the Any2West exchange, whose registry city is "Los Angeles and Silicon Valley" (9 current detours cross it).
-Any2West's floor uses the nearer of Los Angeles and San Jose. These are not added to `EXTERNAL_HUB_LATLON`, because that
-would draw new hubs on the report's map and change what the nightly classifier files. A city in neither table is skipped
-and logged.
+the San Francisco Bay Area (pinged routers that answer San Jose and Palo Alto probes equally fast), and the Any2West
+exchange, whose registry city is "Los Angeles and Silicon Valley" (9 current detours cross it). Any2West's floor uses
+the nearer of Los Angeles and San Jose. These are not added to `EXTERNAL_HUB_LATLON`, because that would draw new hubs
+on the report's map and change what the nightly classifier files. A city in neither table is skipped and logged.
 
-**Stops.** Los Angeles, San Jose, San Francisco, the Bay Area, Palo Alto, Portland, Seattle and Any2West are one stop, "US west
-coast". Every other city is its own stop. Honolulu is dropped before counting. Consecutive routers at the same stop are
-one stop. Order matters, and coming back to a stop counts again: Sydney, US west coast, Sydney is three.
+**Stops.** Los Angeles, San Jose, San Francisco, the Bay Area, Palo Alto, Portland, Seattle and Any2West are one stop,
+"US west coast". Every other city is its own stop. Honolulu is dropped before counting. Consecutive routers at the same
+stop are one stop. Order matters, and coming back to a stop counts again: Sydney, US west coast, Sydney is three.
 
 **Several probes in one run.** Use the sequence most probes saw. A probe that reached the target with no placed stop
 votes for "no stops". One that ended early with no placed stop doesn't vote. If "no stops" wins, the detour is left out.
@@ -240,7 +241,8 @@ entry are added. An edition exists once there is a history line; the preview has
 
 ## Checks
 
-- Tests first, as in the rest of the repo. Counting rules are tested on real saved traces: #163 (four stops, confirmed on two
+- Tests first, as in the rest of the repo. Counting rules are tested on real saved traces: #163 (four stops, confirmed
+  on two
   dates; three if the pinged table is empty), the
   French Polynesia to Cook Islands example (two stops, reached), one that ended early, one through Honolulu, #272's
   split run, a router that fails the ownership check, and a two-address hop that would give a false stop.
