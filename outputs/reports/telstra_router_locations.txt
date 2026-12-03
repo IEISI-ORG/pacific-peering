@@ -1,0 +1,70 @@
+Telstra router locations by ping, 2026-12-03 (owner: "latency tests on Telstra routers to get their location")
+57 routers, each pinged once from 40 RIPE Atlas probes (anchors or data centre, 14 cities; IDs at the end).
+confirmed = replies within 2 ms (200 km of fibre) from two networks in one city; likely = from one network;
+bound = fastest reply 2-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
+A slow reply doesn't rule a city out. San Jose and Palo Alto are one place here. Report only: nothing reads this file.
+
+Pinged earlier the same day for #163: 210.57.122.96 (247744958) and 202.47.216.253, jtha-core02 (247744961): confirmed Tokyo.
+
+verdict   city              address          msm        fastest replies (ms city/ASN)                                   n name
+confirmed Hong Kong         202.84.157.38    247811091  1.6 Hong Kong/138997, 1.71 Hong Kong/32167, 3.68 Hong Kong/3491  0 i-96.hkck-core01.telstraglobal.net
+confirmed Hong Kong         210.176.141.53   247808136  1.25 Hong Kong/32167, 1.57 Hong Kong/3491, 1.71 Hong Kong/138997  1 unknown.telstraglobal.net
+confirmed Hong Kong         210.57.53.126    247811161  1.2 Hong Kong/32167, 1.99 Hong Kong/3491, 47.94 Manila/141013   0 unknown.telstraglobal.net
+confirmed Los Angeles       202.84.249.1     247812524  0.92 Los Angeles/16552, 1.72 Los Angeles/21699, 8.32 Los Angeles/20473  0 i-10524.tlot-core02.telstraglobal.net
+confirmed Los Angeles       202.40.149.178   247805212  0.94 Los Angeles/16552, 1.84 Los Angeles/21699, 8.61 San Francisco Bay/7247  4 i-91.tlot-core02.telstraglobal.net
+confirmed Los Angeles       202.84.143.25    247805228  1.02 Los Angeles/16552, 1.77 Los Angeles/21699, 8.59 San Francisco Bay/7247  3 i-94.tlot-core02.telstraglobal.net
+confirmed Los Angeles       213.248.92.107   247812504  1.12 Los Angeles/16552, 1.24 Los Angeles/20473, 1.53 Los Angeles/21699  0 telstra-ic-357281.ip.twelve99-cust.net
+confirmed Los Angeles       62.115.162.135   247805286  0.83 Los Angeles/20473, 0.86 Los Angeles/16552, 1.26 Los Angeles/21699  3 telstra-ic-357282.ip.twelve99-cust.net
+confirmed San Francisco Bay 202.84.251.62    247808129  1.56 San Francisco Bay/7247, 1.57 San Francisco Bay/13925, 1.71 San Francisco Bay/55002  1 i-1041.paix02.telstraglobal.net
+confirmed San Francisco Bay 202.84.141.1     247812493  1.18 San Francisco Bay/7247, 1.21 San Francisco Bay/13925, 1.46 San Francisco Bay/55002  0 i-10857.eqnx-core02.telstraglobal.net
+confirmed San Francisco Bay 202.84.247.18    247812611  1.0 San Francisco Bay/55002, 1.56 San Francisco Bay/14061, 1.58 San Francisco Bay/7247  0 i-92.eqnx-core02.telstraglobal.net
+confirmed San Francisco Bay 202.84.247.17    247808075  1.07 San Francisco Bay/55002, 1.11 San Francisco Bay/7247, 1.11 San Francisco Bay/13925  1 i-92.eqnx03.telstraglobal.net
+confirmed San Francisco Bay 202.40.149.30    247805354  1.17 San Francisco Bay/55002, 1.19 San Francisco Bay/14061, 1.49 San Francisco Bay/7247  2 unknown.telstraglobal.net
+confirmed San Francisco Bay 210.57.53.79     247808120  0.88 San Francisco Bay/55002, 1.18 San Francisco Bay/14061, 1.23 San Francisco Bay/20473  1 unknown.telstraglobal.net
+confirmed San Francisco Bay 134.159.61.98    247808152  1.33 San Francisco Bay/7247, 1.47 San Francisco Bay/55002, 1.79 San Francisco Bay/20473  1 (no name)
+confirmed San Francisco Bay 134.159.61.13    247812557  0.95 San Francisco Bay/55002, 1.06 San Francisco Bay/7247, 1.2 San Francisco Bay/13925  0 (no name)
+confirmed Sydney            138.217.219.202  247805169  1.77 Sydney/4826, 1.92 Sydney/20473, 2.18 Sydney/63956          4 twi4246393.lnk.telstra.net
+confirmed Sydney            134.159.92.30    247802424  1.02 Sydney/20473, 1.48 Sydney/4826, 1.56 Sydney/63956          5 (no name)
+confirmed Sydney            134.159.92.29    247802456  1.31 Sydney/4826, 1.52 Sydney/20473, 1.67 Sydney/63956          4 (no name)
+confirmed Sydney            134.159.124.222  247808029  0.88 Sydney/20473, 1.11 Sydney/4826, 1.58 Sydney/63956          2 (no name)
+confirmed Tokyo             202.47.216.101   247815235  1.27 Tokyo/2497, 1.96 Tokyo/3491, 11.12 Osaka/2523              0 i-91.jtha-core02.telstraglobal.net
+confirmed Tokyo             202.47.216.145   247805326  1.25 Tokyo/3491, 1.83 Tokyo/2497, 11.13 Osaka/2523              3 i-95.jtha-core02.telstraglobal.net
+confirmed Tokyo             202.47.216.146   247805374  1.12 Tokyo/3491, 1.62 Tokyo/2497, 10.5 Osaka/2523               2 i-95.jtha01.telstraglobal.net
+confirmed Tokyo             202.84.148.70    247805261  1.12 Tokyo/3491, 1.45 Tokyo/2497, 11.13 Osaka/59105             3 unknown.telstraglobal.net
+confirmed Tokyo             202.84.148.69    247808009  1.16 Tokyo/3491, 1.71 Tokyo/2497, 10.67 Osaka/2523              2 unknown.telstraglobal.net
+likely    Auckland          210.176.42.82    247808144  1.77 Auckland/38064, 24.03 Sydney/20473, 24.19 Sydney/4826      1 unknown.telstraglobal.net
+likely    Hong Kong         202.84.153.25    247810934  1.41 Hong Kong/32167, 2.73 Hong Kong/3491, 3.17 Hong Kong/138997  1 i-91.hkth-core02.telstraglobal.net
+likely    Los Angeles       202.84.253.85    247810917  0.91 Los Angeles/16552, 2.42 Los Angeles/21699, 10.77 San Francisco Bay/13925  1 i-93.1wlt-core02.telstraglobal.net
+likely    Los Angeles       206.72.210.65    247808060  0.93 Los Angeles/16552, 142.71 Auckland/133075, 218.54 Seattle/55002  2 telstra.as4637.any2ix.coresite.com
+likely    San Francisco Bay 202.84.140.86    247812468  1.6 San Francisco Bay/55002, 2.54 San Francisco Bay/13925, 2.91 San Francisco Bay/14061  0 i-10842.eqnx-core02.telstraglobal.net
+likely    San Francisco Bay 202.84.141.25    247802485  1.4 San Francisco Bay/55002, 2.08 San Francisco Bay/7247, 2.38 San Francisco Bay/13925  4 i-20802.eqnx-core02.telstraglobal.net
+likely    San Francisco Bay 202.84.247.45    247812457  1.67 San Francisco Bay/13925, 2.14 San Francisco Bay/14061, 2.3 San Francisco Bay/7247  0 i-73.paix-core02.telstraglobal.net
+likely    Sydney            202.84.141.146   247802411  1.98 Sydney/20473, 12.47 Melbourne/1221, 31.02 Auckland/38064   5 Bundle-Ether10157.sydp-core03.sydney.telstraglobal.net
+likely    Sydney            202.84.141.26    247812449  1.49 Sydney/20473, 12.18 Melbourne/1221, 30.36 Auckland/38064   0 i-20208.sydp-core04.telstraglobal.net
+likely    Sydney            202.84.222.85    247802472  1.4 Sydney/20473, 12.4 Melbourne/1221, 30.49 Auckland/38064     4 i-91.sydp-core04.telstraglobal.net
+likely    Tokyo             202.84.141.145   247815188  0.69 Tokyo/3491, 2.11 Tokyo/2497, 11.7 Osaka/2523               0 Bundle-Ether15701.siko-core02.tokyo.telstraglobal.net
+likely    Tokyo             202.47.216.210   247812539  1.95 Tokyo/2497, 10.88 Osaka/2523, 11.37 Osaka/59105            0 i-94.siko11.telstraglobal.net
+likely    Tokyo             202.47.216.209   247802371  1.19 Tokyo/3491, 2.01 Tokyo/2497, 11.31 Osaka/59105             7 i-97.siko-core02.telstraglobal.net
+bound     near Auckland     202.84.227.54    247810831  2.37 Auckland/38064, 26.6 Sydney/4826, 27.55 Sydney/63956       1 i-92.hptw05.telstraglobal.net
+bound     near Melbourne    202.84.222.94    247815271  11.94 Melbourne/1221, 30.95 Auckland/38064, 35.81 Auckland/138398  0 unknown.telstraglobal.net
+bound     near Osaka        210.57.53.144    247802443  10.68 Osaka/59105, 15.06 Tokyo/59105, 35.54 Guam/141682         5 unknown.telstraglobal.net
+bound     near Osaka        210.57.53.145    247805241  11.32 Osaka/59105, 14.81 Tokyo/59105, 80.9 Guam/141682          3 unknown.telstraglobal.net
+bound     near Singapore    202.84.141.109   247810955  2.28 Singapore/141235, 2.67 Singapore/3491, 31.55 Hong Kong/3491  1 i-15152.sgcn-core01.telstraglobal.net
+bound     near Sydney       202.84.143.69    247802397  3.11 Sydney/20473, 12.09 Melbourne/1221, 30.7 Auckland/38064    6 i-1053.sydp-core04.telstraglobal.net
+bound     near Sydney       210.57.5.11      247805197  2.05 Sydney/4826, 2.54 Sydney/63956, 12.64 Melbourne/4826       4 unknown.telstraglobal.net
+unplaced  -                 202.84.138.218   247810731  30.44 Auckland/38064, 43.08 Melbourne/1221, 59.54 Auckland/138398  1 i-12002.tauc-core02.telstraglobal.net
+unplaced  -                 134.159.95.229   247812515  125.02 Los Angeles/20473, 125.11 Los Angeles/16552, 125.26 Los Angeles/21699  0 (no name)
+unplaced  -                 202.84.140.29    247811009  13.63 Melbourne/1221, 30.08 Auckland/38064, 35.65 Auckland/138398  1 i-10154.sydp-core03.telstraglobal.net
+unplaced  -                 202.84.140.222   247802355  12.99 Melbourne/1221, 30.51 Auckland/38064, 36.48 Auckland/138398 10 i-10242.sydp-core04.telstraglobal.net
+unplaced  -                 202.84.178.70    247815152  128.07 San Francisco Bay/14061, 132.25 San Francisco Bay/20473, 132.49 San Francisco Bay/7247  0 i-1001.ulhc-core03.telstraglobal.net
+unplaced  -                 202.84.252.213   247815212  61.28 San Francisco Bay/55002, 61.38 San Francisco Bay/13925, 61.5 San Francisco Bay/14061  0 i-90.unse-core01.telstraglobal.net
+unplaced  -                 202.84.140.110   247810966  47.41 Singapore/3491, 48.77 Melbourne/1221, 77.47 Hong Kong/32167  1 unknown.telstraglobal.net
+unplaced  -                 202.84.138.253   247815113  27.6 Sydney/20473, 30.28 Auckland/38064, 39.78 Melbourne/1221   0 i-11801.hptw-core02.telstraglobal.net
+unplaced  -                 202.84.142.89    247815127  25.07 Sydney/20473, 30.3 Auckland/38064, 36.89 Melbourne/1221   0 i-90.hptw05.telstraglobal.net
+unplaced  -                 210.176.152.242  247802381  38.06 Sydney/4826, 38.44 Sydney/63956, 48.39 Melbourne/1221     7 unknown.telstraglobal.net
+unplaced  -                 210.57.5.98      247808100  53.59 Sydney/4826, 54.18 Sydney/63956, 64.0 Melbourne/4826      1 unknown.telstraglobal.net
+silent    -                 202.84.138.89    247811128                                                                  0 i-10156.sydp-core03.telstraglobal.net
+
+n = detours whose latest supporting run crosses the router.
+
+Probes: Tokyo 6370 (AS59105), 6425 (AS2497), 7080 (AS3491); Hong Kong 7292 (AS32167), 7479 (AS3491), 7488 (AS138997); Sydney 7323 (AS4826), 7766 (AS63956), 6503 (AS20473); Honolulu 1010871 (AS20473), 1001816 (AS20001); Los Angeles 6598 (AS20473), 6989 (AS16552), 6492 (AS21699); San Jose 7775 (AS2497), 6599 (AS20473), 6973 (AS14061); Manila 7032 (AS3491), 7622 (AS141013); Guam 7385 (AS152735), 7662 (AS141682), 6923 (AS140627); Singapore 7028 (AS141235), 7166 (AS132337), 7010 (AS3491); Osaka 7560 (AS45679), 7558 (AS59105), 7564 (AS2523); Auckland 6803 (AS138398), 6904 (AS38064), 7098 (AS133075); Seattle 6407 (AS55002), 6434 (AS20473), 6794 (AS46997); Palo Alto 6411 (AS55002), 6480 (AS13925), 6482 (AS7247); Melbourne 6929 (AS38880), 7325 (AS1221), 7428 (AS4826)

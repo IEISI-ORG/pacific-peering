@@ -4352,3 +4352,17 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - Not recorded in findings.db. Owner's calls: record the 3 Dec run as support (second night for the 3+ rule), and a
     Telstra `jtha` = Tokyo hostname rule. #105, #158 and #175 may hide the same Tokyo stop (not checked).
   - PacNOG draft in `temp/163_retest_2026-12-03/pacnog_post_draft.txt` (local), not sent.
+- **2026-12-03 — Telstra routers placed by ping (owner: "i recommend latency tests on Telstra routers to get their
+  location").** 57 of the 122 Telstra addresses in the traces, each from 40 data-centre probes in 14 cities; table with
+  measurement IDs in `outputs/reports/telstra_router_locations.txt`. 25 confirmed (two networks within 2 ms), 13 likely
+  (one network), 7 bounded, 11 unplaced, 1 silent.
+  - Name codes: `jtha` = Tokyo (4 of 4 confirmed, with the one pinged for #163), `tlot` = Los Angeles (3 of 3),
+    `eqnx` = San Francisco Bay (3 confirmed, 2 likely), `paix` = the Bay (1 and 1), `siko` = Tokyo (3 likely; one is named
+    "tokyo"). `unknown.telstraglobal.net` routers are in Tokyo, Hong Kong and the Bay, so only a per-address table places them.
+  - No pinged router contradicts the city our rules read from its name (Sydney, Hong Kong).
+  - Recount in scratch, same rules: 187 detours, 90 one stop, 96 two, 1 four (#163), so 97 with two or more (was 92).
+    #57, #90, #105, #156 and #175 gain Tokyo before Sydney, #163 gains it as a fourth stop. Using confirmed routers only or
+    adding the likely ones gives the same counts. All six are from Pohnpei.
+  - 210.176.152.242 (7 detours) is a Telstra link at the Solomon Islands end: 38 ms from Sydney, always next to SISCC.
+  - Nothing changed in findings.db, hub labels, hostname rules or the live preview. Owner's call: use the confirmed
+    addresses in the scenic routing count (recommended over a name rule, which could move hub labels).
