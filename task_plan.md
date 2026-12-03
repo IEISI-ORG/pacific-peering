@@ -4366,3 +4366,10 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - 210.176.152.242 (7 detours) is a Telstra link at the Solomon Islands end: 38 ms from Sydney, always next to SISCC.
   - Nothing changed in findings.db, hub labels, hostname rules or the live preview. Owner's call: use the confirmed
     addresses in the scenic routing count (recommended over a name rule, which could move hub labels).
+- **2026-12-03 — Owner said yes to both: use the confirmed Telstra locations in scenic routing, and record the 3 Dec run
+  for #163.** Run 247753999 filed through `classify_corridor` (rehearsed on a copy first): 3 corroborations on #163, 3 on
+  #249 (AS17993 -> AS150321, the usual refresh), one retest entry. Hub still Sydney, no escalation. Backup
+  `findings.db.bak-20261203-pre-163-support`. 247742564, the same night, is not filed.
+  - #163 now has four stops on two dates (20 Nov, 3 Dec), so it is confirmed and will be drawn. Earlier shapes: 16 Sep
+    Tokyo > US west coast > Sydney, 348 ms; 25 Oct and 6 Nov US west coast > Sydney, 340 ms.
+  - Design updated: pinged-router table (27 addresses), new counts (97 of 187). PacNOG draft updated to match, not sent.
