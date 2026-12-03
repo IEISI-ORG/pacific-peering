@@ -162,6 +162,33 @@ CREATE TABLE IF NOT EXISTS reverification_attempts (
     attempted_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_reverif_finding ON reverification_attempts(finding_id);
+
+-- Where routers are, measured by ping (analysis/router_store.py, owner 2026-12-03).
+-- One row per router per ping run, never changed, so a router that moves shows.
+CREATE TABLE IF NOT EXISTS router_locations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    address TEXT NOT NULL,
+    asn INTEGER,                   -- network announcing the address, NULL when none or unknown
+    hostname TEXT,                 -- reverse DNS name at the time, NULL when none
+    verdict TEXT NOT NULL CHECK(verdict IN ('confirmed', 'likely', 'bound', 'unplaced', 'silent')),
+    city TEXT,                     -- NULL for unplaced and silent; for bound, the nearest probes' city
+    replies TEXT NOT NULL,         -- JSON, fastest first: [[rtt_ms, city, probe_asn, probe_id], ...]
+    probes_asked INTEGER NOT NULL,
+    probes_reported INTEGER NOT NULL,
+    measurement_ids TEXT NOT NULL, -- JSON list
+    measured_at TEXT NOT NULL,
+    UNIQUE(address, measurement_ids)
+);
+-- Which public detours cross which router. Rebuilt whole from the cached
+-- traces, so not exported: finding IDs change when findings.db is rebuilt.
+CREATE TABLE IF NOT EXISTS router_detours (
+    address TEXT NOT NULL,
+    finding_id INTEGER NOT NULL REFERENCES findings(id) ON DELETE CASCADE,
+    runs INTEGER NOT NULL,         -- supporting measurements that cross the router
+    last_measurement_id INTEGER NOT NULL,
+    on_latest_run INTEGER NOT NULL, -- 1 when the detour's latest supporting run crosses it
+    PRIMARY KEY (address, finding_id)
+);
 """
 
 
@@ -540,10 +567,16 @@ def export_jsonl(conn: sqlite3.Connection, path: Path = DEFAULT_EXPORT_PATH) -> 
     return len(lines)
 
 
-def import_jsonl(path: Path = DEFAULT_EXPORT_PATH, db_path: Path = DEFAULT_DB_PATH) -> int:
-    """Rebuild the database from the committed export -- for a fresh clone,
+def import_jsonl(
+    path: Path = DEFAULT_EXPORT_PATH,
+    db_path: Path = DEFAULT_DB_PATH,
+    routers_path: Path = Path("router_locations_export.jsonl"),
+) -> int:
+    """Rebuild the database from the committed exports -- for a fresh clone,
     or recovery if the local .db is ever deleted. Wipes and reloads rather
-    than merging, since the export is the source of truth."""
+    than merging, since the exports are the source of truth."""
+    from pacific_peering.analysis import router_store  # imports this module
+
     if db_path.exists():
         db_path.unlink()
     conn = connect(db_path)
@@ -586,6 +619,8 @@ def import_jsonl(path: Path = DEFAULT_EXPORT_PATH, db_path: Path = DEFAULT_DB_PA
                 created_at=c.get("created_at"),
             )
         n += 1
+    if routers_path.exists():
+        router_store.import_jsonl(conn, routers_path)
     conn.close()
     return n
 

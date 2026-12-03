@@ -3,6 +3,7 @@ Telstra router locations by ping, 2026-12-03 (owner: "latency tests on Telstra r
 confirmed = replies within 2 ms (200 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 2-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. San Jose and Palo Alto are one place here. Report only: nothing reads this file.
+Superseded the same day by router_locations.txt, which judges the same replies by 5 ms (owner) and lists detours.
 
 Pinged earlier the same day for #163: 210.57.122.96 (247744958) and 202.47.216.253, jtha-core02 (247744961): confirmed Tokyo.
 

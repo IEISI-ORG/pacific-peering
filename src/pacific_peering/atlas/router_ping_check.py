@@ -245,21 +245,20 @@ def plan(routers: list[HubRouter]) -> list[tuple[HubRouter, list[dict]]]:
     return out
 
 
-def _create(router: HubRouter, probe_ids: list[int]) -> int | None:
+def create_ping(address: str, description: str, probe_ids: list[int]) -> int | None:
     """One ping, or None. An ambiguous failure is looked up by description before giving up."""
-    description = f"pacific-peering router-ping {router.hostname} {router.address}"
     spec = [{"type": "probes", "value": ",".join(map(str, probe_ids)), "requested": len(probe_ids)}]
     started_since = int(time.time()) - 120
     try:
-        return create_ping_measurement(spec, router.address, description)
+        return create_ping_measurement(spec, address, description)
     except requests.HTTPError as e:
         if e.response is not None and e.response.status_code < 500:
-            logger.error("Atlas refused ping to %s: %s", router.address, e.response.text[:300])
+            logger.error("Atlas refused ping to %s: %s", address, e.response.text[:300])
             return None
         failure: Exception = e
     except requests.RequestException as e:
         failure = e
-    logger.warning("Create for %s failed (%s); checking whether Atlas made it", router.address, failure)
+    logger.warning("Create for %s failed (%s); checking whether Atlas made it", address, failure)
     time.sleep(CREATE_LOOKUP_WAIT_S)
     try:
         return find_measurement_by_description(description, started_since=started_since)
@@ -289,7 +288,9 @@ def fire(planned: list[tuple[HubRouter, list[dict]]]) -> list[dict]:
     for router, probes in planned:
         if probes:
             wait_for_headroom(1)
-            ids[router.address] = _create(router, [p["id"] for p in probes])
+            ids[router.address] = create_ping(
+                router.address, f"pacific-peering router-ping {router.hostname} {router.address}",
+                [p["id"] for p in probes])
     wait_until_done([m for m in ids.values() if m])
     records = []
     for router, probes in planned:

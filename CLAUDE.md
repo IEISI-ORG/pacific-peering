@@ -11,11 +11,14 @@ The real data-freshness and corridor-testing work now runs unattended via system
 each session:
 
 - **Weekly discovery refresh** — `scripts/weekly_discovery_refresh.sh`, Sunday 1am
-  (`0 1 * * 0`). Free APIs only (APNIC/RIS/PeeringDB/IRR/probe-registry), no Atlas credits,
-  no LLM. Regenerates the corridor backlog and the AS dependency graph (`outputs/viz/as_graph.svg`)
+  (`0 1 * * 0`). Free APIs only (APNIC/RIS/PeeringDB/IRR/probe-registry), no LLM, and no
+  Atlas credits except the router location pings below. Regenerates the corridor backlog and the AS dependency graph (`outputs/viz/as_graph.svg`)
   against fresh data, runs the monthly WHOIS leasing-marker check (`pacific-peering-leasing-check`, self-scheduling; new
   flags to `escalations.md`), rebuilds the transit router convergence report
-  (`pacific-peering-convergence` -> `outputs/reports/convergence.txt`, cached traces only), publishes the month's
+  (`pacific-peering-convergence` -> `outputs/reports/convergence.txt`, cached traces only), pings up to 15 newly busy routers
+  outside the region that nothing places yet (`pacific-peering-router-locations --fire`, the only step here that spends Atlas credits;
+  every result is kept in `findings.db` and `router_locations_export.jsonl`, with the detours each router is on in
+  `outputs/reports/router_locations.txt`; without `--fire` it only lists), publishes the month's
   scenic routing edition if there isn't one (`pacific-peering-scenic-routing` -> `outputs/reports/scenic_routing/`, live at
   `/scenic-routing`; `--preview DIR` only looks, `--rebuild` replaces this month's), and commits+pushes `corridor_backlog.md`/`outputs/runs/*`/`escalations.md` if anything changed. Per the
   project owner: not expected to need to run more often than this.

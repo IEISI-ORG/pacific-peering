@@ -1,0 +1,208 @@
+Router locations by ping, to 2026-12-03
+64 routers, 65 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
+bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
+A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
+Detours: 'now' = the detour's latest supporting run crosses the router.
+
+confirmed (38)
+  Hong Kong              202.84.157.38    AS4637 Telstra International Limited  i-96.hkck-core01.telstraglobal.net
+      1.6 Hong Kong/AS138997, 1.71 Hong Kong/AS32167, 3.68 Hong Kong/AS3491 ms  [2026-12-03, 247811091]
+      on no current detour; earlier runs only: #50, #133
+  Hong Kong              210.57.53.126    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.2 Hong Kong/AS32167, 1.99 Hong Kong/AS3491, 47.94 Manila/AS141013 ms  [2026-12-03, 247811161]
+      on no current detour; earlier runs only: #50, #133
+  Hong Kong              202.84.153.25    AS4637 Telstra International Limited  i-91.hkth-core02.telstraglobal.net
+      1.41 Hong Kong/AS32167, 2.73 Hong Kong/AS3491, 3.17 Hong Kong/AS138997 ms  [2026-12-03, 247810934]
+      now on 1 detour: #337
+  Hong Kong              210.176.141.53   AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.25 Hong Kong/AS32167, 1.57 Hong Kong/AS3491, 1.71 Hong Kong/AS138997 ms  [2026-12-03, 247808136]
+      now on 1 detour: #337
+  Los Angeles            202.40.149.178   AS4637 Telstra International Limited  i-91.tlot-core02.telstraglobal.net
+      0.94 Los Angeles/AS16552, 1.84 Los Angeles/AS21699, 8.61 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247805212]
+      now on 4 detours: #27, #86, #139, #320; earlier runs only: #97
+  Los Angeles            202.84.143.25    AS4637 Telstra International Limited  i-94.tlot-core02.telstraglobal.net
+      1.02 Los Angeles/AS16552, 1.77 Los Angeles/AS21699, 8.59 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247805228]
+      now on 3 detours: #26, #91, #133; earlier runs only: #139
+  Los Angeles            62.115.162.135   AS1299 Arelion (fka. Telia Carrier)  telstra-ic-357282.ip.twelve99-cust.net
+      0.83 Los Angeles/AS20473, 0.86 Los Angeles/AS16552, 1.26 Los Angeles/AS21699 ms  [2026-12-03, 247805286]
+      now on 3 detours: #86, #97, #139
+  Los Angeles            202.84.249.1     AS4637 Telstra International Limited  i-10524.tlot-core02.telstraglobal.net
+      0.92 Los Angeles/AS16552, 1.72 Los Angeles/AS21699, 8.32 Los Angeles/AS20473 ms  [2026-12-03, 247812524]
+      on no current detour; earlier runs only: #137
+  Los Angeles            202.84.253.85    AS4637 Telstra International Limited  i-93.1wlt-core02.telstraglobal.net
+      0.91 Los Angeles/AS16552, 2.42 Los Angeles/AS21699, 10.77 San Francisco Bay Area/AS13925 ms  [2026-12-03, 247810917]
+      now on 1 detour: #97
+  Los Angeles            213.248.92.107   AS1299 Arelion (fka. Telia Carrier)  telstra-ic-357281.ip.twelve99-cust.net
+      1.12 Los Angeles/AS16552, 1.24 Los Angeles/AS20473, 1.53 Los Angeles/AS21699 ms  [2026-12-03, 247812504]
+      on no current detour; earlier runs only: #139
+  San Francisco Bay Area 184.104.194.233  AS6939 Hurricane Electric LLC  100ge0-0-0-9.core1.sjc1.he.net
+      2.79 San Francisco Bay Area/AS2497, 3.28 San Francisco Bay Area/AS20473, 8.95 Los Angeles/AS16552 ms  [2026-12-03, 247747269]
+      now on 5 detours: #40, #83, #114, #128, #163; earlier runs only: #24, #28, #161
+  San Francisco Bay Area 202.84.247.17    AS4637 Telstra International Limited  i-92.eqnx03.telstraglobal.net
+      1.07 San Francisco Bay Area/AS55002, 1.11 San Francisco Bay Area/AS13925, 1.11 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247808075]
+      now on 1 detour: #129; earlier runs only: #41, #120, #147, #153, #163, #174
+  San Francisco Bay Area 202.84.140.86    AS4637 Telstra International Limited  i-10842.eqnx-core02.telstraglobal.net
+      1.6 San Francisco Bay Area/AS55002, 2.54 San Francisco Bay Area/AS13925, 2.91 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247812468]
+      on no current detour; earlier runs only: #57, #65, #120, #153, #163
+  San Francisco Bay Area 202.84.141.25    AS4637 Telstra International Limited  i-20802.eqnx-core02.telstraglobal.net
+      1.4 San Francisco Bay Area/AS55002, 2.08 San Francisco Bay Area/AS7247, 2.38 San Francisco Bay Area/AS13925 ms  [2026-12-03, 247802485]
+      now on 4 detours: #84, #129, #147, #174; earlier runs only: #41
+  San Francisco Bay Area 202.84.141.1     AS4637 Telstra International Limited  i-10857.eqnx-core02.telstraglobal.net
+      1.18 San Francisco Bay Area/AS7247, 1.21 San Francisco Bay Area/AS13925, 1.46 San Francisco Bay Area/AS55002 ms  [2026-12-03, 247812493]
+      on no current detour; earlier runs only: #65, #120, #153, #163
+  San Francisco Bay Area 202.40.149.30    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.17 San Francisco Bay Area/AS55002, 1.19 San Francisco Bay Area/AS14061, 1.49 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247805354]
+      now on 2 detours: #84, #174; earlier runs only: #41
+  San Francisco Bay Area 202.84.251.62    AS4637 Telstra International Limited  i-1041.paix02.telstraglobal.net
+      1.56 San Francisco Bay Area/AS7247, 1.57 San Francisco Bay Area/AS13925, 1.71 San Francisco Bay Area/AS55002 ms  [2026-12-03, 247808129]
+      now on 1 detour: #147; earlier runs only: #57, #65
+  San Francisco Bay Area 210.57.53.79     AS4637 Telstra International Limited  unknown.telstraglobal.net
+      0.88 San Francisco Bay Area/AS55002, 1.18 San Francisco Bay Area/AS14061, 1.23 San Francisco Bay Area/AS20473 ms  [2026-12-03, 247808120]
+      now on 1 detour: #129; earlier runs only: #120
+  San Francisco Bay Area 134.159.61.13    AS4637 Telstra International Limited  (no name)
+      0.95 San Francisco Bay Area/AS55002, 1.06 San Francisco Bay Area/AS7247, 1.2 San Francisco Bay Area/AS13925 ms  [2026-12-03, 247812557]
+      on no current detour; earlier runs only: #28
+  San Francisco Bay Area 134.159.61.98    AS4637 Telstra International Limited  (no name)
+      1.33 San Francisco Bay Area/AS7247, 1.47 San Francisco Bay Area/AS55002, 1.79 San Francisco Bay Area/AS20473 ms  [2026-12-03, 247808152]
+      now on 1 detour: #147
+  San Francisco Bay Area 202.84.247.18    AS4637 Telstra International Limited  i-92.eqnx-core02.telstraglobal.net
+      1 San Francisco Bay Area/AS55002, 1.56 San Francisco Bay Area/AS14061, 1.58 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247812611]
+      on no current detour; earlier runs only: #28
+  San Francisco Bay Area 202.84.247.45    AS4637 Telstra International Limited  i-73.paix-core02.telstraglobal.net
+      1.67 San Francisco Bay Area/AS13925, 2.14 San Francisco Bay Area/AS14061, 2.3 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247812457]
+      on no current detour
+  Singapore              202.84.141.109   AS4637 Telstra International Limited  i-15152.sgcn-core01.telstraglobal.net
+      2.28 Singapore/AS141235, 2.67 Singapore/AS3491, 31.55 Hong Kong/AS3491 ms  [2026-12-03, 247810955]
+      now on 1 detour: #337
+  Sydney                 210.57.5.11      AS4637 Telstra International Limited  unknown.telstraglobal.net
+      2.05 Sydney/AS4826, 2.54 Sydney/AS63956, 12.64 Melbourne/AS4826 ms  [2026-12-03, 247805197]
+      now on 4 detours: #105, #158, #338, #339; earlier runs only: #90, #91, #97
+  Sydney                 134.159.92.30    AS4637 Telstra International Limited  (no name)
+      1.02 Sydney/AS20473, 1.48 Sydney/AS4826, 1.56 Sydney/AS63956 ms  [2026-12-03, 247802424]
+      now on 5 detours: #26, #27, #29, #320, #337; earlier runs only: #28
+  Sydney                 134.159.92.29    AS4637 Telstra International Limited  (no name)
+      1.31 Sydney/AS4826, 1.52 Sydney/AS20473, 1.67 Sydney/AS63956 ms  [2026-12-03, 247802456]
+      now on 4 detours: #84, #129, #147, #174; earlier runs only: #41
+  Sydney                 138.217.219.202  AS1221 Telstra Limited  twi4246393.lnk.telstra.net
+      1.77 Sydney/AS4826, 1.92 Sydney/AS20473, 2.18 Sydney/AS63956 ms  [2026-12-03, 247805169]
+      now on 4 detours: #90, #91, #96, #97
+  Sydney                 134.159.124.222  AS4637 Telstra International Limited  (no name)
+      0.88 Sydney/AS20473, 1.11 Sydney/AS4826, 1.58 Sydney/AS63956 ms  [2026-12-03, 247808029]
+      now on 2 detours: #57, #163
+  Tokyo                  114.142.196.155  AS9246 Teleguam Holdings  114-142-196-155.core.static.teleguam.net
+      0.84 Tokyo/AS3491, 1.66 Tokyo/AS2497, 9.1 Osaka/AS2523 ms  [2026-12-03, 247747262]
+      now on 14 detours: #57, #75, #90, #101, #105, #132, #151, #156, #158, #163, #170, #175, #300, #309; earlier runs only: #65, #120, #153, #272
+  Tokyo                  202.47.216.253   AS4637 Telstra International Limited  i-97.jtha-core02.telstraglobal.net
+      0.99 Tokyo/AS3491, 1.89 Tokyo/AS2497, 12.27 Osaka/AS2523 ms  [2026-12-03, 247744961]
+      now on 10 detours: #57, #75, #90, #132, #151, #156, #158, #163, #175, #300; earlier runs only: #65, #101, #120, #133, #153, #170
+  Tokyo                  210.57.122.96    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      0.9 Tokyo/AS3491, 2.04 Tokyo/AS2497, 10.62 Osaka/AS2523 ms  [2026-12-03, 247744958]
+      now on 12 detours: #57, #75, #90, #105, #132, #151, #156, #158, #163, #170, #175, #300; earlier runs only: #65, #101, #120, #153
+  Tokyo                  202.47.216.209   AS4637 Telstra International Limited  i-97.siko-core02.telstraglobal.net
+      1.19 Tokyo/AS3491, 2.01 Tokyo/AS2497, 11.31 Osaka/AS59105 ms  [2026-12-03, 247802371]
+      now on 8 detours: #57, #75, #90, #105, #158, #163, #170, #300; earlier runs only: #65, #101, #120, #133, #153, #156, #175
+  Tokyo                  202.47.216.146   AS4637 Telstra International Limited  i-95.jtha01.telstraglobal.net
+      1.12 Tokyo/AS3491, 1.62 Tokyo/AS2497, 10.5 Osaka/AS2523 ms  [2026-12-03, 247805374]
+      now on 2 detours: #75, #300; earlier runs only: #101, #170
+  Tokyo                  202.84.148.70    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.12 Tokyo/AS3491, 1.45 Tokyo/AS2497, 11.13 Osaka/AS59105 ms  [2026-12-03, 247805261]
+      now on 3 detours: #75, #170, #300; earlier runs only: #101
+  Tokyo                  202.47.216.145   AS4637 Telstra International Limited  i-95.jtha-core02.telstraglobal.net
+      1.25 Tokyo/AS3491, 1.83 Tokyo/AS2497, 11.13 Osaka/AS2523 ms  [2026-12-03, 247805326]
+      now on 3 detours: #338, #339, #343
+  Tokyo                  202.84.148.69    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.16 Tokyo/AS3491, 1.71 Tokyo/AS2497, 10.67 Osaka/AS2523 ms  [2026-12-03, 247808009]
+      now on 2 detours: #342, #345; earlier runs only: #27
+  Tokyo                  202.47.216.101   AS4637 Telstra International Limited  i-91.jtha-core02.telstraglobal.net
+      1.27 Tokyo/AS2497, 1.96 Tokyo/AS3491, 11.12 Osaka/AS2523 ms  [2026-12-03, 247815235]
+      on no current detour
+  Tokyo                  202.84.141.145   AS4637 Telstra International Limited  Bundle-Ether15701.siko-core02.tokyo.telstraglobal.net
+      0.69 Tokyo/AS3491, 2.11 Tokyo/AS2497, 11.7 Osaka/AS2523 ms  [2026-12-03, 247815188]
+      on no current detour
+
+likely (9)
+  Auckland               202.84.227.54    AS4637 Telstra International Limited  i-92.hptw05.telstraglobal.net
+      2.37 Auckland/AS38064, 26.6 Sydney/AS4826, 27.55 Sydney/AS63956 ms  [2026-12-03, 247810831]
+      now on 1 detour: #175
+  Auckland               210.176.42.82    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      1.77 Auckland/AS38064, 24.03 Sydney/AS20473, 24.19 Sydney/AS4826 ms  [2026-12-03, 247808144]
+      now on 1 detour: #175
+  Los Angeles            206.72.210.65    AS4637 Telstra International Limited  telstra.as4637.any2ix.coresite.com
+      0.93 Los Angeles/AS16552, 142.71 Auckland/AS133075, 218.54 Seattle/AS55002 ms  [2026-12-03, 247808060]
+      now on 2 detours: #27, #320
+  Sydney                 202.4.32.9       AS17993 Vodafone Samoa Limited  (no name)
+      1.22 Sydney/AS4826, 92.53 Singapore/AS3491, 93.32 Sydney/AS63956 ms  [2026-12-03, 247744978]
+      now on 15 detours: #56, #57, #58, #59, #60, #61, #62, #63, #163, #235, #302, #304, #330, #334, #344; earlier runs only: #65, #66, #67, #237
+  Sydney                 202.84.141.146   AS4637 Telstra International Limited  Bundle-Ether10157.sydp-core03.sydney.telstraglobal.net
+      1.98 Sydney/AS20473, 12.47 Melbourne/AS1221, 31.02 Auckland/AS38064 ms  [2026-12-03, 247802411]
+      now on 6 detours: #57, #105, #158, #163, #342, #345; earlier runs only: #27, #90, #133, #156, #175
+  Sydney                 202.84.143.69    AS4637 Telstra International Limited  i-1053.sydp-core04.telstraglobal.net
+      3.11 Sydney/AS20473, 12.09 Melbourne/AS1221, 30.7 Auckland/AS38064 ms  [2026-12-03, 247802397]
+      now on 6 detours: #26, #27, #86, #133, #139, #320; earlier runs only: #91, #97, #137
+  Sydney                 202.84.222.85    AS4637 Telstra International Limited  i-91.sydp-core04.telstraglobal.net
+      1.4 Sydney/AS20473, 12.4 Melbourne/AS1221, 30.49 Auckland/AS38064 ms  [2026-12-03, 247802472]
+      now on 4 detours: #84, #129, #147, #174; earlier runs only: #41
+  Sydney                 202.84.141.26    AS4637 Telstra International Limited  i-20208.sydp-core04.telstraglobal.net
+      1.49 Sydney/AS20473, 12.18 Melbourne/AS1221, 30.36 Auckland/AS38064 ms  [2026-12-03, 247812449]
+      on no current detour; earlier runs only: #28
+  Tokyo                  202.47.216.210   AS4637 Telstra International Limited  i-94.siko11.telstraglobal.net
+      1.95 Tokyo/AS2497, 10.88 Osaka/AS2523, 11.37 Osaka/AS59105 ms  [2026-12-03, 247812539]
+      on no current detour
+
+bound (3)
+  Melbourne              202.84.222.94    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      11.94 Melbourne/AS1221, 30.95 Auckland/AS38064, 35.81 Auckland/AS138398 ms  [2026-12-03, 247815271]
+      on no current detour; earlier runs only: #29
+  Osaka                  210.57.53.144    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      10.68 Osaka/AS59105, 15.06 Tokyo/AS59105, 35.54 Guam/AS141682 ms  [2026-12-03, 247802443]
+      now on 5 detours: #338, #339, #342, #343, #345
+  Osaka                  210.57.53.145    AS4637 Telstra International Limited  unknown.telstraglobal.net
+      11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
+      now on 3 detours: #75, #170, #300
+
+unplaced (13)
+  -                      114.142.196.166  AS9246 Teleguam Holdings  114-142-196-166.core.static.teleguam.net
+      29.52 Tokyo/AS3491, 30.23 Tokyo/AS2497, 37.73 Osaka/AS2523 ms  [2026-12-03, 247744929]
+      now on 9 detours: #57, #65, #75, #151, #158, #163, #170, #175, #300; earlier runs only: #32, #101, #105, #120, #153
+  -                      65.19.142.245    AS6939 Hurricane Electric LLC  be31-116.core3.syd1.he.net
+      14.63 Sydney/AS63956, 31.41 Sydney/AS4826, 93.76 Singapore/AS132337 ms  [2026-12-03, 247744972]
+      now on 13 detours: #24, #40, #48, #63, #83, #87, #98, #114, #117, #128, #140, #161, #163; earlier runs only: #297
+  -                      202.84.140.222   AS4637 Telstra International Limited  i-10242.sydp-core04.telstraglobal.net
+      12.99 Melbourne/AS1221, 30.51 Auckland/AS38064, 36.48 Auckland/AS138398 ms  [2026-12-03, 247802355]
+      now on 10 detours: #57, #132, #151, #156, #158, #163, #175, #338, #339, #343; earlier runs only: #90, #133
+  -                      210.176.152.242  AS4637 Telstra International Limited  unknown.telstraglobal.net
+      38.06 Sydney/AS4826, 38.44 Sydney/AS63956, 48.39 Melbourne/AS1221 ms  [2026-12-03, 247802381]
+      now on 7 detours: #132, #133, #138, #139, #151, #342, #345; earlier runs only: #137
+  -                      210.57.5.98      AS4637 Telstra International Limited  unknown.telstraglobal.net
+      53.59 Sydney/AS4826, 54.18 Sydney/AS63956, 64 Melbourne/AS4826 ms  [2026-12-03, 247808100]
+      now on 1 detour: #86; earlier runs only: #50
+  -                      134.159.95.229   AS4637 Telstra International Limited  (no name)
+      125.02 Los Angeles/AS20473, 125.11 Los Angeles/AS16552, 125.26 Los Angeles/AS21699 ms  [2026-12-03, 247812515]
+      on no current detour; earlier runs only: #137
+  -                      202.84.138.218   AS4637 Telstra International Limited  i-12002.tauc-core02.telstraglobal.net
+      30.44 Auckland/AS38064, 43.08 Melbourne/AS1221, 59.54 Auckland/AS138398 ms  [2026-12-03, 247810731]
+      now on 1 detour: #175
+  -                      202.84.138.253   AS4637 Telstra International Limited  i-11801.hptw-core02.telstraglobal.net
+      27.6 Sydney/AS20473, 30.28 Auckland/AS38064, 39.78 Melbourne/AS1221 ms  [2026-12-03, 247815113]
+      on no current detour; earlier runs only: #175
+  -                      202.84.140.110   AS4637 Telstra International Limited  unknown.telstraglobal.net
+      47.41 Singapore/AS3491, 48.77 Melbourne/AS1221, 77.47 Hong Kong/AS32167 ms  [2026-12-03, 247810966]
+      now on 1 detour: #337
+  -                      202.84.140.29    AS4637 Telstra International Limited  i-10154.sydp-core03.telstraglobal.net
+      13.63 Melbourne/AS1221, 30.08 Auckland/AS38064, 35.65 Auckland/AS138398 ms  [2026-12-03, 247811009]
+      now on 1 detour: #337
+  -                      202.84.142.89    AS4637 Telstra International Limited  i-90.hptw05.telstraglobal.net
+      25.07 Sydney/AS20473, 30.3 Auckland/AS38064, 36.89 Melbourne/AS1221 ms  [2026-12-03, 247815127]
+      on no current detour; earlier runs only: #175
+  -                      202.84.178.70    AS4637 Telstra International Limited  i-1001.ulhc-core03.telstraglobal.net
+      128.07 San Francisco Bay Area/AS14061, 132.25 San Francisco Bay Area/AS20473, 132.49 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247815152]
+      on no current detour; earlier runs only: #137
+  -                      202.84.252.213   AS4637 Telstra International Limited  i-90.unse-core01.telstraglobal.net
+      61.28 San Francisco Bay Area/AS55002, 61.38 San Francisco Bay Area/AS13925, 61.5 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247815212]
+      on no current detour
+
+silent (1)
+  -                      202.84.138.89    AS4637 Telstra International Limited  i-10156.sydp-core03.telstraglobal.net
+      no reply ms  [2026-12-03, 247811128]
+      on no current detour; earlier runs only: #50, #133

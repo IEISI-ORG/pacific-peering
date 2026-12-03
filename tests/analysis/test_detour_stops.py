@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 
 from pacific_peering.analysis import detour_stops as ds
+from pacific_peering.analysis import router_store
 from pacific_peering.analysis.ixp_lan_registry import TBA, IxpLanEntry
-from pacific_peering.analysis.pinged_routers import PINGED_ROUTERS, PingedRouter
 
 FX = json.loads((Path(__file__).parent / "fixtures" / "detour_stops_traces.json").read_text())
 IN_REGION = frozenset({3605, 7131, 9246, 9471, 10131, 17456, 17480, 17993, 18200, 139759, 150321, 152735})
@@ -22,6 +22,12 @@ IXPS = {
     4262: IxpLanEntry(4262, "EdgeIX - Auckland", "Auckland", "NZ", False, ("103.136.102.0/24",)),
     9999: IxpLanEntry(9999, "New exchange", "Tokyo", "JP", TBA, ("198.32.1.0/24",)),
 }
+# Routers on the fixture traces placed by ping on 2026-12-03
+PINGED = {
+    "134.159.124.222": "Sydney",
+    "202.47.216.253": "Tokyo",
+    "210.57.122.96": "Tokyo",
+}
 US, SYD, TYO = ds.US_WEST, "Sydney", "Tokyo"
 
 
@@ -30,7 +36,7 @@ def _places(names=None, owners=None, pinged=None) -> ds.Places:
         names=FX["names"] if names is None else names,
         owners=FX["owners"] if owners is None else owners,
         in_region_asns=IN_REGION, ixps=IXPS,
-        pinged=PINGED_ROUTERS if pinged is None else pinged,
+        pinged=PINGED if pinged is None else pinged,
     )
 
 
@@ -145,9 +151,19 @@ def test_a_city_without_coordinates_is_skipped_and_logged_once(caplog):
 
 
 def test_a_pinged_router_beats_its_name_and_still_needs_an_outside_owner():
-    pinged = {"8.0.0.2": PingedRouter("Tokyo", 1, "2026-12-03"), "8.0.0.5": PingedRouter("Tokyo", 1, "2026-12-03")}
+    pinged = {"8.0.0.2": "Tokyo", "8.0.0.5": "Tokyo"}
     assert _run(("8.0.0.2", 310.0), pinged=pinged).stops == (TYO,)
     assert _run(("8.0.0.5", 310.0), pinged=pinged).stops == ()
+
+
+def test_the_bay_area_is_not_named_beside_one_of_its_cities():
+    bay = {"8.0.0.3": "San Francisco Bay Area"}
+    alone = _run(("8.0.0.3", 300.0), pinged=bay, owners={"8.0.0.3": 174})
+    assert alone.cities == ("San Francisco Bay Area",)
+    both = {"8.0.0.3": "San Francisco Bay Area", "8.0.0.4": "San Jose", "8.0.0.6": "Portland"}
+    owners = dict.fromkeys(both, 174)
+    p = _run(*((a, 300.0) for a in both), pinged=both, owners=owners)
+    assert p.stops == (US,) and p.cities == ("San Jose/Portland",)
 
 
 def test_an_older_trace_without_a_target_is_not_reached():
@@ -256,17 +272,6 @@ def test_last_stop_differs_from_the_hub_label():
     assert not ds.hub_differs("Sydney", ())
 
 
-def test_the_pinged_table_holds_the_confirmed_routers():
-    report = (Path(__file__).parents[2] / "outputs/reports/telstra_router_locations.txt").read_text()
-    rows = [line for line in report.splitlines() if line.startswith("confirmed ") and " = " not in line]
-    assert len(rows) == 25 and len(PINGED_ROUTERS) == 27
-    for line in rows:
-        address = next(w for w in line.split() if w.count(".") == 3 and w.replace(".", "").isdigit())
-        assert PINGED_ROUTERS[address].city in line.replace("San Francisco Bay", "San Francisco Bay Area")
-        assert str(PINGED_ROUTERS[address].measurement_id) in line
-    assert PINGED_ROUTERS["210.57.122.96"].city == PINGED_ROUTERS["202.47.216.253"].city == "Tokyo"
-
-
 def test_the_fibre_floor_allows_for_a_spread_out_economy():
     # French Polynesia spans 1,000 km and more, so a probe can be nearer than its centre. A reply just under the floor
     # from the centre still counts there.
@@ -338,6 +343,9 @@ def project(tmp_path, monkeypatch):
             (ids[key], mid, cc, "2026-12-03T01:30:00+00:00"))
         (tmp_path / "parsed").mkdir(exist_ok=True)
         (tmp_path / "parsed" / f"{mid}.json").write_text(json.dumps(FX["traces"][key]["traces"]))
+    for i, (address, city) in enumerate(PINGED.items()):
+        router_store.add(conn, router_store.RouterLocation(
+            address, 4637, None, "confirmed", city, (), 24, 24, (i,), "2026-12-03T06:00:00+00:00"))
     conn.commit()
     conn.close()
     (tmp_path / "raw").mkdir()

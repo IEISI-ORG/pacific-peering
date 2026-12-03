@@ -170,13 +170,14 @@ TRACK_PATHS=(findings_export.jsonl corridor_backlog.md outputs/reports outputs/v
 
 if [ -n "$(git status --porcelain -- "${TRACK_PATHS[@]}")" ]; then
     git add "${TRACK_PATHS[@]}"
+    # Only these paths, so anything already staged by hand stays out of it.
     git commit -m "$(cat <<EOF
 feat(analysis): nightly corridor testing batch ($(date -u +%Y-%m-%dT%H:%M:%SZ))
 
 Unattended system cron, no LLM involved -- see scripts/nightly_corridor_testing.sh
 and analysis/auto_classify.py's run_batch().
 EOF
-)"
+)" -- "${TRACK_PATHS[@]}"
     git push
     echo "Committed and pushed."
 else

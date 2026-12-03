@@ -11,6 +11,8 @@
 # traceroute itself (that costs real account credits and needs a real
 # candidate to exist first -- the nightly job,
 # scripts/nightly_corridor_testing.sh, does that on its own cadence).
+# The one step that spends credits is the router location check below: at
+# most 15 pings a week (owner, 2026-12-03).
 #
 # The reverification ration used to be staged here, a quarter of all
 # findings each Sunday. Since 2026-10-24 the nightly job stages a twelfth
@@ -56,6 +58,13 @@ echo "=== weekly discovery refresh: $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
 # the cached traces. No Atlas credits; bgp.tools table + PTR lookups only.
 # Writes outputs/reports/convergence.txt (tracked below via outputs/reports).
 "$UV" run pacific-peering-convergence || echo "Convergence report failed (see above); continuing."
+# Router locations (atlas/router_locations.py, owner 2026-12-03): pings up to
+# 15 routers outside the region that turn up in many corridor traces and that
+# neither a name nor an earlier ping places, from eight cities. Files each
+# result in findings.db, then rewrites router_locations_export.jsonl and
+# outputs/reports/router_locations.txt. Spends Atlas credits. Runs before the
+# scenic routing page, which counts stops from the confirmed ones.
+"$UV" run pacific-peering-router-locations --fire || echo "Router location check failed (see above); continuing."
 # Scenic routing page (reports/scenic_routing.py, owner 2026-12-03): one tube
 # map edition a month at /scenic-routing. Does nothing once this month's
 # exists, so the first Sunday builds it and a failed month is retried the next.
@@ -86,16 +95,18 @@ fi
 # unattended job can never sweep in unrelated in-progress work sitting in
 # the tree.
 TRACK_PATHS=(corridor_backlog.md outputs/runs findings_export.jsonl outputs/reports outputs/viz)
+[ -f router_locations_export.jsonl ] && TRACK_PATHS+=(router_locations_export.jsonl)
 [ -f escalations.md ] && TRACK_PATHS+=(escalations.md)
 [ "$README_CLEAN" = 1 ] && TRACK_PATHS+=(README.md)
 if [ -n "$(git status --porcelain -- "${TRACK_PATHS[@]}")" ]; then
     git add "${TRACK_PATHS[@]}"
+    # Only these paths, so anything already staged by hand stays out of it.
     git commit -m "$(cat <<EOF
 chore(pipeline): weekly discovery refresh ($(date -u +%Y-%m-%dT%H:%M:%SZ))
 
 Unattended system cron, no LLM involved -- see scripts/weekly_discovery_refresh.sh.
 EOF
-)"
+)" -- "${TRACK_PATHS[@]}"
     git push
     echo "Committed and pushed."
 else

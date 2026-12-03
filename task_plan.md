@@ -4398,3 +4398,12 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   `presentation.md` regenerated. This log, the changelog and the cached raw data keep their history.
   - Code review found one gap, fixed: a probe connecting on an excluded ASN would have been used as a corridor source. None has one.
   - Open: someone will raise an issue to verify it (TODO.md, P2). None open yet.
+- **2026-12-03 — Router location table and weekly job built (owner: "yes, build it that way", plus the detours each router is on).**
+  Plan: `docs/superpowers/plans/2026-12-03-router-locations.md`. Tables `router_locations` and `router_detours` in `findings.db`,
+  tracked copy `router_locations_export.jsonl`, report `outputs/reports/router_locations.txt`, command `pacific-peering-router-locations`.
+  - Confirmed now means 5 ms from two networks, not 2 ms (owner: nothing 4 or 5 ms from Tokyo is outside Japan). 38 of the first 64
+    routers are confirmed. Stop counts are the same as published. The question came from 210.57.122.96: 0.87 and 2.04 ms.
+  - Loaded: the 57 Telstra pings and the 8 for #163. Backup `findings.db.bak-20261203-pre-router-locations`.
+  - Code review fixes: a verdict other than confirmed is filed only when two networks in every city reported; the export fills an older
+    database before anything is pinged; the cron jobs commit only their own paths; the 15-ping limit and `--fire` are tested.
+  - First Sunday run is 6 December. 39 routers are waiting, some of them in Suva and Guam, which will come out unplaced.

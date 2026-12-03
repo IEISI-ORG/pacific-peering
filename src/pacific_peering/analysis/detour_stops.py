@@ -29,12 +29,11 @@ from datetime import datetime, timedelta, timezone
 from itertools import pairwise
 from pathlib import Path
 
-from pacific_peering.analysis import store
+from pacific_peering.analysis import router_store, store
 from pacific_peering.analysis.atomic_write import write_atomically
 from pacific_peering.analysis.feasibility import great_circle_km, min_feasible_rtt_ms
 from pacific_peering.analysis.hop_geolocation import resolve_hostname
 from pacific_peering.analysis.ixp_lan_registry import IxpLanEntry, classify_ixp_fabric, load_ixp_lan_registry
-from pacific_peering.analysis.pinged_routers import PINGED_ROUTERS, PingedRouter
 from pacific_peering.analysis.ptr_lookup import resolve_ptrs, unbound_lookup
 from pacific_peering.discovery.economy_coordinates import ECONOMY_LATLON, ECONOMY_SPREAD_KM, EXTERNAL_HUB_LATLON
 
@@ -62,6 +61,8 @@ _PRIVATE_LATLON: dict[str, tuple[LatLon, ...]] = {
     "San Francisco Bay Area": ((37.4419, -122.1430), (37.3382, -121.8863)),
     "Los Angeles and Silicon Valley": (EXTERNAL_HUB_LATLON["Los Angeles"], EXTERNAL_HUB_LATLON["San Jose"]),
 }
+_BAY_AREA = "San Francisco Bay Area"
+_BAY_CITIES = frozenset({"San Jose", "San Francisco", "Palo Alto"})
 _US_WEST_CITIES = frozenset({"Los Angeles", "San Jose", "San Francisco", "Portland", *_PRIVATE_LATLON})
 
 # A retest that found the traffic staying in the region. Nothing else contradicts a detour: the other outcomes say
@@ -76,6 +77,11 @@ def stop_for(city: str) -> str:
 def hub_differs(hub: str, stops: tuple[str, ...]) -> bool:
     """True when the last stop isn't where the finding's reviewed label says the traffic re-enters the region."""
     return bool(stops) and stop_for(hub) != stops[-1]
+
+
+def _cities_text(cities: list[str]) -> str:
+    """One stop's cities. The Bay Area is left out beside one of its own cities."""
+    return "/".join(c for c in cities if c != _BAY_AREA or not _BAY_CITIES.intersection(cities))
 
 
 def _city_latlon(city: str, source: LatLon) -> LatLon | None:
@@ -100,7 +106,7 @@ class Places:
     owners: Mapping[str, int | None]
     in_region_asns: frozenset[int]
     ixps: dict[int, IxpLanEntry]
-    pinged: Mapping[str, PingedRouter]
+    pinged: Mapping[str, str]  # address -> city, from `router_store.confirmed_cities`
     _seen: dict[str, str | None] = field(default_factory=dict, repr=False)
     _unmapped: set[str] = field(default_factory=set, repr=False)
 
@@ -134,7 +140,7 @@ class Places:
 
     def _measured_or_named(self, address: str) -> str | None:
         if address in self.pinged:
-            return self.pinged[address].city
+            return self.pinged[address]
         name = self.names.get(address)
         location = resolve_hostname(name) if name else None
         return location.city if location is not None and location.economy_cc is None else None
@@ -185,7 +191,7 @@ def trace_path(trace: dict, source_cc: str, places: Places) -> TracePath:
             points.append(where)
             current = [city]
             shown.append(current)
-    return TracePath(tuple(stops), tuple("/".join(c) for c in shown), tuple(points), reached)
+    return TracePath(tuple(stops), tuple(_cities_text(c) for c in shown), tuple(points), reached)
 
 
 def vote(paths: Iterable[TracePath]) -> TracePath | None:
@@ -293,7 +299,7 @@ def build_record(
 # --- reading the project's data ------------------------------------------------
 
 
-def _read_traces(mid: int) -> list[dict] | None:
+def read_traces(mid: int) -> list[dict] | None:
     path = PARSED_DIR / f"{mid}.json"
     return json.loads(path.read_text()) if path.exists() else None
 
@@ -304,8 +310,11 @@ def _run_time(mid: int) -> datetime | None:
     return datetime.fromtimestamp(min(stamps), timezone.utc) if stamps else None
 
 
-def _names(addresses: set[str], today: str) -> dict[str, str | None]:
-    """Router names, looking up only what the shared PTR cache lacks or has held too long."""
+def router_names(addresses: set[str], today: str) -> tuple[dict[str, str | None], set[str], set[str]]:
+    """Router names, looking up only what the shared PTR cache lacks or has held too long.
+
+    Returns (names, failed lookups, failed lookups with no older name to use).
+    """
     cache = json.loads(PTR_CACHE_PATH.read_text()) if PTR_CACHE_PATH.exists() else {}
     before = {a: dict(entry) for a, entry in cache.items()}
     names, failed = resolve_ptrs(sorted(addresses), unbound_lookup(), cache, today=today)
@@ -314,8 +323,12 @@ def _names(addresses: set[str], today: str) -> dict[str, str | None]:
         # The convergence report writes this file too, so add to what is there now.
         latest = json.loads(PTR_CACHE_PATH.read_text()) if PTR_CACHE_PATH.exists() else {}
         write_atomically(PTR_CACHE_PATH, json.dumps({**latest, **changed}, indent=1, sort_keys=True))
+    return names, failed, {a for a in failed if a not in cache}
+
+
+def _names(addresses: set[str], today: str) -> dict[str, str | None]:
+    names, failed, unknown = router_names(addresses, today)
     # A failed lookup isn't "no name": counted that way, an outage would quietly take stops off the map.
-    unknown = [a for a in failed if a not in cache]
     if len(unknown) > MAX_UNKNOWN_NAMES * len(addresses):
         raise RuntimeError(f"{len(unknown)} of {len(addresses)} router names couldn't be looked up; not counting stops")
     if failed:
@@ -324,7 +337,7 @@ def _names(addresses: set[str], today: str) -> dict[str, str | None]:
     return names
 
 
-def _public_detours(conn: sqlite3.Connection) -> list[store.Finding]:
+def public_detours(conn: sqlite3.Connection) -> list[store.Finding]:
     return [f for f in store.all_findings(conn)
             if f.kind == store.KIND_CONFIRMED_DETOUR and not store.is_quarantined(f)]
 
@@ -334,14 +347,15 @@ def refresh(now: datetime | None = None, out_path: Path = STOPS_PATH) -> Path:
     now = now or datetime.now(timezone.utc)
     conn = store.connect()
     try:
-        detours = _public_detours(conn)
+        detours = public_detours(conn)
         supporting = {f.id: [(c.measurement_id, c.created_at) for c in store.get_corroborations(conn, f.id)]
                       for f in detours}
         attempts = {f.id: store.reverification_attempts(conn, f.id) for f in detours}
+        pinged = router_store.confirmed_cities(conn)
     finally:
         conn.close()
 
-    traces = {mid: _read_traces(mid) for rows in supporting.values() for mid, _ in rows}
+    traces = {mid: read_traces(mid) for rows in supporting.values() for mid, _ in rows}
     addresses = {h["addresses"][0] for run in traces.values() for t in run or [] for h in t["hops"]
                  if len(h.get("addresses", [])) == 1 and _is_public_ipv4(h["addresses"][0])}
     registry = json.loads(ASN_REGISTRY_PATH.read_text())
@@ -350,7 +364,7 @@ def refresh(now: datetime | None = None, out_path: Path = STOPS_PATH) -> Path:
         owners={a: e.get("asn") for a, e in json.loads(OWNER_CACHE_PATH.read_text()).items()},
         in_region_asns=frozenset(asn for e in registry.values() for asn in e["asns"]),
         ixps=load_ixp_lan_registry(),
-        pinged=PINGED_ROUTERS,
+        pinged=pinged,
     )
 
     records = []
