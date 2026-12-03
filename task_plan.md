@@ -4373,3 +4373,13 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - #163 now has four stops on two dates (20 Nov, 3 Dec), so it is confirmed and will be drawn. Earlier shapes: 16 Sep
     Tokyo > US west coast > Sydney, 348 ms; 25 Oct and 6 Nov US west coast > Sydney, 340 ms.
   - Design updated: pinged-router table (27 addresses), new counts (97 of 187). PacNOG draft updated to match, not sent.
+- **2026-12-03 — Scenic routing built (owner: "do scenic routing build now").** Plan:
+  `docs/superpowers/plans/2026-12-03-scenic-routing.md`. Tasks 1-4 done and pushed (2c38fbb, 755fbf2, 49a6d66, db31a85, 9feb9d3).
+  - Live: the report's scenic routing section and stop tags. Finished counts match the design's table detour by detour (187
+    current, 97 with 2+ stops). Only the reasons for the 18 left out differ: 12 too old and 6 contradicted, not 11, 6 and 1.
+  - Independent review: seven findings, all fixed. 18 deliberate rule breaks were each caught by a test.
+  - Waiting for the owner: the December edition. Built to `temp/scenic_launch_2026-12-03/2026-12.html` (lab only). The launch
+    was rehearsed in a copied tree, including addresses on a local Worker.
+  - On yes: `git apply temp/scenic_launch_2026-12-03/sunday_step.patch`, `uv run pacific-peering-scenic-routing`, rebuild both
+    reports (adds the map link), commit, push, check the live addresses. Without the patch the Sunday job doesn't publish.
+  - Hub labels that differ from the last stop, for the owner: #43, #55, #68, #133, #193, #264, #266, #315, #318.

@@ -1,7 +1,8 @@
 # Scenic routing: stops per detour in the report, and a monthly tube map page
 
-Status: approved by the owner, 2026-12-03. A hand-made preview of the page is live (commit 44d5ea3). The rest
-is not built.
+Status: approved by the owner, 2026-12-03. Built the same day: the stop count and the report section are live. The map page
+is built, but the hand-made preview (commit 44d5ea3) stays up until the owner has approved the first edition. The Sunday
+step waits for that too.
 
 ## Why
 
@@ -25,8 +26,9 @@ shows 92, from before the Telstra routers were placed by ping (see "Pinged route
 | Four stops: Tokyo, Sydney, US west coast, Sydney (#163, seen 20 November and 3 December) | 1 |
 | One stop | 90 |
 
-The public report has 205 confirmed detours. The other 18 are left out: 11 have no supporting run in the last 45 days, 6
-have a newer retest that no longer shows the detour, and 1 has no router that could be placed. Of the 96 two-stop
+The public report has 205 confirmed detours. The other 18 are left out: 12 have no supporting run in the last 45 days and 6
+have a newer retest that no longer shows the detour. (One of the 12 was first listed here as having no router that could be
+placed. Both are true, and the code gives the age first.) Of the 96 two-stop
 traces, 46 ended before the target, so those counts are minimums.
 
 ## Goals
@@ -148,7 +150,8 @@ leave out detours within one economy, whose direct distance is zero. Rounded to 
 **Names.** Reverse DNS comes from `data/analysis/ptr_cache.json` through `ptr_lookup.resolve_ptrs`, which looks up only
 missing or expired addresses, via unbound at no more than 10 a second. This must happen before counting. On 2026-12-03
 the cache lacked 338 of the 906 addresses in these runs. Filling it moved no total, but added 22 off-region names. A
-failed lookup keeps the old name and never counts as "no name". The cache file is replaced in one move, since the
+failed lookup keeps the old name and never counts as "no name": if more than 10% of the names can't be looked up and have no
+older one, the count stops and the last good file stays in use (about 4% fail on a normal day). The cache file is replaced in one move, since the
 convergence report writes it too.
 
 ## Parts

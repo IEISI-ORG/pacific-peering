@@ -1,7 +1,7 @@
 # Scenic Routing Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or
-> superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Count each detour's stops around the Pacific rim, show them in the report, and publish a monthly tube map page.
 
@@ -52,17 +52,17 @@ of 2026-12-03 ("do scenic routing build now").
 - `detour_stops.refresh(now) -> Path` and `STOPS_PATH = Path("data/analysis/detour_stops.json")`, holding
   `{"built_at": iso, "records": [...]}`
 
-- [ ] Write failing tests on real traces cut from `data/atlas/parsed`: #163's 247753999 gives Tokyo, Sydney, US west coast,
+- [x] Write failing tests on real traces cut from `data/atlas/parsed`: #163's 247753999 gives Tokyo, Sydney, US west coast,
   Sydney, and three stops with an empty pinged table; French Polynesia to Cook Islands 241332959 gives two and reached;
   one that ended early; one through Honolulu; #272's 231073205 split vote. Synthetic tests: two-address hop skipped, the
   target skipped, in-region and unknown owner rejected, too-fast name skipped, unknown city skipped, in-region exchange
   address not placed, return to a stop counts again, Honolulu between two US routers is one US stop, tie goes to fewer
   stops, missing target.
-- [ ] Contradiction tests: newer `confirmed_local_transit` or `candidate_peering` sets `contradicted_at`; a later supporting
+- [x] Contradiction tests: newer `confirmed_local_transit` or `candidate_peering` sets `contradicted_at`; a later supporting
   run clears it; `inconclusive`, `escalated`, `lost` don't set it.
-- [ ] Watch them fail, implement, watch them pass.
-- [ ] Add the command and the `_regenerate_artifacts` step before the two report steps, with a test for the order.
-- [ ] Run on live data and compare with the spec's table: 187 current, 90 one, 96 two, one four. Full suite, ruff, commit.
+- [x] Watch them fail, implement, watch them pass.
+- [x] Add the command and the `_regenerate_artifacts` step before the two report steps, with a test for the order.
+- [x] Run on live data and compare with the spec's table: 187 current, 90 one, 96 two, one four. Full suite, ruff, commit.
 
 ### Task 2: Summary and report
 
@@ -76,12 +76,12 @@ of 2026-12-03 ("do scenic routing build now").
 - `scenic_data.load_summary(finding_ids, now, path) -> Summary | None`
 - `scenic_data.latest_edition(path) -> dict | None`, the last line of `outputs/reports/scenic_routing_history.jsonl`
 
-- [ ] Failing tests: 45-day edge (45 days in, 45 days and a second out), contradicted left out, two UTC dates confirm a 3+
+- [x] Failing tests: 45-day edge (45 days in, 45 days and a second out), contradicted left out, two UTC dates confirm a 3+
   path and one doesn't, an expired second date un-confirms it, retired finding dropped, unreadable file gives None,
   exact tag text `2 STOPS: Los Angeles/San Jose > Sydney (24 Nov 2026)` and `AT LEAST 2 STOPS: ...`.
-- [ ] Renderer tests: section present in both formats, tag on the right entry, amber and red classes, no tag for one stop,
+- [x] Renderer tests: section present in both formats, tag on the right entry, amber and red classes, no tag for one stop,
   no section content but no crash without a file, map link only when an edition exists.
-- [ ] Implement, rebuild both reports, read them, full suite, ruff, commit.
+- [x] Implement, rebuild both reports, read them, full suite, ruff, commit.
 
 ### Task 3: The map page
 
@@ -91,12 +91,12 @@ of 2026-12-03 ("do scenic routing build now").
 **Consumes:** `Summary`. **Produces:** `scenic_map.render_map(summary) -> str`,
 `scenic_page.render_page(summary, month: str, built: date, previous: dict | None) -> str`.
 
-- [ ] Failing tests: headline is the commonest ordered pair; line counts; a branch is drawn only if used; a line with no
+- [x] Failing tests: headline is the commonest ordered pair; line counts; a branch is drawn only if used; a line with no
   detours is neither drawn nor listed; confirmed 3+ path dotted, one-night path in the notes; Hong Kong in the notes;
   example is the largest ratio among those that reached; no `http` request other than links; no finding numbers; change
   since the previous edition shown only when there is one.
-- [ ] Implement from `temp/tube_map_2026-12-03/build.py`. Check in a browser: desktop, phone width, light, dark, no script.
-- [ ] Full suite, ruff, commit.
+- [x] Implement from `temp/tube_map_2026-12-03/build.py`. Check in a browser: desktop, phone width, light, dark, no script.
+- [x] Full suite, ruff, commit.
 
 ### Task 4: Editions and website
 
@@ -107,12 +107,12 @@ of 2026-12-03 ("do scenic routing build now").
 and the command `pacific-peering-scenic-routing [--rebuild] [--force] [--preview DIR]`. `--preview` writes the page only
 to DIR, for the owner to look at. `--force` publishes past the half-of-last-edition guard once a person has checked it.
 
-- [ ] Failing tests: first Sunday builds, built month does nothing, page without a history line is built again, 14:30 UTC
+- [x] Failing tests: first Sunday builds, built month does nothing, page without a history line is built again, 14:30 UTC
   on the last day of a month is the next month in Brisbane, `--rebuild` replaces one history line, the guard refuses and
   writes one escalation a month, history is written last.
-- [ ] Site tests: editions copied to `scenic-routing/YYYY-MM.html`, sitemap entry only with a history line, build fails if
+- [x] Site tests: editions copied to `scenic-routing/YYYY-MM.html`, sitemap entry only with a history line, build fails if
   the report links to the map and `latest.html` is missing.
-- [ ] Implement, full suite, ruff, commit. Build the December edition with `--preview` only.
+- [x] Implement, full suite, ruff, commit. Build the December edition with `--preview` only.
 
 ### Task 5: Sunday step (not pushed before the owner approves the edition)
 
