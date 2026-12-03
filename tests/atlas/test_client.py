@@ -226,6 +226,18 @@ def test_create_traceroute_keeps_icmp_when_probes_are_mixed(monkeypatch):
     assert [p["definitions"][0]["protocol"] for p in posted] == ["ICMP", "ICMP"]
 
 
+# Finding #306 (NU -> VU AS132797): six silent routers in a row hide Equinix Sydney at Atlas's limit of five
+# (248006905 stops after San Jose, 248006912 with a limit of 10 goes on to Sydney).
+def test_create_traceroute_looks_past_more_silent_hops_only_for_listed_targets(monkeypatch):
+    posted = _capture_post(monkeypatch)
+
+    client.create_traceroute_measurement("probes", "64391", "103.25.229.1", "d", 1, api_key="k")
+    client.create_traceroute_measurement("probes", "64391", "1.1.1.1", "d", 1, api_key="k")
+
+    assert posted[0]["definitions"][0]["gap_limit"] == 10
+    assert "gap_limit" not in posted[1]["definitions"][0]  # Atlas's own default
+
+
 # --- Transient-failure retries on Atlas GETs (2026-11-12) ---
 # The weekly ROV re-run created 236756255, then its first status poll hit a
 # 30 s ReadTimeout (Atlas was answering in ~22 s) and the whole run died.

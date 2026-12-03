@@ -162,3 +162,36 @@ def test_source_without_coordinates_means_no_hub():
 
 
 # reverse_dns itself (unbound, rate cap, failure handling) is tested in test_ptr_lookup.py.
+
+
+# 247994714 probe 64391 (Niue), finding #306: GTT San Jose, six silent routers, then Equinix Sydney, which has no name.
+NU_VU_TRACE = {
+    "probe_id": 64391,
+    "target": "103.25.229.1",
+    "hops": [
+        {"hop": 3, "addresses": ["209.120.142.149"], "min_rtt_ms": 123.483},
+        {"hop": 4, "addresses": ["141.136.105.130"], "min_rtt_ms": 130.605},
+        {"hop": 14, "addresses": ["27.122.122.129"], "min_rtt_ms": 283.174},
+        {"hop": 16, "addresses": ["202.167.227.222"], "min_rtt_ms": 283.14},
+        {"hop": 17, "addresses": ["202.4.251.173"], "min_rtt_ms": 318.309},
+        {"hop": 20, "addresses": ["103.25.229.1"], "min_rtt_ms": 330.275},
+    ],
+}
+GTT_NAMES = {"209.120.142.149": "et-0-0-25.cr8-lax2.ip4.gtt.net", "141.136.105.130": "ae0.cr3-sjc1.ip4.gtt.net"}
+
+
+def test_a_nameless_router_on_the_owners_list_is_the_hub():
+    hub = rl.find_router_hub(NU_VU_TRACE, "NU", _resolver(GTT_NAMES))
+    assert (hub.hop, hub.address, hub.city, hub.verdict) == (16, "202.167.227.222", "Sydney", rl.HUB_OK)
+    assert hub.hostname == "202.167.227.222"  # shown where a name would be
+    assert "hop 16 202.167.227.222 (no name, placed by LOCATED_ROUTERS) -> Sydney" in hub.note()
+
+
+def test_a_listed_router_still_has_to_pass_the_fibre_floor():
+    fast = {**NU_VU_TRACE, "hops": [{"hop": 2, "addresses": ["202.167.227.222"], "min_rtt_ms": 3.0}]}
+    assert rl.find_router_hub(fast, "NU", _resolver({})).verdict == rl.HUB_TOO_FAST
+
+
+def test_a_nameless_router_not_on_the_list_is_still_passed_over():
+    trace = {**NU_VU_TRACE, "hops": [h for h in NU_VU_TRACE["hops"] if h["hop"] != 16]}
+    assert rl.find_router_hub(trace, "NU", _resolver(GTT_NAMES)).city == "San Jose"

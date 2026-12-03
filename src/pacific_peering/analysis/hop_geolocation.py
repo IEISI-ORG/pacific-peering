@@ -370,6 +370,22 @@ def resolve_hostname(hostname: str) -> HopLocation | None:
     return None
 
 
+# Routers with no name, placed by ping and added one at a time by the owner.
+# Not filled from `router_locations`: an entry changes which city the nightly
+# check gives a run, and hub labels are the owner's call.
+LOCATED_ROUTERS: dict[str, HopLocation] = {
+    "202.167.227.222": HopLocation(
+        city="Sydney",
+        economy_cc=None,
+        matched_pattern="202.167.227.222",
+        evidence_note=(
+            "Equinix router in front of the Vanuatu networks, confirmed in Sydney by ping (router_locations_export.jsonl) "
+            "and two hops past Equinix Sydney's 15830-sy1-ix port in 247994795. Owner, 2026-12-03, for #306 (NU -> VU)."
+        ),
+    ),
+}
+
+
 def geolocate_hop(ip: str) -> HopLocation | None:
     """Reverse-resolve `ip` to a hostname, then match it against known patterns.
 

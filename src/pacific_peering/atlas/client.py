@@ -83,6 +83,17 @@ class TracerouteResult:
 PROBE_PROTOCOL_OVERRIDES: dict[int, str] = {}
 
 
+# Targets whose path has more silent routers in a row than Atlas's default limit
+# of 5, after which a trace gives up on the middle of the path. Listed one by
+# one (owner, 2026-12-03): on 31 corridors traced with both limits, 10 gave a
+# better answer only here, and the median trace took 140 s instead of 79 s.
+TARGET_GAP_LIMITS: dict[str, int] = {
+    # AS132797 Vanuatu IX, for #306 (NU -> VU): hops 8-13 after GTT San Jose are
+    # silent, and Equinix Sydney comes after them (248006905 vs 248006912).
+    "103.25.229.1": 10,
+}
+
+
 def _protocol_for(source_type: str, source_value: int | str) -> str:
     """Atlas sets protocol per measurement, so only an explicit probe list whose
     every probe shares one override switches; anything else stays ICMP."""
@@ -138,17 +149,18 @@ def create_traceroute_measurement(
     """
     _validate_definition(description, af)
     api_key = api_key or load_atlas_api_key()
+    definition: dict[str, Any] = {
+        "target": target,
+        "description": description,
+        "type": "traceroute",
+        "af": af,
+        "protocol": _protocol_for(source_type, source_value),
+        "is_oneoff": True,
+    }
+    if target in TARGET_GAP_LIMITS:
+        definition["gap_limit"] = TARGET_GAP_LIMITS[target]
     payload: dict[str, Any] = {
-        "definitions": [
-            {
-                "target": target,
-                "description": description,
-                "type": "traceroute",
-                "af": af,
-                "protocol": _protocol_for(source_type, source_value),
-                "is_oneoff": True,
-            }
-        ],
+        "definitions": [definition],
         "probes": [{"type": source_type, "value": source_value, "requested": probe_count}],
     }
     response = requests.post(

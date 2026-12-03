@@ -45,6 +45,13 @@ def _probe(pid, asn, lat=45.52, lon=-122.68, anchor=False, tags=()):
             "tags": [{"slug": t} for t in tags], "geometry": {"coordinates": [lon, lat]}}
 
 
+def test_a_router_filed_by_address_needs_no_name():
+    rows = [(306, "202.167.227.222 (router in Sydney, no IXP crossing)")]
+    routers, unresolved = rpc.hub_routers_from_findings(rows, {})
+    assert unresolved == []
+    assert routers == [rpc.HubRouter("202.167.227.222", "202.167.227.222", "Sydney", (306,))]
+
+
 def test_select_probes_keeps_only_datacentre_probes_anchors_first_one_per_network():
     candidates = [
         _probe(32616, 209),                            # CenturyLink home probe: excluded

@@ -7,7 +7,8 @@ Fiji -> Digicel Tonga over private interconnects. The IXP-based detour rule
 never fired, and the run filed #295 (local transit) instead.
 
 The location comes from the router's PTR record via `hop_geolocation`'s
-curated pattern table, never from RTT alone: Pacific paths include satellite
+curated pattern table, or for a few nameless routers from its owner-approved
+`LOCATED_ROUTERS`, never from this trace's RTT alone: Pacific paths include satellite
 legs whose latency looks like an ocean crossing. RTT is the check, not the
 evidence. The hop's cumulative RTT must be at least the fibre floor from the
 source economy to the named city (`feasibility.min_feasible_rtt_ms`, with the
@@ -30,7 +31,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from pacific_peering.analysis.feasibility import great_circle_km, min_feasible_rtt_ms
-from pacific_peering.analysis.hop_geolocation import resolve_hostname
+from pacific_peering.analysis.hop_geolocation import LOCATED_ROUTERS, resolve_hostname
 from pacific_peering.analysis.ptr_lookup import reverse_dns  # unbound, rate-capped, shared (2026-11-06)
 from pacific_peering.discovery.economy_coordinates import ECONOMY_LATLON, ECONOMY_SPREAD_KM, EXTERNAL_HUB_LATLON
 
@@ -51,7 +52,7 @@ class RouterHub:
     probe_id: int
     hop: int
     address: str
-    hostname: str
+    hostname: str  # the address again for a nameless router in LOCATED_ROUTERS
     city: str
     min_rtt_ms: float
     floor_ms: float | None  # None when `city` has no EXTERNAL_HUB_LATLON entry
@@ -59,8 +60,9 @@ class RouterHub:
 
     def note(self) -> str:
         floor = "no hub coordinates" if self.floor_ms is None else f"floor {self.floor_ms}ms"
+        name = "(no name, placed by LOCATED_ROUTERS)" if self.hostname == self.address else self.hostname
         return (
-            f"router hub: hop {self.hop} {self.address} {self.hostname} -> {self.city}, "
+            f"router hub: hop {self.hop} {self.address} {name} -> {self.city}, "
             f"{self.min_rtt_ms}ms ({floor}, {self.verdict})"
         )
 
@@ -73,7 +75,7 @@ def _is_global(address: str) -> bool:
 
 
 def find_router_hub(trace: dict, source_cc: str, resolver: PtrResolver = reverse_dns) -> RouterHub | None:
-    """The last hop of `trace` whose hostname places it outside the region, judged against the fibre floor.
+    """The last hop of `trace` whose hostname (or `LOCATED_ROUTERS`) places it outside the region, judged against the fibre floor.
 
     The hub is the last city outside the region, not where the path first leaves it
     (owner: #58 2026-11-02, #33 2026-11-06). A hop whose name is too fast for its
@@ -82,7 +84,7 @@ def find_router_hub(trace: dict, source_cc: str, resolver: PtrResolver = reverse
 
     `trace` is one entry of `data/atlas/parsed/<msm>.json`. Returns None when the
     source economy has no coordinates, or no single-address public hop with an
-    RTT has a hostname matching an off-region pattern (`economy_cc` None).
+    RTT is placed off-region (`economy_cc` None).
     """
     if source_cc not in ECONOMY_LATLON:
         return None
@@ -94,9 +96,7 @@ def find_router_hub(trace: dict, source_cc: str, resolver: PtrResolver = reverse
             continue
         address = addresses[0]
         hostname = resolver(address)
-        if not hostname:
-            continue
-        location = resolve_hostname(hostname)
+        location = LOCATED_ROUTERS.get(address) or (resolve_hostname(hostname) if hostname else None)
         if location is None or location.economy_cc is not None:
             continue
         floor_ms: float | None = None
@@ -109,7 +109,7 @@ def find_router_hub(trace: dict, source_cc: str, resolver: PtrResolver = reverse
             )
             floor_ms = round(min_feasible_rtt_ms(km), 2)
             verdict = HUB_OK if rtt >= floor_ms else HUB_TOO_FAST
-        last = RouterHub(trace["probe_id"], h["hop"], address, hostname, location.city, rtt, floor_ms, verdict)
+        last = RouterHub(trace["probe_id"], h["hop"], address, hostname or address, location.city, rtt, floor_ms, verdict)
         if verdict == HUB_TOO_FAST:
             return last
     return last

@@ -31,6 +31,7 @@ Run by hand: `pacific-peering-router-ping-check` lists the plan (no credits);
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import logging
 import re
@@ -110,6 +111,14 @@ class RouterVerdict:
     networks_fast: int = 0
 
 
+def _is_ipv4(text: str) -> bool:
+    try:
+        ipaddress.IPv4Address(text)
+    except ValueError:
+        return False
+    return True
+
+
 def hub_routers_from_findings(
     rows: list[tuple[int, str]], ptr_cache: dict[str, dict]
 ) -> tuple[list[HubRouter], list[str]]:
@@ -133,7 +142,8 @@ def hub_routers_from_findings(
             cities[hostname] = loc.city if loc else text_city.strip()
     routers, unresolved = [], []
     for hostname in sorted(findings):
-        addresses = by_name.get(hostname)
+        # A nameless router (`hop_geolocation.LOCATED_ROUTERS`) is filed under its address.
+        addresses = [hostname] if _is_ipv4(hostname) else by_name.get(hostname)
         if not addresses:
             unresolved.append(hostname)
             continue

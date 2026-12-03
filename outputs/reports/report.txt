@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T11:34:42.010687+00:00                  
+                 Generated: 2026-12-03T12:14:53.623016+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -1023,9 +1023,9 @@ MH -> TO (AS132579): detours via be3578.agr51.syd01.atlas.cogentco.com (router i
     RIS observation count: 576  [measurement 245845342]
     measurement 245845342 (from MH); chain: AS24439 -> AS6453 -> AS174 -> AS132579; RIS count 576; RIS agrees.
 NU -> VU (AS132797): detours via 202.167.227.222 (Equinix AS15830 router in Sydney, no IXP crossing) (Sydney)
-    2 STOPS: Los Angeles/San Jose > Sydney (23 Nov 2026)
+    2 STOPS: Los Angeles/San Jose > Sydney (3 Dec 2026)
     RIS observation count: 0  [measurement 228735990]
-    measurement 228735990 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235634521 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235635623 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242768548 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242771180 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees.
+    measurement 228735990 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235634521 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235635623 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242768548 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242771180 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 248011870 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees.
 NU -> VU (AS133383): detours via Equinix Sydney (Sydney)
     AT LEAST 2 STOPS: (Honolulu) > Los Angeles/San Jose > Sydney (22 Nov 2026)
     RIS observation count: 333  [measurement 212158121]

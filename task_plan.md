@@ -4430,3 +4430,13 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - Registrations of the other unconfirmed routers name only large blocks, no site. The hops either side say more (not filed):
     210.57.53.144 and .145 are probably a Telstra-Tata /31 in Tokyo; 210.57.5.98 is followed by Datec (PG) and 38.120.183.3 by FINTEL
     (Suva), so both are probably the customer end of a link, like .242.
+- **2026-12-03 — Nightly check taught #306's Sydney router (owner: "yes, ping both and teach the nightly check").** This closes the open
+  item on #306 above.
+  - Rehearsed on two tree copies: 248006912 (limit 10) corroborates Sydney; the control 248006905 (limit 5) still escalates San Jose.
+  - The longer limit is not used for every corridor. 31 corridors traced with both limits (`temp/gap_limit_2026-12-03/`): 10 gave a better
+    answer only on #306, and the median trace took 140 s instead of 79 s. 632 of 1,437 traces in 30 days stop at the limit of 5, nearly
+    all because nothing past that point answers.
+  - Link ends (`temp/link_ends_2026-12-03/`), not filed. 210.57.5.98 is 54 ms from Datec's probe 50365, but Datec's next router is 0.9 ms
+    from it, so it is almost certainly in PG. 38.120.183.3 is 172 ms from Fiji probe 60575, which also takes 44 ms to reach FINTEL: no
+    answer. 202.84.140.110 is 47 ms from Perth, Singapore and Melbourne alike, so Perth is not confirmed. 81.52.188.158 only shows in traces to
+    WF AS45879, about 160 ms past Orange Los Angeles at best; no WF probe is connected.
