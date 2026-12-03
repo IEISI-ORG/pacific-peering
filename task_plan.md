@@ -4388,3 +4388,7 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   `weekly_discovery_refresh.sh` (next new edition: Sunday 3 January 2027).
   - Archives (owner: "i want to keep archives of those maps"): one file a month in git, unchanged after that month, served at
     `/scenic-routing/YYYY-MM`. Added an Editions list to the page so visitors can find them.
+- **2026-12-03 — PacNOG post on #163 sent by the owner (05:49 UTC), held for moderation.** "Pohnpei to Apia by way of Tokyo, Sydney,
+  California and Sydney again": the short version with the scenic routing map link; the owner dropped the paragraph on the likely cause.
+  The list has been on "hold for moderation" since the spoofed posts of 1 December.
+  - Watch for: the moderators releasing it, then replies from FSM Telecom, Teleguam, Vodafone Samoa or a Samoan probe host.
