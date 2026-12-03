@@ -53,3 +53,18 @@ def test_build_writes_robots_and_sitemap_for_search_engines(tmp_path):
     assert root.tag == f"{ns}urlset" and len(urls) == 1
     assert urls[0].findtext(f"{ns}loc") == "https://pacific-peering.ieisi.org/"
     assert urls[0].findtext(f"{ns}lastmod") == "2026-10-18"
+
+
+def test_scenic_routing_page_is_published_at_its_own_address(tmp_path):
+    # Owner, 2026-12-03: the tube map gets its own page, /scenic-routing (Cloudflare serves scenic-routing.html there).
+    reports, viz = _inputs(tmp_path, '<img src="../viz/as_graph.svg">')
+    (reports / "scenic_routing").mkdir()
+    (reports / "scenic_routing" / "latest.html").write_text("<h1>Scenic routing</h1>")
+    out = site.build_site(tmp_path / "dist", reports, viz)
+    assert (out / "scenic-routing.html").read_text() == "<h1>Scenic routing</h1>"
+
+
+def test_site_builds_without_a_scenic_routing_page(tmp_path):
+    reports, viz = _inputs(tmp_path, '<img src="../viz/as_graph.svg">')
+    out = site.build_site(tmp_path / "dist", reports, viz)
+    assert not (out / "scenic-routing.html").exists()

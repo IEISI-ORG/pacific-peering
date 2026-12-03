@@ -10,6 +10,9 @@ only, so it runs in Cloudflare's build image without installing the project.
 - `viz/` holds those SVGs;
 - a few plain-text companion reports go under `reports/` for anyone who
   wants the raw tables;
+- `scenic-routing.html` (served at `/scenic-routing`) is
+  `outputs/reports/scenic_routing/latest.html`, when there is one (owner,
+  2026-12-03; a hand-made preview for now, so not in the sitemap yet);
 - `robots.txt` and a one-URL `sitemap.xml` (lastmod = build date) for search
   engines and Google Search Console (owner, 2026-10-18).
 Nothing else from the repo is published: no data/, no findings database.
@@ -37,6 +40,7 @@ TEXT_REPORTS = (
     "ipv6_fleet.txt",
     "offshore_check.txt",
 )
+SCENIC_ROUTING_PAGE = Path("scenic_routing/latest.html")  # under the reports directory
 NOT_FOUND_HTML = (
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Not found -- Pacific Peering</title>"
     "</head><body><h1>Not found</h1><p>That page isn't part of this site. The report is at "
@@ -70,6 +74,8 @@ def build_site(out_dir: Path = DEFAULT_OUT_DIR, reports_dir: Path = REPORT_HTML.
     (out_dir / "robots.txt").write_text(ROBOTS_TXT)
     lastmod = (build_date or datetime.date.today()).isoformat()
     (out_dir / "sitemap.xml").write_text(SITEMAP_XML.format(loc=SITE_URL, lastmod=lastmod))
+    if (reports_dir / SCENIC_ROUTING_PAGE).exists():
+        shutil.copy2(reports_dir / SCENIC_ROUTING_PAGE, out_dir / "scenic-routing.html")
     for name in referenced:
         shutil.copy2(viz_dir / name, out_dir / "viz" / name)
     for name in TEXT_REPORTS:
