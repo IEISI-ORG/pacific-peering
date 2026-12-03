@@ -4383,3 +4383,8 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - On yes: `git apply temp/scenic_launch_2026-12-03/sunday_step.patch`, `uv run pacific-peering-scenic-routing`, rebuild both
     reports (adds the map link), commit, push, check the live addresses. Without the patch the Sunday job doesn't publish.
   - Hub labels that differ from the last stop, for the owner: #43, #55, #68, #133, #193, #264, #266, #315, #318.
+- **2026-12-03 — December 2026 scenic routing edition published (owner: "yes, publish the December map").** 187 current detours,
+  97 with 2+ stops. The preview is replaced, the report and sitemap link to the map, and the Sunday step is in
+  `weekly_discovery_refresh.sh` (next new edition: Sunday 3 January 2027).
+  - Archives (owner: "i want to keep archives of those maps"): one file a month in git, unchanged after that month, served at
+    `/scenic-routing/YYYY-MM`. Added an Editions list to the page so visitors can find them.

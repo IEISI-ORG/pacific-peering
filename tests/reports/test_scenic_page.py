@@ -19,8 +19,8 @@ def rec(fid, cc, to, stops, **over):
     return record(fid, stops, source_cc=cc, target_cc=to, **over)
 
 
-def page(tmp_path, *records, previous=None, month="2026-12"):
-    return sp.render_page(summary(tmp_path, *records), month, date(2026, 12, 3), previous)
+def page(tmp_path, *records, earlier=(), month="2026-12"):
+    return sp.render_page(summary(tmp_path, *records), month, date(2026, 12, 3), earlier)
 
 
 def branches(tmp_path, *records):
@@ -120,7 +120,8 @@ def test_dates_and_the_change_since_the_last_edition(tmp_path):
     text = page(tmp_path, r)
     assert "December 2026 edition" in text and "3 December 2026" in text
     assert "previous" not in text.lower()
-    later = page(tmp_path, r, previous={"month": "2026-11", "total": 180, "multi": 95})
+    later = page(tmp_path, r, earlier=[{"month": "2026-10", "total": 9, "multi": 9},
+                                        {"month": "2026-11", "total": 180, "multi": 95}])
     assert "The November 2026 edition counted 95 of 180." in later
 
 
@@ -159,3 +160,14 @@ def test_minimums_say_at_least_wherever_the_count_appears(tmp_path):
 def test_a_long_path_within_one_economy_has_no_distance(tmp_path):
     text = page(tmp_path, rec(1, "FJ", "FJ", LONG, long_runs=TWO_NIGHTS, path_km=None, direct_km=None))
     assert "Fiji to Fiji (AS10131). <a" in text and "- km" not in text
+
+
+def test_every_edition_is_linked_newest_first(tmp_path):
+    # Owner, 2026-12-03: "i want to keep archives of those maps"
+    r = rec(1, "PF", "FJ", (US, SYD))
+    first = page(tmp_path, r).split("<h2>Editions</h2>", 1)[1].split("</ul>", 1)[0]
+    assert re.findall(r'href="([^"]+)">([^<]+)<', first) == [("/scenic-routing/2026-12", "December 2026")]
+    later = page(tmp_path, r, month="2027-01", earlier=[{"month": m, "total": 2, "multi": 1} for m in ("2026-11", "2026-12")])
+    listed = later.split("<h2>Editions</h2>", 1)[1].split("</ul>", 1)[0]
+    assert re.findall(r'href="/scenic-routing/([^"]+)"', listed) == ["2027-01", "2026-12", "2026-11"]
+    assert "1 of 2" in listed

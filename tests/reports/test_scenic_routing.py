@@ -92,6 +92,7 @@ def test_the_next_month_names_the_previous_edition(desk):
     assert [x["month"] for x in desk.lines()] == ["2026-12", "2027-01"]
     assert "The December 2026 edition counted 4 of 4." in desk.page("latest.html")
     assert desk.page("2026-12.html") == december
+    assert 'href="/scenic-routing/2026-12"' in desk.page("latest.html")
 
 
 def test_rebuild_replaces_this_months_edition_and_its_line(desk):

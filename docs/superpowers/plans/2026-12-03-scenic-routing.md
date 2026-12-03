@@ -118,5 +118,5 @@ to DIR, for the owner to look at. `--force` publishes past the half-of-last-edit
 
 **Files:** modify `scripts/weekly_discovery_refresh.sh`, `CLAUDE.md`, `CHANGELOG.md`, `task_plan.md`.
 
-- [ ] After convergence: `"$UV" run pacific-peering-scenic-routing || echo "Scenic routing page failed (see above); continuing."`
-- [ ] `bash -n`, and a dry run of the command against a copy of the tree.
+- [x] After convergence: `"$UV" run pacific-peering-scenic-routing || echo "Scenic routing page failed (see above); continuing."`
+- [x] `bash -n`, and a dry run of the command against a copy of the tree.

@@ -42,8 +42,8 @@ def _history(reports_dir: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
 
 
-def _previous(history: list[dict], month: str) -> dict | None:
-    return max((e for e in history if e["month"] < month), key=lambda e: e["month"], default=None)
+def _earlier(history: list[dict], month: str) -> list[dict]:
+    return sorted((e for e in history if e["month"] < month), key=lambda e: e["month"])
 
 
 def _counted(now: datetime, count: Count) -> Summary:
@@ -84,7 +84,8 @@ def publish(now: datetime, count: Count, reports_dir: Path = REPORTS_DIR, escala
         logger.info("The %s edition exists; nothing to do", month)
         return None
     summary = _counted(now, count)
-    previous = _previous(history, month)
+    earlier = _earlier(history, month)
+    previous = earlier[-1] if earlier else None
     if previous is not None and summary.total * 2 < previous["total"] and not force:
         logger.error("Not publishing %s: %d detours, against %d in %s", month, summary.total, previous["total"],
                      previous["month"])
@@ -92,7 +93,7 @@ def publish(now: datetime, count: Count, reports_dir: Path = REPORTS_DIR, escala
         return None
 
     built = now.astimezone(_LOCAL).date()
-    page = render_page(summary, month, built, previous)
+    page = render_page(summary, month, built, earlier)
     edition = reports_dir / "scenic_routing" / f"{month}.html"
     write_atomically(edition, page)
     write_atomically(edition.with_name("latest.html"), page)
@@ -109,7 +110,7 @@ def preview(now: datetime, count: Count, reports_dir: Path, out_dir: Path) -> Pa
     month = edition_month(now)
     path = out_dir / f"{month}.html"
     write_atomically(path, render_page(_counted(now, count), month, now.astimezone(_LOCAL).date(),
-                                       _previous(_history(reports_dir), month)))
+                                       _earlier(_history(reports_dir), month)))
     logger.info("Wrote %s; nothing published", path)
     return path
 

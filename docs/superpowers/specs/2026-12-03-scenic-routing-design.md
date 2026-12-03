@@ -1,8 +1,8 @@
 # Scenic routing: stops per detour in the report, and a monthly tube map page
 
-Status: approved by the owner, 2026-12-03. Built the same day: the stop count and the report section are live. The map page
-is built, but the hand-made preview (commit 44d5ea3) stays up until the owner has approved the first edition. The Sunday
-step waits for that too.
+Status: approved by the owner and built, 2026-12-03. The December 2026 edition was published the same day ("yes, publish the
+December map"), with the Sunday step. Editions are kept for good ("i want to keep archives of those maps"): each stays as
+published at `/scenic-routing/YYYY-MM`, and the page lists them all, newest first.
 
 ## Why
 

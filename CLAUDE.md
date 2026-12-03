@@ -15,7 +15,9 @@ each session:
   no LLM. Regenerates the corridor backlog and the AS dependency graph (`outputs/viz/as_graph.svg`)
   against fresh data, runs the monthly WHOIS leasing-marker check (`pacific-peering-leasing-check`, self-scheduling; new
   flags to `escalations.md`), rebuilds the transit router convergence report
-  (`pacific-peering-convergence` -> `outputs/reports/convergence.txt`, cached traces only), and commits+pushes `corridor_backlog.md`/`outputs/runs/*`/`escalations.md` if anything changed. Per the
+  (`pacific-peering-convergence` -> `outputs/reports/convergence.txt`, cached traces only), publishes the month's
+  scenic routing edition if there isn't one (`pacific-peering-scenic-routing` -> `outputs/reports/scenic_routing/`, live at
+  `/scenic-routing`; `--preview DIR` only looks, `--rebuild` replaces this month's), and commits+pushes `corridor_backlog.md`/`outputs/runs/*`/`escalations.md` if anything changed. Per the
   project owner: not expected to need to run more often than this.
 - **Nightly corridor testing** — `scripts/nightly_corridor_testing.sh`, Mon–Sat 1am
   (`0 1 * * 1-6`, deliberately skips Sunday so it never races the discovery refresh).

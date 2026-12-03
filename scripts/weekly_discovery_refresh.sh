@@ -56,6 +56,11 @@ echo "=== weekly discovery refresh: $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
 # the cached traces. No Atlas credits; bgp.tools table + PTR lookups only.
 # Writes outputs/reports/convergence.txt (tracked below via outputs/reports).
 "$UV" run pacific-peering-convergence || echo "Convergence report failed (see above); continuing."
+# Scenic routing page (reports/scenic_routing.py, owner 2026-12-03): one tube
+# map edition a month at /scenic-routing. Does nothing once this month's
+# exists, so the first Sunday builds it and a failed month is retried the next.
+# No Atlas credits. A count under half the last edition's goes to escalations.md.
+"$UV" run pacific-peering-scenic-routing || echo "Scenic routing page failed (see above); continuing."
 # README "Findings so far" counts (reports/readme_findings.py): regenerates
 # only the marked block from findings.db + the IXP registry, after the
 # pipeline and ASPA recheck above have updated both. Leaves README.md

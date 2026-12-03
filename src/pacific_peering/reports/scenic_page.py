@@ -7,6 +7,7 @@ economies and target ASN, with a link to its public RIPE Atlas measurement.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import date, datetime, timezone
 from html import escape
 
@@ -174,8 +175,17 @@ def _legal() -> str:
                    for heading, text in LEGAL_NOTICE)
 
 
-def render_page(summary: Summary, month: str, built: date, previous: dict | None) -> str:
-    """One edition. `previous` is the last edition's history line, or None for the first."""
+def _editions(summary: Summary, month: str, earlier: Sequence[dict]) -> str:
+    """Permanent links to this edition and every one before it, newest first."""
+    this = {"month": month, "total": summary.total, "multi": summary.multi}
+    items = "".join(
+        f'<li><a href="/scenic-routing/{e["month"]}">{month_text(e["month"])}</a>: {e["multi"]} of {e["total"]} detours '
+        "make two or more stops</li>" for e in [this, *reversed(earlier)])
+    return f"<h2>Editions</h2><p>Each month's map is kept as it was published.</p><ul>{items}</ul>"
+
+
+def render_page(summary: Summary, month: str, built: date, earlier: Sequence[dict]) -> str:
+    """One edition. `earlier` is the history lines of the editions before it, oldest first."""
     drawn = layout(summary)
     built_text = f"{built.day} {built:%B %Y}"
     return f"""<!DOCTYPE html>
@@ -185,12 +195,13 @@ def render_page(summary: Summary, month: str, built: date, previous: dict | None
 <style>{_CSS}</style></head><body><main id="m">
 <p class="kick">Scenic routing</p>
 <h1>{escape(_headline(summary.combinations()))}</h1>
-<p>{_intro(summary, previous)}</p>
+<p>{_intro(summary, earlier[-1] if earlier else None)}</p>
 <p class="soft">{month_text(month)} edition, built {built_text}. Updated monthly.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Map">{render_map(drawn)}</div>
 {_table(drawn, summary.as_of)}
 {_notes(drawn, summary.as_of)}
 {_method(summary)}
+{_editions(summary, month, earlier)}
 <p><a href="/">Read the full Pacific Peering report</a></p>
 <footer><h2>Legal notice</h2>{_legal()}</footer>
 </main><script>{_SCRIPT}</script></body></html>

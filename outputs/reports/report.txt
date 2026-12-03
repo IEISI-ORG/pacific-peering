@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T05:21:33.976418+00:00                  
+                 Generated: 2026-12-03T05:37:35.949403+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -145,6 +145,8 @@ Three stops or more:
 A stop is a place outside the region where a router on the path could be placed: by the exchange its address belongs to, by ping, or by its name. Neighbouring US west coast cities are one stop, Honolulu is not counted, and coming back to a place counts again. Routers that can't be placed can hide a stop, so every count is of the stops that could be seen. "At least" means the trace also ended before its target. Distances are straight lines through the stops, as medians.
 
 A tag can end in a different city from the one its entry names. The entry names the reviewed label, the last city outside the region. The tag is the latest test that supported the detour. A newer test that left through a different last city waits for review and is in neither.
+
+Map, updated monthly: https://pacific-peering.ieisi.org/scenic-routing
 
 FINDINGS: SATELLITE OPERATOR PATHWAYS
 ==============================================================================
