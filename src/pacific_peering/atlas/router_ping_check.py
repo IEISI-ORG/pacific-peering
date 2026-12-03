@@ -194,7 +194,8 @@ def judge_router(
     best: tuple[float, int, float] | None = None  # (within_km, probe, rtt)
     answering, fast = set(), set()
     for r in results:
-        info = probes.get(r.get("prb_id"))
+        probe_id = r.get("prb_id")
+        info = probes.get(probe_id) if probe_id is not None else None
         rtts = [x["rtt"] for x in r.get("result") or [] if isinstance(x, dict) and "rtt" in x]
         if info is None or not rtts:
             continue
@@ -232,7 +233,7 @@ def _load_rows(db_path: Path = DB_PATH) -> list[tuple[int, str]]:
 def plan(routers: list[HubRouter]) -> list[tuple[HubRouter, list[dict]]]:
     """Each router with its chosen probes (one probe listing per city). Free: no measurements."""
     near: dict[str, list[dict]] = {}
-    out = []
+    out: list[tuple[HubRouter, list[dict]]] = []
     for router in routers:
         latlon = EXTERNAL_HUB_LATLON.get(router.city)
         if latlon is None:
@@ -297,7 +298,7 @@ def fire(planned: list[tuple[HubRouter, list[dict]]]) -> list[dict]:
         if not mid or latlon is None:
             verdict = RouterVerdict(NOT_MEASURED)
         else:
-            info = {p["id"]: ProbeInfo(p.get("asn_v4"), _latlon(p)) for p in probes if _latlon(p)}
+            info = {p["id"]: ProbeInfo(p.get("asn_v4"), ll) for p in probes if (ll := _latlon(p))}
             try:
                 verdict = judge_router(fetch_raw_results(mid), info, latlon)
             except requests.RequestException as e:
