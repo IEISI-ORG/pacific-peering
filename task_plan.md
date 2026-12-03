@@ -4339,3 +4339,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - Last stop differs from the hub label on nine multi-stop detours: #43, #55, #68, #133, #193, #264, #266, #315, #318.
     Owner's call; nothing changed.
   - Order: this first, then router provenance.
+- **2026-12-03 — #163 (FM -> WS AS150321) retested: four stops, not three (owner: "send #163 for Fable to run a
+  retest and then write up the case for a PacNOG post").** Traces 247742564 and 247753999, probes 50897/62046/7448, 6/6
+  reach 103.55.178.1 at 451-458 ms, same path as 20 Nov: Guam -> Tokyo -> Sydney -> San Jose/San Francisco/Portland ->
+  Sydney -> Samoa, about 41,500 km against 4,040. Checked against the raw results.
+  - Tokyo is placed by ping from two Tokyo networks: Teleguam 114.142.196.155 (0.84/1.66 ms, 247747262), Telstra
+    210.57.122.96 (0.90/2.04, 247744958), Telstra `jtha-core02` 202.47.216.253 (0.99/1.89, 247744961). None has a city
+    our hostname rules read, so the counting rules still see three stops. Trace RTTs on this stretch are inflated.
+  - 202.4.32.9 (AS17993) is in Sydney: 1.22 ms from one anchor (247744978). On 25 Oct and 6 Nov the path was Guam -> Los
+    Angeles -> Portland -> Sydney, 342 ms.
+  - 103.55.178.0/24 is seen only via AS174 -> AS17993 in RIS; AS17993's own 202.4.32.0/24 mostly via AS6939.
+  - Not recorded in findings.db. Owner's calls: record the 3 Dec run as support (second night for the 3+ rule), and a
+    Telstra `jtha` = Tokyo hostname rule. #105, #158 and #175 may hide the same Tokyo stop (not checked).
+  - PacNOG draft in `temp/163_retest_2026-12-03/pacnog_post_draft.txt` (local), not sent.
