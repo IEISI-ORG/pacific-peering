@@ -31,6 +31,7 @@ import requests
 
 from pacific_peering.reports.probe_placement import MisplacedProbe, load_misplaced_probes
 from pacific_peering.reports.rov_data import RovSummary, load_rov_summary
+from pacific_peering.reports import scenic_data
 from pacific_peering.analysis import store as _store
 from pacific_peering.analysis.corridor_backlog import _tested_economy_pairs_from_findings
 from pacific_peering.analysis.data_quality_issues import DATA_QUALITY_ISSUES, DataQualityIssue
@@ -843,6 +844,8 @@ class ReportData:
     rov: RovSummary | None = None
     # In-scope probes not placed well for regional testing (reports/probe_placement.py).
     misplaced_probes: tuple[MisplacedProbe, ...] = ()
+    scenic: scenic_data.Summary | None = None  # None: stops not counted, or the file was unreadable
+    scenic_edition: dict | None = None  # the map page's latest edition
 
     def to_dict(self) -> dict:
         """Return a plain, JSON-serializable dict of this report data."""
@@ -1299,4 +1302,6 @@ def build_report_data(
         candidate_peering=candidate_peering,
         rov=load_rov_summary(registry),
         misplaced_probes=load_misplaced_probes(registry),
+        scenic=scenic_data.load_summary([d.finding_id for d in CONFIRMED_DETOURS], datetime.now(timezone.utc)),
+        scenic_edition=scenic_data.latest_edition(),
     )

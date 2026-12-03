@@ -203,9 +203,10 @@ def test_a_run_that_was_never_parsed_is_passed_over():
     assert _record({10: [_p(SYD)], 30: None}).measurement_id == 10
 
 
-def test_no_placed_stop_leaves_an_empty_record():
-    r = _record({10: [_p(reached=False)]})
-    assert r.measurement_id is None and r.stops == () and r.run_at is None
+def test_no_placed_stop_leaves_no_stops_but_keeps_the_date():
+    # #54 and #121: last supported in September, so the reason to give is their age
+    r = _record({10: [_p(reached=False)], 20: None})
+    assert r.measurement_id is None and r.stops == () and r.run_at == _T[20].isoformat()
 
 
 def test_no_stops_winning_the_vote_leaves_no_stops():

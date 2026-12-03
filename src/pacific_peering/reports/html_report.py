@@ -15,6 +15,8 @@ import logging
 from pathlib import Path
 
 from pacific_peering.reports.data import FISHBOWL_EXPLANATION, ISSUES_URL, LEGAL_NOTICE, ReportData, build_report_data, subregions_served
+from pacific_peering.reports.scenic_report import html_section as scenic_html_section
+from pacific_peering.reports.scenic_report import html_tag as scenic_html_tag
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +72,9 @@ tr:hover {{ background: #f5f4f0; }}
 .detour-card {{ border-left: 4px solid {_CRITICAL}; background: #fdf1f0; padding: 10px 14px;
                 margin-bottom: 10px; border-radius: 4px; }}
 .detour-card .headline {{ font-weight: 600; }}
+.stops {{ display: inline-block; margin: 4px 0; padding: 1px 8px; border-radius: 4px; font-size: 0.8rem;
+          font-weight: 600; color: {_INK}; background: {_WARNING}; }}
+.stops-3 {{ color: white; background: {_CRITICAL}; }}
 .detour-card .note {{ color: {_MUTED}; font-size: 0.85rem; margin-top: 4px; }}
 .transit-card {{ border-left: 4px solid {_GOOD}; background: #f0faf0; padding: 10px 14px;
                 margin-bottom: 10px; border-radius: 4px; }}
@@ -280,11 +285,13 @@ def render_html_report(data: ReportData, viz_dir: Path | None = Path("../viz")) 
         f"<li>{html.escape(n)}</li>" for n in data.satellite_narrative
     )
 
+    scenic = data.scenic.by_finding() if data.scenic is not None else {}
     detour_cards = "".join(
         f"""<div class="detour-card">
             <div class="headline">{html.escape(d['source_cc'])} -&gt; {html.escape(d['target_cc'])}
                 (AS{d['target_asn']}): detours via {html.escape(d['detour_ix_name'])}
                 ({html.escape(d['detour_hub'])})</div>
+            {scenic_html_tag(scenic.get(d['finding_id']))}
             <div>RIS observation count: {d['ris_observation_count']}
                 &middot; measurement {d['measurement_id']}</div>
             {_note_block(d['note'])}
@@ -580,6 +587,8 @@ def render_html_report(data: ReportData, viz_dir: Path | None = Path("../viz")) 
         <strong>{top3_hub_share:.0%}</strong> of every confirmed detour
         this project has recorded &mdash; almost the entire region's
         out-of-fishbowl traffic funnels through three physical places.</div>
+
+    {scenic_html_section(data.scenic, data.scenic_edition)}
 
     <h2>Findings: satellite operator pathways</h2>
     <p class="section-intro">Which in-scope economies have a known

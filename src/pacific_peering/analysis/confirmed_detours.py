@@ -29,6 +29,7 @@ class ConfirmedDetour:
     measurement_id: int
     ris_observation_count: int
     note: str
+    finding_id: int = 0  # findings.db row; 0 for the legacy tuple below
 
 
 CONFIRMED_DETOURS: tuple[ConfirmedDetour, ...] = (

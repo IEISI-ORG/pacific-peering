@@ -11,6 +11,7 @@ import logging
 from pathlib import Path
 
 from pacific_peering.reports.data import FISHBOWL_EXPLANATION, ISSUES_URL, LEGAL_NOTICE, ReportData, build_report_data, subregions_served
+from pacific_peering.reports.scenic_report import text_section as scenic_text_section
 
 logger = logging.getLogger(__name__)
 
@@ -248,6 +249,9 @@ def render_ascii_report(data: ReportData) -> str:
             "region's out-of-fishbowl traffic funnels through three physical "
             "places."
         )
+
+    lines.append(_section("FINDINGS: SCENIC ROUTING"))
+    lines.extend(scenic_text_section(data.scenic, data.scenic_edition))
 
     lines.append(_section("FINDINGS: SATELLITE OPERATOR PATHWAYS"))
     lines.append(
@@ -533,11 +537,15 @@ def render_ascii_report(data: ReportData) -> str:
     lines.append(_section("Confirmed sub-optimal routes (RIS + Atlas both agree)"))
     if not data.confirmed_detours:
         lines.append("(none recorded yet)")
+    scenic = data.scenic.by_finding() if data.scenic is not None else {}
     for detour in data.confirmed_detours:
         lines.append(
             f"{detour['source_cc']} -> {detour['target_cc']} (AS{detour['target_asn']}): "
             f"detours via {detour['detour_ix_name']} ({detour['detour_hub']})"
         )
+        counted = scenic.get(detour["finding_id"])
+        if counted is not None and (tag := counted.tag()) is not None:
+            lines.append(f"    {tag}")
         lines.append(
             f"    RIS observation count: {detour['ris_observation_count']}  "
             f"[measurement {detour['measurement_id']}]"

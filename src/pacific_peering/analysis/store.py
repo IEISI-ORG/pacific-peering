@@ -650,6 +650,7 @@ def load_confirmed_detours(conn: sqlite3.Connection, include_quarantined: bool =
                 measurement_id=first.measurement_id if first else 0,
                 ris_observation_count=(first.ris_observation_count if first else None) or 0,
                 note=_note_for(f, corrobs),
+                finding_id=f.id,
             )
         )
     return tuple(out)

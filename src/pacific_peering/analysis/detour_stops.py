@@ -221,7 +221,7 @@ class DetourRecord:
     target_asn: int
     hub: str
     measurement_id: int | None
-    run_at: str | None
+    run_at: str | None  # that run's time, or the latest supporting run's when no router could be placed
     stops: tuple[str, ...]
     cities: tuple[str, ...]
     reached: bool
@@ -279,7 +279,7 @@ def build_record(
     return DetourRecord(
         **asdict(key),
         measurement_id=chosen,
-        run_at=when(chosen) if chosen is not None else None,
+        run_at=when(chosen) if chosen is not None else max(map(when, recorded), default=None),
         stops=best.stops if best else (),
         cities=best.cities if best else (),
         reached=best.reached if best else False,
