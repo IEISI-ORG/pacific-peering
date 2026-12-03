@@ -20,7 +20,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from pacific_peering.analysis import detour_stops
-from pacific_peering.analysis.detour_stops import write_atomically
+from pacific_peering.analysis.atomic_write import write_atomically
 from pacific_peering.reports.scenic_data import HISTORY_PATH, Summary, load_summary
 from pacific_peering.reports.scenic_page import render_page
 
@@ -39,7 +39,7 @@ def edition_month(now: datetime) -> str:
 
 def _history(reports_dir: Path) -> list[dict]:
     path = reports_dir / HISTORY_PATH.name
-    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
 
 
 def _previous(history: list[dict], month: str) -> dict | None:

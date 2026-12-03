@@ -295,6 +295,22 @@ def test_artifact_regeneration_writes_the_backlog(monkeypatch):
     assert backlog and backlog[0][-1] == "--write"
 
 
+def test_artifact_regeneration_logs_what_the_stop_count_found(monkeypatch, caplog):
+    """The hub labels it lists for the owner would otherwise be thrown away on every good night."""
+
+    class _Done:
+        returncode = 0
+
+        def __init__(self, module: str) -> None:
+            self.stderr = f"notes from {module}"
+
+    monkeypatch.setattr(auto_classify.subprocess, "run", lambda cmd, **kw: _Done(cmd[2]))
+    with caplog.at_level("INFO"):
+        auto_classify._regenerate_artifacts()
+    assert "notes from pacific_peering.analysis.detour_stops" in caplog.text
+    assert "notes from pacific_peering.reports" not in caplog.text
+
+
 def test_artifact_regeneration_counts_stops_before_the_reports(monkeypatch):
     """The reports tag detours from detour_stops.json. A failed count must not stop them."""
     calls: list[str] = []

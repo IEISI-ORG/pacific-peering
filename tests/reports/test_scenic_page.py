@@ -145,3 +145,17 @@ def test_a_long_paths_label_sits_on_a_branch_it_uses(tmp_path):
     assert sm.plate_branch(drawn.long_paths[0]) == "Sydney-Tokyo"
     drawn = sm.layout(summary(tmp_path, rec(1, "FM", "WS", LONG, long_runs=TWO_NIGHTS)))
     assert sm.plate_branch(drawn.long_paths[0]) == "Sydney-US"
+
+
+def test_minimums_say_at_least_wherever_the_count_appears(tmp_path):
+    drawn = page(tmp_path, rec(1, "FM", "WS", LONG, long_runs=TWO_NIGHTS, reached=False))
+    assert "At least four stops" in drawn and ">4+ stops</text>" in drawn and ">4 stops</text>" not in drawn
+    once = page(tmp_path, rec(1, "FM", "WS", (SYD, US, SYD), reached=False))
+    assert "at least" in once.split("Not on the map", 1)[1].split("</ul>", 1)[0]
+    reached = page(tmp_path, rec(1, "FM", "WS", LONG, long_runs=TWO_NIGHTS))
+    assert "at least" not in reached.lower()
+
+
+def test_a_long_path_within_one_economy_has_no_distance(tmp_path):
+    text = page(tmp_path, rec(1, "FJ", "FJ", LONG, long_runs=TWO_NIGHTS, path_km=None, direct_km=None))
+    assert "Fiji to Fiji (AS10131). <a" in text and "- km" not in text

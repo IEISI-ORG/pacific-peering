@@ -51,6 +51,15 @@ def test_without_a_count_the_sections_say_so():
     assert "haven't been counted" in sr.html_section(None, None).replace("&#x27;", "'")
 
 
+def test_report_data_loads_the_count_and_the_edition():
+    """build_report_data needs the whole project's data, so check the call, as test_aspa_citation does for wording."""
+    import inspect
+
+    from pacific_peering.reports import data
+    source = inspect.getsource(data.build_report_data)
+    assert "scenic=scenic_data.load_summary(" in source and "scenic_edition=scenic_data.latest_edition()" in source
+
+
 def test_confirmed_detours_carry_their_finding_id():
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row
@@ -85,6 +94,8 @@ def test_both_reports_tag_the_right_entry_and_build_without_a_count(tmp_path, mo
         d = _Data(confirmed_detours=detours, scenic=scenic, scenic_edition=None, leasing=leasing)
         for text, start in ((ascii_report.render_ascii_report(d), "AS64501"),
                             (html_report.render_html_report(d, viz_dir=None), "AS64501")):
+            assert "findings: scenic routing" in text.lower()
+            assert ("Of 4 current detours" in text) == (scenic is not None)
             first, second = text.split(start, 1)[1].split("AS64503", 1)
             assert ("2 STOPS" in first) == (scenic is not None)
             assert "STOPS" not in second

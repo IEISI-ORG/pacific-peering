@@ -66,6 +66,8 @@ def _distance(path_km: float | None, direct_km: float | None) -> str:
 
 
 def _instead(d: Detour) -> str:
+    if d.record.path_km is None:  # source and target in one economy
+        return f"{escape(_journey(d))}. {_trace(d)}"
     return (f"{escape(_journey(d))}: {km_text(d.record.path_km)} km instead of {km_text(d.record.direct_km)}. "
             f"{_trace(d)}")
 
@@ -95,13 +97,15 @@ def _nights(d: Detour, now: datetime) -> str:
     return " and ".join(dict.fromkeys(date_text(r) for r in runs))
 
 
-def _count_word(n: int) -> str:
-    return _NUMBERS[n] if n < len(_NUMBERS) else str(n)
+def _stops_name(d: Detour) -> str:
+    """"Four stops", or "At least four stops" when the trace ended before its target."""
+    number = _NUMBERS[d.count] if d.count < len(_NUMBERS) else str(d.count)
+    return f"{number} stops" if d.record.reached else f"At least {number.lower()} stops"
 
 
 def _long_row(p: LongPath, now: datetime) -> str:
     d = p.detour
-    return _row(p.key, f"{_count_word(d.count)} stops", 1, f"{_in_order(d.record.stops)}. Seen {_nights(d, now)}",
+    return _row(p.key, _stops_name(d), 1, f"{_in_order(d.record.stops)}. Seen {_nights(d, now)}",
                 _distance(d.record.path_km, d.record.direct_km), _instead(d))
 
 
@@ -119,7 +123,8 @@ def _notes(drawn: Layout, now: datetime) -> str:
         groups.setdefault((d.record.stops, d.confirmed), []).append(d)
     items = []
     for (stops, confirmed), members in sorted(groups.items(), key=lambda g: (-len(g[1]), g[0])):
-        named = "; ".join(f"{escape(_journey(d))}{'' if confirmed else f', {_nights(d, now)}'}. {_trace(d)}"
+        named = "; ".join(f"{escape(_journey(d))}{'' if d.record.reached else f', at least {d.count} stops'}"
+                          f"{'' if confirmed else f', {_nights(d, now)}'}. {_trace(d)}"
                           for d in members[:_NAMED_PER_NOTE])
         more = f"; and {len(members) - _NAMED_PER_NOTE} more" if len(members) > _NAMED_PER_NOTE else ""
         once = "" if confirmed else " (seen on one night, so not drawn until a second shows it)"

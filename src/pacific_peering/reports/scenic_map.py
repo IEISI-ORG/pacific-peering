@@ -178,7 +178,7 @@ def render_map(drawn: Layout) -> str:
             placed.append((b, (lane - (len(lanes[b]) - 1) / 2) * _LANE))
         routes.append(_route(key, placed))
     plates = [_plate(line.key, detours_text(line.total.detours), _PLATES[line.key]) for line in drawn.lines]
-    plates += [_plate(p.key, f"{p.detour.count} stops", _LONG_PLATES[p.key][plate_branch(p)]) for p in drawn.long_paths]
+    plates += [_plate(p.key, f"{p.detour.count}{'' if p.detour.record.reached else '+'} stops", _LONG_PLATES[p.key][plate_branch(p)]) for p in drawn.long_paths]
     label = "Map of detours between Melanesia, Micronesia and Polynesia through Australia, Japan and the United States. "
     label += " ".join(f"{line.name}: {detours_text(line.total.detours)}." for line in drawn.lines)
     return (

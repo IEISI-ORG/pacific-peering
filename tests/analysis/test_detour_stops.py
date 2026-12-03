@@ -265,3 +265,142 @@ def test_the_pinged_table_holds_the_confirmed_routers():
         assert PINGED_ROUTERS[address].city in line.replace("San Francisco Bay", "San Francisco Bay Area")
         assert str(PINGED_ROUTERS[address].measurement_id) in line
     assert PINGED_ROUTERS["210.57.122.96"].city == PINGED_ROUTERS["202.47.216.253"].city == "Tokyo"
+
+
+def test_the_fibre_floor_allows_for_a_spread_out_economy():
+    # French Polynesia spans 1,000 km and more, so a probe can be nearer than its centre. A reply just under the floor
+    # from the centre still counts there.
+    from pacific_peering.analysis.feasibility import great_circle_km, min_feasible_rtt_ms
+    from pacific_peering.discovery.economy_coordinates import ECONOMY_LATLON, ECONOMY_SPREAD_KM, EXTERNAL_HUB_LATLON
+
+    cc = max(ECONOMY_SPREAD_KM, key=lambda c: ECONOMY_SPREAD_KM[c])
+    km = great_circle_km(*ECONOMY_LATLON[cc], *EXTERNAL_HUB_LATLON["Sydney"])
+    assert _run(("8.0.0.2", min_feasible_rtt_ms(km - ECONOMY_SPREAD_KM[cc] / 2)), cc=cc).stops == (SYD,)
+    assert _run(("8.0.0.2", min_feasible_rtt_ms(km - ECONOMY_SPREAD_KM[cc] - 200)), cc=cc).stops == ()
+
+
+def test_any2west_uses_the_nearer_of_its_two_cities():
+    from pacific_peering.analysis.feasibility import great_circle_km, min_feasible_rtt_ms
+    from pacific_peering.discovery.economy_coordinates import ECONOMY_LATLON, ECONOMY_SPREAD_KM, EXTERNAL_HUB_LATLON
+
+    floors = sorted(min_feasible_rtt_ms(great_circle_km(*ECONOMY_LATLON["GU"], *EXTERNAL_HUB_LATLON[c])
+                                        - ECONOMY_SPREAD_KM.get("GU", 0.0)) for c in ("Los Angeles", "San Jose"))
+    assert floors[1] - floors[0] > 1
+    assert _run(("206.72.210.5", sum(floors) / 2), cc="GU").stops == (US,)
+
+
+def test_runs_are_ordered_by_measurement_not_by_when_they_were_recorded():
+    runs = {10: [_p(US, SYD)], 20: [_p(SYD)]}
+    r = _record(runs, corr=[(10, "2026-12-01T00:00:00+00:00"), (20, "2026-11-12T15:00:00+00:00")])
+    assert r.measurement_id == 20
+
+
+def test_a_retest_older_than_the_latest_support_does_not_contradict_an_older_chosen_run():
+    # run 30 supports the detour but placed no router, so run 10 is the one shown; the retest in between is outdated
+    r = _record({10: [_p(US, SYD)], 30: [_p(reached=False)]},
+                attempts=[("2026-11-10T15:00:00+00:00", "confirmed_local_transit")])
+    assert r.measurement_id == 10 and r.contradicted_at is None
+
+
+def test_distance_goes_through_every_stop():
+    points = ((35.68, 139.65), (-33.87, 151.21))
+    two = _record({20: [ds.TracePath((TYO, SYD), (TYO, SYD), points, True)]}).path_km
+    one = _record({20: [ds.TracePath((TYO,), (TYO,), points[:1], True)]}).path_km
+    assert two > one + 3000
+
+
+# --- the whole refresh, on a small copy of the project's files -------------------
+
+
+@pytest.fixture
+def project(tmp_path, monkeypatch):
+    """Run 247753999 filed as a public detour and 241332959 as one held in quarantine, with real names and owners."""
+    import sqlite3
+
+    from pacific_peering.analysis import ptr_lookup, store
+
+    db = tmp_path / "findings.db"
+
+    def connect():
+        conn = sqlite3.connect(db)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    conn = connect()
+    conn.executescript(store._SCHEMA)
+    ids = {}
+    for key, mid, cc, to, asn in (("fm_ws_163", 247753999, "FM", "WS", 150321), ("pf_ck", 241332959, "PF", "CK", 10131)):
+        ids[key] = store.create_finding(
+            conn, kind=store.KIND_CONFIRMED_DETOUR, source_cc=cc, source_asn=None, source_name=None, target_cc=to,
+            target_asn=asn, target_name="x", detour_ix_name="y", detour_hub="Tokyo")
+        conn.execute(
+            "INSERT INTO corroborations (finding_id, measurement_id, vantage_point_cc, created_at) VALUES (?, ?, ?, ?)",
+            (ids[key], mid, cc, "2026-12-03T01:30:00+00:00"))
+        (tmp_path / "parsed").mkdir(exist_ok=True)
+        (tmp_path / "parsed" / f"{mid}.json").write_text(json.dumps(FX["traces"][key]["traces"]))
+    conn.commit()
+    conn.close()
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "raw" / "247753999.json").write_text('[{"timestamp": 1796261018}, {"timestamp": 1796261100}]')
+    (tmp_path / "ptr.json").write_text('{"192.0.2.1": {"name": "kept.example", "checked": "2020-01-01"}}')
+    (tmp_path / "owners.json").write_text(json.dumps({a: {"asn": n} for a, n in FX["owners"].items()}))
+    (tmp_path / "registry.json").write_text(json.dumps({"XX": {"asns": sorted(IN_REGION)}}))
+    monkeypatch.setattr(store, "connect", connect)
+    monkeypatch.setattr(store, "is_quarantined", lambda f: f.id == ids["pf_ck"])
+    for name, value in {"PARSED_DIR": "parsed", "RAW_DIR": "raw", "PTR_CACHE_PATH": "ptr.json",
+                        "OWNER_CACHE_PATH": "owners.json", "ASN_REGISTRY_PATH": "registry.json"}.items():
+        monkeypatch.setattr(ds, name, tmp_path / value)
+    monkeypatch.setattr(ds, "load_ixp_lan_registry", lambda: IXPS)
+    monkeypatch.setattr(ds, "unbound_lookup", lambda: FX["names"].get)
+    monkeypatch.setattr(ptr_lookup, "_SHARED_LIMITER", type("Free", (), {"acquire": lambda self: None})())
+    return tmp_path
+
+
+_NOW = datetime(2026, 12, 3, 6, tzinfo=timezone.utc)
+
+
+def test_refresh_counts_the_public_detours_and_keeps_the_name_cache(project, caplog):
+    caplog.set_level("INFO")
+    payload = json.loads(ds.refresh(_NOW, project / "stops.json").read_text())
+    assert payload["built_at"] == _NOW.isoformat()
+    (r,) = payload["records"]  # the quarantined one is left out
+    assert (r["target_asn"], r["stops"], r["reached"]) == (150321, [TYO, SYD, US, SYD], True)
+    assert r["run_at"] == datetime.fromtimestamp(1796261018, timezone.utc).isoformat()
+    cache = json.loads((project / "ptr.json").read_text())
+    assert "192.0.2.1" in cache and len(cache) > 10
+    assert "owner to review): #1" in caplog.text  # filed via Tokyo, last stop Sydney
+    assert not list(project.glob(".*.tmp"))
+
+
+def test_refresh_needs_an_owner_outside_the_region(project):
+    everyone = sorted(set(FX["owners"].values()) - {None})
+    (project / "registry.json").write_text(json.dumps({"XX": {"asns": everyone}}))
+    (r,) = json.loads(ds.refresh(_NOW, project / "stops.json").read_text())["records"]
+    assert US not in r["stops"]
+
+
+def test_a_name_server_outage_keeps_the_last_good_count(project, monkeypatch):
+    """Names that can't be looked up aren't "no name": counting without them would quietly lose stops."""
+    from pacific_peering.analysis.ptr_lookup import PtrLookupFailed
+
+    def down(address):
+        raise PtrLookupFailed(address)
+
+    (project / "stops.json").write_text("last good")
+    monkeypatch.setattr(ds, "unbound_lookup", lambda: down)
+    with pytest.raises(RuntimeError, match="router names"):
+        ds.refresh(_NOW, project / "stops.json")
+    assert (project / "stops.json").read_text() == "last good"
+
+
+def test_an_outage_with_the_names_already_cached_is_harmless(project, monkeypatch):
+    from pacific_peering.analysis.ptr_lookup import PtrLookupFailed
+
+    def down(address):
+        raise PtrLookupFailed(address)
+
+    old = {a: {"name": n, "checked": "2020-01-01"} for a, n in FX["names"].items()}  # all due for a new lookup
+    (project / "ptr.json").write_text(json.dumps(old))
+    monkeypatch.setattr(ds, "unbound_lookup", lambda: down)
+    (r,) = json.loads(ds.refresh(_NOW, project / "stops.json").read_text())["records"]
+    assert r["stops"] == [TYO, SYD, US, SYD]

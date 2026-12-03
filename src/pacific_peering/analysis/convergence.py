@@ -43,6 +43,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pacific_peering.analysis.atomic_write import write_atomically
 from pacific_peering.analysis.feasibility import DEFAULT_ATLAS_PARSED_DIR
 from pacific_peering.analysis.fishbowl import DEFAULT_SUMMARY_PATH
 from pacific_peering.analysis.ip_resolution_cache import IpResolutionCache
@@ -455,7 +456,7 @@ def main() -> None:
     # Rate-capped, straight to unbound (never lab's Pi-hole): see ptr_lookup's docstring.
     names, failed = _resolve_ptrs(off_region, unbound_lookup(), ptr_cache,
                                   today=datetime.now(timezone.utc).date().isoformat())
-    PTR_CACHE_PATH.write_text(json.dumps(ptr_cache, indent=1, sort_keys=True))
+    write_atomically(PTR_CACHE_PATH, json.dumps(ptr_cache, indent=1, sort_keys=True))
     if failed:
         logger.warning("%d PTR lookups failed (not cached; retried next run)", len(failed))
 

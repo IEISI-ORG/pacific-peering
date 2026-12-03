@@ -126,6 +126,14 @@ def test_nothing_counted_is_an_error_and_publishes_nothing(desk):
     assert not (desk.reports / "scenic_routing").exists()
 
 
+def test_the_stops_are_recounted_before_an_edition(monkeypatch):
+    calls = []
+    monkeypatch.setattr(sr.detour_stops, "refresh", lambda now: calls.append(("refresh", now)))
+    monkeypatch.setattr(sr, "load_summary", lambda ids, now: calls.append(("load", now)))
+    sr._count_now(SUNDAY)
+    assert calls == [("refresh", SUNDAY), ("load", SUNDAY)]
+
+
 def test_preview_writes_only_the_page(desk, tmp_path):
     out = tmp_path / "look"
     path = sr.preview(SUNDAY, lambda now: summary(tmp_path, record(1)), desk.reports, out)

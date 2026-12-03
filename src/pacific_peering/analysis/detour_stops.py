@@ -21,7 +21,6 @@ from __future__ import annotations
 import ipaddress
 import json
 import logging
-import os
 import sqlite3
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
@@ -31,6 +30,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from pacific_peering.analysis import store
+from pacific_peering.analysis.atomic_write import write_atomically
 from pacific_peering.analysis.feasibility import great_circle_km, min_feasible_rtt_ms
 from pacific_peering.analysis.hop_geolocation import resolve_hostname
 from pacific_peering.analysis.ixp_lan_registry import IxpLanEntry, classify_ixp_fabric, load_ixp_lan_registry
@@ -50,6 +50,7 @@ ASN_REGISTRY_PATH = Path("data/asn_registry.json")
 US_WEST = "US west coast"
 NOT_COUNTED = "Honolulu"  # owner, 2026-12-03
 LONG_PATH_STOPS = 3
+MAX_UNKNOWN_NAMES = 0.10  # share of routers whose name lookup failed with none cached; about 4% on a normal day
 MAX_RUN_AGE = timedelta(days=45)  # a detour is current while its latest supporting run is this recent
 LatLon = tuple[float, float]
 
@@ -303,17 +304,6 @@ def _run_time(mid: int) -> datetime | None:
     return datetime.fromtimestamp(min(stamps), timezone.utc) if stamps else None
 
 
-def write_atomically(path: Path, text: str) -> None:
-    """Replace `path` in one move, so a reader or a failed run never sees half a file."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    try:
-        temporary.write_text(text, encoding="utf-8")
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
 def _names(addresses: set[str], today: str) -> dict[str, str | None]:
     """Router names, looking up only what the shared PTR cache lacks or has held too long."""
     cache = json.loads(PTR_CACHE_PATH.read_text()) if PTR_CACHE_PATH.exists() else {}
@@ -324,8 +314,13 @@ def _names(addresses: set[str], today: str) -> dict[str, str | None]:
         # The convergence report writes this file too, so add to what is there now.
         latest = json.loads(PTR_CACHE_PATH.read_text()) if PTR_CACHE_PATH.exists() else {}
         write_atomically(PTR_CACHE_PATH, json.dumps({**latest, **changed}, indent=1, sort_keys=True))
+    # A failed lookup isn't "no name": counted that way, an outage would quietly take stops off the map.
+    unknown = [a for a in failed if a not in cache]
+    if len(unknown) > MAX_UNKNOWN_NAMES * len(addresses):
+        raise RuntimeError(f"{len(unknown)} of {len(addresses)} router names couldn't be looked up; not counting stops")
     if failed:
-        logger.warning("%d of %d router name lookups failed; older names kept", len(failed), len(addresses))
+        logger.warning("%d of %d router name lookups failed, %d with no older name to use",
+                       len(failed), len(addresses), len(unknown))
     return names
 
 

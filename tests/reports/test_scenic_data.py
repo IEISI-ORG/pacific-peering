@@ -119,6 +119,21 @@ def test_latest_edition_is_the_last_history_line(tmp_path):
     assert sd.latest_edition(path) == {"month": "2027-01"}
 
 
+def test_a_blank_or_broken_history_line_does_not_stop_the_reports(tmp_path):
+    path = tmp_path / "history.jsonl"
+    path.write_text('{"month": "2026-12"}\n\n')
+    assert sd.latest_edition(path) == {"month": "2026-12"}
+    path.write_text('{"month": "2026-12"}\n{"mon')
+    assert sd.latest_edition(path) is None
+
+
+def test_distances_are_medians(tmp_path):
+    s = summary(tmp_path, *[record(i, path_km=p, direct_km=d) for i, (p, d) in
+                            enumerate([(10000.0, 1000.0), (12000.0, 5000.0), (90000.0, 2000.0)])])
+    c = s.combinations()[0]
+    assert (c.path_km, c.direct_km) == (12000.0, 2000.0)
+
+
 def test_km_text():
     assert sd.km_text(23374.0) == "23,400"
     assert sd.km_text(None) == "-"

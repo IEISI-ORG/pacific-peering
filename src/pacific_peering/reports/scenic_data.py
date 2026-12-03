@@ -199,5 +199,10 @@ def left_out_text(summary: Summary) -> str:
 
 def latest_edition(path: Path = HISTORY_PATH) -> dict | None:
     """The newest published map edition, or None before the first."""
-    lines = path.read_text().splitlines() if path.exists() else []
-    return json.loads(lines[-1]) if lines else None
+    lines = path.read_text().split("\n") if path.exists() else []
+    last = next((line for line in reversed(lines) if line.strip()), None)
+    try:
+        return json.loads(last) if last else None
+    except ValueError as e:
+        logger.warning("Last line of %s can't be read (%s); the report won't link to the map", path, e)
+        return None

@@ -1378,6 +1378,8 @@ def _regenerate_artifacts() -> None:
         )
         if result.returncode != 0:
             logger.error("Artifact regeneration step %s failed:\n%s", label, result.stderr)
+        elif label == "detour-stops":
+            logger.info("%s: %s", label, result.stderr.strip())  # lists hub labels for the owner to review
 
 
 def classify_next(max_corridors: int = 1) -> list[ClassifyResult]:

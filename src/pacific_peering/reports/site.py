@@ -75,7 +75,7 @@ def _copy_scenic_routing(reports_dir: Path, out_dir: Path) -> str | None:
     for edition in editions:
         shutil.copy2(edition, out_dir / "scenic-routing" / edition.name)
     history = reports_dir / SCENIC_ROUTING_HISTORY
-    lines = history.read_text().splitlines() if history.exists() else []
+    lines = [line for line in history.read_text().splitlines() if line.strip()] if history.exists() else []
     return json.loads(lines[-1])["built"] if lines else None
 
 
