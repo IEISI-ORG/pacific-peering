@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from pacific_peering.discovery.excluded_asns import EXCLUDED_ASNS
+from pacific_peering.discovery.excluded_asns import EXCLUDED_ASNS, ExcludedAsn
 
 _CATEGORY_LABELS = {
     "dns_anycast": "DNS anycast infrastructure, opportunistically registered",
@@ -41,7 +41,7 @@ class DataQualityIssue:
     description: str
 
 
-def _from_excluded_asn(entry) -> DataQualityIssue:
+def _from_excluded_asn(entry: ExcludedAsn) -> DataQualityIssue:
     return DataQualityIssue(
         title=f"AS{entry.asn} ({entry.name}) -- registered {entry.country_cc}",
         category_label=_CATEGORY_LABELS.get(entry.category, entry.category),
@@ -49,10 +49,13 @@ def _from_excluded_asn(entry) -> DataQualityIssue:
     )
 
 
+def issues_from_excluded(entries: tuple[ExcludedAsn, ...]) -> tuple[DataQualityIssue, ...]:
+    """The excluded ASNs the report lists; `in_report=False` entries are left out."""
+    return tuple(_from_excluded_asn(e) for e in entries if e.in_report)
+
+
 # Hand-curated issues that aren't ASN-exclusion shaped go here directly,
 # once a genuinely new kind of data-quality problem is confirmed.
 _ADDITIONAL_ISSUES: tuple[DataQualityIssue, ...] = ()
 
-DATA_QUALITY_ISSUES: tuple[DataQualityIssue, ...] = (
-    tuple(_from_excluded_asn(e) for e in EXCLUDED_ASNS) + _ADDITIONAL_ISSUES
-)
+DATA_QUALITY_ISSUES: tuple[DataQualityIssue, ...] = issues_from_excluded(EXCLUDED_ASNS) + _ADDITIONAL_ISSUES

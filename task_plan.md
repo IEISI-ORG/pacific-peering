@@ -4392,3 +4392,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   California and Sydney again": the short version with the scenic routing map link; the owner dropped the paragraph on the likely cause.
   The list has been on "hold for moderation" since the spoofed posts of 1 December.
   - Watch for: the moderators releasing it, then replies from FSM Telecom, Teleguam, Vodafone Samoa or a Samoan probe host.
+- **2026-12-03 — AS136996 taken out of the report (owner: confirmed not a Vanuatu-based network).** Already out of the analysis
+  since 2026-09-24: not in the ASN registry, fishbowl, findings or queues. The report's data-quality appendix still listed it, so
+  `ExcludedAsn.in_report=False` now hides it there while the entry keeps it out of scope. Both reports, `probe_pathways.txt` and
+  `presentation.md` regenerated. This log, the changelog and the cached raw data keep their history.
+  - Code review found one gap, fixed: a probe connecting on an excluded ASN would have been used as a corridor source. None has one.
+  - Open: someone will raise an issue to verify it (TODO.md, P2). None open yet.

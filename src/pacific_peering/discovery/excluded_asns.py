@@ -43,6 +43,9 @@ class ExcludedAsn:
     name: str
     category: str  # e.g. "dns_anycast" -- which standing rule this falls under
     note: str
+    # False keeps the ASN out of scope without listing it in the report's
+    # appendix (`analysis.data_quality_issues`), on the owner's direction.
+    in_report: bool = True
 
 
 EXCLUDED_ASNS: tuple[ExcludedAsn, ...] = (
@@ -109,16 +112,20 @@ EXCLUDED_ASNS: tuple[ExcludedAsn, ...] = (
         asn=136996,
         country_cc="VU",
         name="PACIFICNETWORKS-AS-AP (Pacific Networks)",
-        # Second category (owner, 2026-09-24): a genuine local company whose
-        # announced address space is hosted outside its economy, so any
-        # corridor "into" it measures a path to that foreign host instead --
-        # contaminating real data, per the owner.
+        # Second category (owner, 2026-09-24): announced address space hosted
+        # outside the economy, so any corridor "into" it measures a path to
+        # that foreign host instead -- contaminating real data, per the owner.
         category="offshore_hosted",
+        # Owner, 2026-12-03: not to be mentioned in the report. Keep the entry:
+        # APNIC delegates the ASN to VU, so deleting it puts it back in scope.
+        in_report=False,
         note=(
-            "A real Vanuatu company (APNIC org ORG-PN2-AP, LIR, country VU; "
-            "pacificnetworks.net: \"a 100% Vanuatu owned private company based "
-            "in Port Vila\", \"Vanuatu's First Starlink Authorized Reseller\") "
-            "whose announced space is hosted in Sydney. Measured 2026-09-24: "
+            "Confirmed not a Vanuatu-based network (owner, 2026-12-03; an "
+            "issue to verify it is expected, see TODO.md). Registered in "
+            "Vanuatu (APNIC org ORG-PN2-AP, LIR, country VU; its website, read "
+            "2026-09-24, says \"a 100% Vanuatu owned private company based "
+            "in Port Vila\", \"Vanuatu's First Starlink Authorized Reseller\"), "
+            "but its announced space is hosted in Sydney. Measured 2026-09-24: "
             "AU probe 31347 (northern Sydney) reaches `103.101.192.1` in 0.825ms "
             "right behind its sole upstream AS136557 (Host Universal Pty Ltd, "
             "AU) at 0.849ms, RTT rising with distance from Sydney "
@@ -293,3 +300,5 @@ EXCLUDED_ASNS: tuple[ExcludedAsn, ...] = (
         ),
     ),
 )
+
+EXCLUDED_ASN_SET: frozenset[int] = frozenset(e.asn for e in EXCLUDED_ASNS)

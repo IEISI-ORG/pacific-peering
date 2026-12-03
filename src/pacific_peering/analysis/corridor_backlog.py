@@ -47,6 +47,7 @@ from pacific_peering.analysis.fishbowl import DEFAULT_SUMMARY_PATH
 from pacific_peering.atlas.asn_probes import DEFAULT_REGISTRY_PATH, load_asn_probe_registry
 from pacific_peering.atlas.probes import DEFAULT_LISTING_PATH, load_probe_listing
 from pacific_peering.discovery.economies import ECONOMIES_BY_CC
+from pacific_peering.discovery.excluded_asns import EXCLUDED_ASN_SET
 from pacific_peering.discovery.quarantined_asns import QUARANTINED_ASN_SET
 
 # Loaded from the SQLite store (analysis/store.py), not the legacy
@@ -375,7 +376,8 @@ def enumerate_candidate_corridors(
     economies in `DOMESTIC_TEST_ECONOMIES` (see that constant's docstring
     for why domestic testing is opt-in, not blanket).
 
-    Excludes: external/proxy ASNs (`EXTERNAL_NON_CANDIDATE_ASNS`), any
+    Excludes: external/proxy ASNs (`EXTERNAL_NON_CANDIDATE_ASNS`),
+    quarantined and excluded ASNs (`discovery/`), any
     exact ASN pair already tested (`tested_pairs.json` + the two
     dataclasses that store both ends), and for cross-economy pairs only,
     any economy pair already covered by *any* finding or seeded prior
@@ -401,18 +403,20 @@ def enumerate_candidate_corridors(
         asn = int(asn_str)
         asn_cc[asn] = entry.get("economy", {}).get("cc", "??")
 
+    # The probe registry isn't filtered by EXCLUDED_ASNS (only the ASN registry
+    # is), so a probe connecting on an excluded ASN would otherwise be a source.
+    never = EXTERNAL_NON_CANDIDATE_ASNS | QUARANTINED_ASN_SET | EXCLUDED_ASN_SET
     probe_live_cc = _probe_live_cc_by_asn(probe_registry, probe_listing_path)
     source_pairs = sorted(
         (asn, cc)
         for asn, ccs in probe_live_cc.items()
-        if asn not in EXTERNAL_NON_CANDIDATE_ASNS and asn not in QUARANTINED_ASN_SET
+        if asn not in never
         for cc in ccs
     )
     target_asns = sorted(
         a
         for a, entry in ((int(k), v) for k, v in fishbowl.items())
-        if a not in EXTERNAL_NON_CANDIDATE_ASNS
-        and a not in QUARANTINED_ASN_SET
+        if a not in never
         and entry.get("num_distinct_prefixes", 0) > 0
     )
     target_name: dict[int, str] = {

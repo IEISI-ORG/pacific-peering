@@ -172,6 +172,14 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
 
 ## P2: watch / later
 
+- [ ] **AS136996: verify when the issue arrives** (owner, 2026-12-03: confirmed
+  not a Vanuatu-based network; someone will raise an issue to verify it). No
+  issue open as of 2026-12-03. When it appears on
+  `IEISI-ORG/pacific-peering`, check its evidence against the note in
+  `discovery/excluded_asns.py`, put the result to the owner and close this
+  item. Until then the ASN stays out of the analysis and the report. Keep its
+  `EXCLUDED_ASNS` entry: APNIC delegates it to VU, so deleting the entry puts
+  it back in scope at the next Sunday refresh.
 - [ ] **Sydney floors are weak** (15-35 ms from NC/PG/FJ/TO/TV), so location
   there rests on pattern curation. A possible tightening is to subtract the
   probe's first public-hop RTT before comparing.
