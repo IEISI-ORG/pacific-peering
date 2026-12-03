@@ -4416,3 +4416,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
     unplaced, since nothing answers within 5 ms. 180.87.60.189 is 40-41 ms further from Tokyo, Singapore and Majuro alike: the Kiribati end.
   - No Atlas or Globalping probe is connected on AS6453. Two in India are on other Tata companies (50525 AS4755, 61639 AS134674).
   - For the owner: #306's last stop is now Sydney and its hub label is San Jose.
+- **2026-12-03 — #306 (NU -> VU AS132797) relabelled San Jose -> Sydney (owner: "yes, retest #306 and relabel it if it agrees").**
+  Files: `temp/306_retest_2026-12-03/`. The first two retests (247994053, 247994099) went dark after San Jose: six routers in a row (hops
+  8-13) no longer answer, and Atlas stops after five silent hops. With `gap_limit` 30, ICMP, UDP and TCP all show 202.167.227.222 (Sydney).
+  - Open, for the owner: the nightly check will still read San Jose and escalate "detour hub differs" at the next retest (due about
+    7 December). It reads router names only, and 202.167.227.222 has none. Fixing it needs both that address read as Sydney and a longer gap
+    limit. Reading the address as Sydney changes no other finding's hub (#142, #143, #148, #149, #154, #214 are Sydney already).

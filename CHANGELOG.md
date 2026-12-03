@@ -77,6 +77,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Legal notice: new "Router details" paragraph. Router names, addresses and locations are only what public data and an ordinary traceroute show, and a GitHub issue helps fix wrong ones. It appears in report.txt/html, the public site and convergence.txt (owner, 2026-11-06).
 
 ### Changed
+- Finding #306 (NU -> VU AS132797) relabelled San Jose -> Sydney (owner, 2026-12-03: "yes, retest #306 and relabel it if it agrees"). Retests 247994714 (ICMP), 247994731 (UDP) and 247994749 (TCP) from probe 64391 go GTT Los Angeles -> San Jose -> Equinix 202.167.227.222 -> Vanuatu. That router is confirmed in Sydney by ping, and traces to AS45935, AS132254 and AS133383 reach it right after Equinix's port at Equinix Sydney. All five earlier runs of #306 cross it too. Backup `findings.db.bak-20261203-pre-306-relabel`; dump diff one row.
 - A router is confirmed by replies within 5 ms from two networks in one city, not 2 ms (owner, 2026-12-03: "if Japan to Guam is never below 34ms then we're never going to place 4ms or 5ms outside Japan"). Of the 64 routers pinged before the 15 above, 38 are confirmed instead of 27. No detour's stop count changed.
 - Scenic routing reads confirmed routers from the table; the hand-kept list `analysis/pinged_routers.py` is gone. The nightly classifier doesn't use them, so hub labels stay the owner's call.
 - The nightly and weekly jobs commit only their own paths. Before, anything already staged by hand would have gone out with them.

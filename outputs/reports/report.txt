@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T11:23:12.658795+00:00                  
+                 Generated: 2026-12-03T11:34:42.010687+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -109,7 +109,7 @@ The mirror image of the regional hubs above: the real external cities where conf
 
 City           Entries  Share Carriers Subregions reached            
 ------------------------------------------------------------------------------
-Sydney             122    60%       25 Melanesia, Micronesia, Polynesia
+Sydney             123    60%       25 Melanesia, Micronesia, Polynesia
     Dependent economies: CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
 Los Angeles         35    17%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, PW, WF
@@ -117,8 +117,8 @@ Tokyo               27    13%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: AS, GU, KI, MH, NC, NR, PW, SB, WF
 Portland            14     7%        4 Polynesia
     Dependent economies: AS, TO
-San Jose             6     3%        2 Melanesia, Polynesia
-    Dependent economies: AS, FJ, VU
+San Jose             5     2%        2 Melanesia, Polynesia
+    Dependent economies: AS, FJ
 Honolulu             1     0%        1 Polynesia
     Dependent economies: AS
 
@@ -1022,7 +1022,7 @@ MH -> TO (AS132579): detours via be3578.agr51.syd01.atlas.cogentco.com (router i
     AT LEAST 2 STOPS: Los Angeles/San Jose/San Francisco/Portland > Sydney (29 Nov 2026)
     RIS observation count: 576  [measurement 245845342]
     measurement 245845342 (from MH); chain: AS24439 -> AS6453 -> AS174 -> AS132579; RIS count 576; RIS agrees.
-NU -> VU (AS132797): detours via ae0.cr3-sjc1.ip4.gtt.net (router in San Jose, no IXP crossing) (San Jose)
+NU -> VU (AS132797): detours via 202.167.227.222 (Equinix AS15830 router in Sydney, no IXP crossing) (Sydney)
     2 STOPS: Los Angeles/San Jose > Sydney (23 Nov 2026)
     RIS observation count: 0  [measurement 228735990]
     measurement 228735990 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235634521 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 235635623 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242768548 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees. measurement 242771180 (from NU); chain: AS55885 -> AS9471 -> AS3257 -> AS38195 -> AS15830 -> AS45495 -> AS132797; RIS disagrees.
