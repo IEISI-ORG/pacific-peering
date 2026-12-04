@@ -994,3 +994,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-03T15:23:00.791599+00:00
 - resolved: 2026-12-04 -- relabelled Tokyo -> Portland (owner: "retest #30 and #118 now", relabel if they agree). Four retests from probe 22761 (248204957 and 248205017 to 103.117.168.1, 248205024 and 248205140 to 38.111.133.1) all go GTT Los Angeles, San Jose, then Wave Portland, and reach the target about 91 ms later.
 
+
+## Probe 62046 (FM, AS139759) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 14593 -> 139759; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 248603579)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-04T15:00:56.574251+00:00
+
+## Probe 1087 (PG, AS17828) -- deferred regression trace
+- reason: probe watch (atlas/probe_watch.py)
+- detail: egress trace after an earlier metadata change: AS17828 (measurement 248603579)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-04T15:00:56.574251+00:00

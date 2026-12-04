@@ -1,7 +1,6 @@
 {
- "at": "2026-12-03T15:01:01.259848+00:00",
+ "at": "2026-12-04T15:00:56.574251+00:00",
  "pending_trace": [
-  1087,
   32810,
   64237
  ],
@@ -64,7 +63,7 @@
    "asn_v4": 17828,
    "asn_v6": null,
    "cc": "PG",
-   "status": "Disconnected"
+   "status": "Connected"
   },
   "11691": {
    "asn_v4": 24390,
@@ -112,7 +111,7 @@
    "asn_v4": 45345,
    "asn_v6": 45345,
    "cc": "NC",
-   "status": "Connected"
+   "status": "Disconnected"
   },
   "50365": {
    "asn_v4": 17828,
@@ -166,7 +165,7 @@
    "asn_v4": 7131,
    "asn_v6": null,
    "cc": "GU",
-   "status": "Disconnected"
+   "status": "Connected"
   },
   "60703": {
    "asn_v4": 152735,
@@ -181,10 +180,10 @@
    "status": "Connected"
   },
   "62046": {
-   "asn_v4": 14593,
+   "asn_v4": 139759,
    "asn_v6": null,
    "cc": "FM",
-   "status": "Disconnected"
+   "status": "Connected"
   },
   "62689": {
    "asn_v4": 7131,
