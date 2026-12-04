@@ -4460,6 +4460,21 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
     (81.52.166.62, confirmed by ping), Wallis. Four retests from probe 11691 (248215709, 248215718, 248215732, 248215742) agree; the two to 27.125.192.1
     use 81.52.200.98 instead, which doesn't answer ping but is 140 ms before Wallis, like the Los Angeles router. The check reads Sydney because
     Orange's routers have no names.
-  - **Open for the owner: add 81.52.166.62 (Orange, Los Angeles) to `LOCATED_ROUTERS`.** `whatif.py ntt+orange`: #119, #120, #123, #126 and #128 then read
+  - **Done 2026-12-04, see the next entry: add 81.52.166.62 (Orange, Los Angeles) to `LOCATED_ROUTERS`.** `whatif.py ntt+orange`: #119, #120, #123, #126 and #128 then read
     as their filed Los Angeles; #121 (GU) and #129 (VU), filed Tokyo, read Los Angeles. #122 (MP) and #125 (PF) are the other Wallis detours filed as
     Tokyo, and the 12-02 sweep saw Los Angeles for both. Retest all four before adding it.
+- **2026-12-04 — #121, #122 and #125 relabelled to Los Angeles, 81.52.166.62 added (owner: "go ahead, apply the three relabels and add the
+  router").** Work in `temp/wallis_2026-12-04/`.
+  - Paths: #121 (GU) IIJ Tokyo, San Jose, Ashburn, then Orange Ashburn and Los Angeles. #122 (MP) HE Honolulu, Los Angeles, Ashburn, then Orange
+    Los Angeles. #125 (PF) GTT Los Angeles, then Orange Los Angeles. All then go to Wallis.
+  - #122 and #125 each have two corroborating retests. #121's are inconclusive (silent hops before the target), so it has no supporting run under the
+    new label yet.
+  - **The router entry changes no nightly result by itself.** The nightly target 103.235.110.1 never answers, so those runs are inconclusive. The
+    `whatif.py` result in the entry above skipped the check that the trace reached the target.
+  - #129 (VU) keeps Tokyo. Its traces crossed 81.52.166.62 until 12 October; since 19 October the last visible stop is Telstra's Bay Area handoff
+    202.40.149.30. Los Angeles is likely, not visible.
+  - Ping scan of Wallis: 123 of 3,584 addresses answer, none in 103.235.110.0/23. 117.20.32.9 looks like the border router.
+  - **Open for the owner: a new nightly target for AS45879.** Rehearsed on tree copies (`rehearse_pin.py`) with the live traces to 117.20.32.9 and
+    27.125.192.1. Both give the same outcome: #118, #120, #122, #124, #125 and #340 corroborate; #119, #123, #126 and #129 escalate as Sydney and #128
+    as San Jose; #127 is inconclusive. #121 is inconclusive to 27.125.192.1 and was not traced to 117.20.32.9. Also placing the four other confirmed
+    Orange Los Angeles routers changes nothing. Not pinned.

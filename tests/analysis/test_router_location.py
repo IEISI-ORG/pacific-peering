@@ -195,3 +195,23 @@ def test_a_listed_router_still_has_to_pass_the_fibre_floor():
 def test_a_nameless_router_not_on_the_list_is_still_passed_over():
     trace = {**NU_VU_TRACE, "hops": [h for h in NU_VU_TRACE["hops"] if h["hop"] != 16]}
     assert rl.find_router_hub(trace, "NU", _resolver(GTT_NAMES)).city == "San Jose"
+
+
+# 233087056 probe 11691, finding #119: AARNet Sydney, NTT and Orange Singapore, Orange Los Angeles (no name), Wallis.
+FJ_WF_TRACE = {
+    "probe_id": 11691,
+    "target": "103.235.110.1",
+    "hops": [
+        {"hop": 6, "addresses": ["113.197.15.212"], "min_rtt_ms": 46.78},
+        {"hop": 10, "addresses": ["116.51.31.253"], "min_rtt_ms": 138.478},
+        {"hop": 13, "addresses": ["81.52.170.107"], "min_rtt_ms": 139.826},
+        {"hop": 14, "addresses": ["81.52.166.62"], "min_rtt_ms": 260.713},
+        {"hop": 15, "addresses": ["81.52.188.158"], "min_rtt_ms": 429.409},
+    ],
+}
+
+
+def test_oranges_los_angeles_router_is_the_hub_for_wallis():
+    names = {"113.197.15.212": "xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au", "116.51.31.253": "ce-1-1-1.a01.sngpsi08.sg.bb.gin.ntt.net"}
+    hub = rl.find_router_hub(FJ_WF_TRACE, "FJ", _resolver(names))
+    assert (hub.hop, hub.address, hub.city, hub.verdict) == (14, "81.52.166.62", "Los Angeles", rl.HUB_OK)

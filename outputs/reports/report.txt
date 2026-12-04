@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-03T21:57:22.815884+00:00                  
+                 Generated: 2026-12-04T01:28:05.509361+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -111,9 +111,9 @@ City           Entries  Share Carriers Subregions reached
 ------------------------------------------------------------------------------
 Sydney             123    60%       25 Melanesia, Micronesia, Polynesia
     Dependent economies: CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
-Los Angeles         36    18%        9 Melanesia, Micronesia, Polynesia
+Los Angeles         39    19%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, PW, WF
-Tokyo               25    12%        9 Melanesia, Micronesia, Polynesia
+Tokyo               22    11%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: GU, KI, MH, NC, NR, PW, SB, WF
 Portland            15     7%        4 Polynesia
     Dependent economies: AS, TO
@@ -126,7 +126,7 @@ Just the top 3 cities above account for 90% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 103 make two or more stops and 84 make one. Counted 3 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 187 current detours, 103 make two or more stops and 84 make one. Counted 4 December 2026. 18 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 6 not seen by a newer test, which stayed in the region.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ WS   Samoa                       10       3            1       2
 
 ASPA PROGRESS (draft-ietf-sidrops-aspa-profile, upstream-authorization adoption)
 ==============================================================================
-22 of 163 in-scope ASNs now publish an ASPA record (4450 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
+22 of 163 in-scope ASNs now publish an ASPA record (4464 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
 CC   Name                      ASNs  w/ ASPA  Upstr in-FB  Upstr ext
 ------------------------------------------------------------------------------
 CK   Cook Islands                 2        1            0          3
@@ -248,7 +248,7 @@ Measurements: {'v4': [246960615, 246961402], 'v6': [246963043, 246963522]}. Deta
 
 IPV6 COVERAGE (adoption signal only -- no IPv6 testing yet)
 ==============================================================================
-45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 9 of 36 connected Atlas probes work over IPv6 (4 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
+45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 8 of 36 connected Atlas probes work over IPv6 (4 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
 CC   Name                      ASNs  w/ IPv6
 ------------------------------------------------------------------------------
 AS   American Samoa               2        1
@@ -888,13 +888,13 @@ FJ -> WF (AS45879): detours via AS2914 (NTT), then AS5511 (Opentransit Orange S.
 FM -> WF (AS45879): detours via AS4637 (Telstra Global), then AS5511 (Opentransit Orange S.A.) (Los Angeles)
     RIS observation count: 1665  [measurement 212143000]
     Eleventh confirmation of AS5511(Orange)<->AS45879. `AS139759 -> AS9246 -> AS4637 -> AS5511`, RIS agrees exactly (1,665). Telstra Global direct into Orange is a new first-leg combination. `has_routing_loop` False.
-GU -> WF (AS45879): detours via AS5511 (Opentransit Orange S.A.), via AS2497 (IIJ, Japan) -- international transit (Tokyo)
+GU -> WF (AS45879): detours via AS2497 (IIJ), then AS5511 (Opentransit Orange S.A.) (Los Angeles)
     RIS observation count: 1665  [measurement 211486369]
     Guam Cablevision (AS3605) -> Orange Wallis & Futuna (AS45879) -- a fresh GU<->WF economy pair. Seventh occurrence of the slow-scheduling pattern, resolved on a longer poll as before. Both probes: AS3605 -> AS2497 (IIJ, Japan) -> AS5511 (Opentransit Orange S.A.) -- the target itself never resolved (ordinary ICMP filtering, the established pattern), so RIS is checked against the last-reached ASN, per this project's inbound-style method. RIS agrees with an *exact* match (1,665) -- and this is the identical relationship and identical observation count already on record from this session's own market-structure analysis: AS45879's only RIS-observed neighbor at all is AS5511, Orange's own international backbone ASN, consistent with the operator itself being a direct Orange Group subsidiary rather than an independent carrier peering arm's-length. This project's fifth distinct global carrier now confirmed filling AS3605's "reach a Pacific destination via Tokyo" role (Cogent, Telstra domestic, Telstra Global, Tata, and now Opentransit Orange).
 MH -> WF (AS45879): detours via if-bundle-34-2.qcore2.lvw-losangeles.as6453.net (router in Los Angeles, no IXP crossing) (Los Angeles)
     RIS observation count: 0  [measurement 245842438]
     measurement 245842438 (from MH); chain: AS24439 -> AS6453 -> AS45879; RIS disagrees.
-MP -> WF (AS45879): detours via AS5511 (Opentransit Orange S.A.) -- international transit (Tokyo)
+MP -> WF (AS45879): detours via AS6939 (Hurricane Electric), then AS5511 (Opentransit Orange S.A.) (Los Angeles)
     RIS observation count: 1665  [measurement 211577395]
     PTI Pacifica (AS7131, CNMI) -> Orange Wallis & Futuna (AS45879) -- a fresh MP<->WF pair, landing on the existing GU(AS3605)->WF adjacency (AS5511<->AS45879), a second independent confirmation from a different source economy. Upstream of the target is AS5511, RIS-agreeing with an *exact* match (1,665), identical to the original finding. A different path into Orange this time: AS7131 -> AS6939 (Hurricane Electric) -> AS5511 directly, no Tokyo/IIJ hop unlike the original. Kept `detour_hub` as Tokyo anyway rather than guessing a new location: checked AS5511's real PeeringDB-registered facility presence directly (not assumed) -- four separate Equinix Tokyo data centers (TY2/TY6/TY7/TY8) and no Sydney presence at all, so Tokyo remains the best-sourced location for this adjacency even though this specific traceroute's own path doesn't show a literal Tokyo hop. `has_routing_loop` flagged probe 60689 `True` -- checked directly: a single consecutive repeat (`184.104.208.73`) early in the Hurricane Electric backbone with only a modest RTT bump (49ms -> 58ms), not the near-destination or steep-RTT-climb shape of a real loop -- ordinary noise.
 NC -> WF (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.A.) -- international transit (Los Angeles)
@@ -904,7 +904,7 @@ NC -> WF (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.
 NU -> WF (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.A.) (Los Angeles)
     RIS observation count: 1665  [measurement 212158083]
     Twelfth confirmation of AS5511(Orange)<->AS45879. `AS55885 -> AS9471 -> AS3257 -> AS5511`, RIS agrees exactly (1,665). `has_routing_loop` False.
-PF -> WF (AS45879): detours via AS5511 (Opentransit Orange S.A.) -- international transit (Tokyo)
+PF -> WF (AS45879): detours via AS3257 (GTT), then AS5511 (Opentransit Orange S.A.) (Los Angeles)
     RIS observation count: 1665  [measurement 211691024]
     ONATI (AS9471, French Polynesia) -> Orange Wallis & Futuna (AS45879) -- a fresh PF<->WF pair, a fourth independent confirmation of the AS5511(Opentransit Orange)<->AS45879 adjacency (after GU, MP, and VU). All 3 probes: `AS9471 -> AS3257 (GTT) -> AS5511` -- the target itself never resolved (ordinary ICMP filtering near the destination), so RIS is checked against the last reached ASN. RIS agrees with the identical *exact* match (1,665). GTT is a genuinely new intermediate carrier for this specific corridor. No IXP crossing (`ixp_crossings` empty for all 3 probes). **Hub confidence downgraded, not silently kept as fact**: unlike the Cogent (AS9751) and Tata (AS24439) PF-sourced entries, this one's resolved Orange hops (`193.251.249.81`, `81.52.166.62`, `81.52.188.158`) have **no PTR records at all** -- `hop_geolocation.geolocate_hop` returns `None` for each, honestly, rather than guessing. "Tokyo" here is *inherited* from AS5511's known PeeringDB facility list, not independently confirmed by this specific traceroute's own hops (contrast the sibling GU-sourced entry, whose path genuinely transits AS2497/IIJ, a real Japanese carrier -- actual evidence, not an inherited label). RTT jumps ~99ms -> ~263ms at the last resolved hop, consistent with a long-haul link, but that alone doesn't establish which city. Kept `detour_hub` as Tokyo for now (still the carrier's own real, verified presence, and the best available guess absent contrary evidence), but this entry -- and its MP/VU siblings, not yet audited the same way -- remain open items for a future geolocation pass, not settled facts.
 PG -> WF (AS45879): detours via AS174 (Cogent Communications), then AS5511 (Opentransit Orange S.A.) -- international transit (Los Angeles)
