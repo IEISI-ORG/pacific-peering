@@ -172,6 +172,19 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
 
 ## P2: watch / later
 
+- [ ] **Retest #329 (PF to CK)** around 7 December (owner agreed, 2026-12-04).
+  The label should stay Sydney. Escalations 248068523 and 248068918 stay open
+  until then.
+- [ ] **Cook Islands anchor or new AS10131 probe:** when one appears on Atlas,
+  trace from it before relying on its results. The nightly test treats every
+  probe on an ASN as equivalent, so a satellite-fed one would be mixed with the
+  cable-fed ones. If so, ask the owner whether to keep it out or report it
+  separately.
+- [ ] **Retests due about 7-9 December:** #306, and #309 (GU). If #309's detour
+  is still gone, put its retirement to the owner.
+- [ ] **First weekly router location run:** check Sunday 6 December's output.
+- [ ] **Nine detours whose last stop differs from the hub label** (owner
+  decision): #43, #55, #68, #133, #193, #264, #266, #315, #318.
 - [ ] **AS136996: verify when the issue arrives** (owner, 2026-12-03: confirmed
   not a Vanuatu-based network; someone will raise an issue to verify it). No
   issue open as of 2026-12-03. When it appears on
