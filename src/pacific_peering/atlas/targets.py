@@ -120,6 +120,15 @@ PINNED_TARGET_IPS: dict[int, tuple[str, ...]] = {
     # traces). Both answered the offshore sweep and #176's retest from NU, via
     # Tata Los Angeles -> Tata Piti (Guam).
     154100: ("202.1.22.25", "202.1.22.29"),
+    # AS45879 Orange (WF): owner, 2026-12-04, "yes, switch the nightly target to
+    # 27.125.192.1", after a rehearsal on the 13 detours to it. The cached first
+    # pick 103.235.110.1 never answers: 21 of the 23 nightly retests from
+    # 2026-11-17 to 12-03 were inconclusive. This one answered 12 of 14 traces.
+    # Expect #119, #123, #126, #128 and #129 to escalate at each retest: the
+    # check can't place the routers after the last named city on those paths
+    # (Sydney, or San Jose for #128). No alternate: 117.20.32.9 answers too, but
+    # 117.20.32.0/24 is a known loop (known_anomalies.py).
+    45879: ("27.125.192.1",),
 }
 
 

@@ -256,3 +256,15 @@ def test_mh_and_nr_pins_lie_in_announced_space():
 def test_as154100_retests_trace_the_answering_addresses_only(tmp_path):
     cache = _cache(tmp_path, 154100, ["202.1.22.0/23", "202.1.22.0/24", "202.1.23.0/24"])
     assert targets.list_target_ips(154100, cache) == ["202.1.22.25", "202.1.22.29"]
+
+
+# AS45879 (Orange, WF): the cached first pick 103.235.110.1 never answers, and 21 of 23 nightly Wallis
+# retests from 11-17 to 12-03 were inconclusive (owner, 2026-12-04: "yes, switch the nightly target to 27.125.192.1").
+# No alternate: 117.20.32.9 answers too, but sits in a /24 listed as a known loop.
+AS45879_CACHE = ["103.235.110.0/24", "27.125.192.0/24", "27.125.193.0/24", "27.125.194.0/24", "27.125.195.0/24"]
+
+
+def test_as45879_retests_trace_the_answering_address_only(tmp_path):
+    cache = _cache(tmp_path, 45879, AS45879_CACHE)
+    assert targets.list_target_ips(45879, cache) == ["27.125.192.1"]
+    assert targets.pick_target_ip(45879, cache) == "27.125.192.1"

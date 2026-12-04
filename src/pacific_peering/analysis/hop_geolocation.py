@@ -441,8 +441,8 @@ LOCATED_ROUTERS: dict[str, HopLocation] = {
         evidence_note=(
             "Orange (AS5511) router, the last one before Wallis and Futuna on the way to 103.235.110.1. Confirmed in Los "
             "Angeles by ping (router_locations_export.jsonl; 1.1 ms from AS3491 and 1.2 ms from AS22611 in 248286784). "
-            "Owner, 2026-12-04, for the detours to AS45879. Alone it changes no nightly result: 103.235.110.1 never answers, so "
-            "those runs are inconclusive, and Orange uses other routers on the way to 27.125.192.1, which does."
+            "Owner, 2026-12-04, for the detours to AS45879. It changes no nightly result: the nightly target is 27.125.192.1 "
+            "(PINNED_TARGET_IPS), and Orange uses other routers on the way there."
         ),
     ),
 }

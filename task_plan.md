@@ -4474,7 +4474,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - #129 (VU) keeps Tokyo. Its traces crossed 81.52.166.62 until 12 October; since 19 October the last visible stop is Telstra's Bay Area handoff
     202.40.149.30. Los Angeles is likely, not visible.
   - Ping scan of Wallis: 123 of 3,584 addresses answer, none in 103.235.110.0/23. 117.20.32.9 looks like the border router.
-  - **Open for the owner: a new nightly target for AS45879.** Rehearsed on tree copies (`rehearse_pin.py`) with the live traces to 117.20.32.9 and
+  - **Done 2026-12-04, see the next entry: a new nightly target for AS45879.** Rehearsed on tree copies (`rehearse_pin.py`) with the live traces to 117.20.32.9 and
     27.125.192.1. Both give the same outcome: #118, #120, #122, #124, #125 and #340 corroborate; #119, #123, #126 and #129 escalate as Sydney and #128
     as San Jose; #127 is inconclusive. #121 is inconclusive to 27.125.192.1 and was not traced to 117.20.32.9. Also placing the four other confirmed
-    Orange Los Angeles routers changes nothing. Not pinned.
+    Orange Los Angeles routers changes nothing.
+- **2026-12-04 — AS45879's nightly target is now 27.125.192.1 (owner: "yes, switch the nightly target to 27.125.192.1").** One line in
+  `PINNED_TARGET_IPS`, no alternate. No findings changed.
+  - Why: 103.235.110.1 never answers, and 21 of the 23 nightly Wallis retests from 11-17 to 12-03 were inconclusive. 27.125.192.1 answered 12 of 14
+    cached traces. A run can still be inconclusive when the hops before it are silent (#122 in 246952719).
+  - **Expected escalations, about every two weeks: #119, #123, #126 and #129 as Sydney, #128 as San Jose.** #119 is a false alarm (Los Angeles is right, see
+    above). #123, #126 and #128 are probably the same, not proved. #129 (filed Tokyo) is doubtful, Los Angeles more likely.
+  - 117.20.32.9 is not an alternate: its /24 is a known loop (`known_anomalies.py`).
+  - Side effects: `list_target_ips` also feeds the monthly offshore check (one address for AS45879 now, not the first three; only this one ever
+    answered in the last two sweeps) and the weekly Globalping SB traces, which move to this address too.
