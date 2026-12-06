@@ -1006,3 +1006,21 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: egress trace after an earlier metadata change: AS17828 (measurement 248603579)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-04T15:00:56.574251+00:00
+## AS45345 (NC) -> AS4638 (FJ)
+- measurement: 249156442
+- reason: local IXP crossing with implausibly high latency
+- detail: probe 1008625: hop 8 crosses Fiji-IXP (in-fishbowl) at 38.749ms, 22.6ms more than the hop before it (minimum over it and later hops), above the 13.9ms allowed (10.0ms local fibre + 3.9ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
+- flagged: 2026-12-06T15:13:31.698188+00:00
+
+## AS45345 (NC) -> AS4638 (FJ)
+- measurement: 249156442
+- reason: local IXP crossing with implausibly high latency
+- detail: probe 63050: hop 8 crosses Fiji-IXP (in-fishbowl) at 39.529ms, 22.7ms more than the hop before it (minimum over it and later hops), above the 13.4ms allowed (10.0ms local fibre + 3.4ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
+- flagged: 2026-12-06T15:13:31.698188+00:00
+
+## AS45345 (NC) -> AS4638 (FJ)
+- measurement: 249156442
+- reason: local IXP crossing with implausibly high latency
+- detail: probe 7018: hop 8 crosses Fiji-IXP (in-fishbowl) at 38.968ms, 22.6ms more than the hop before it (minimum over it and later hops), above the 14.0ms allowed (10.0ms local fibre + 4.0ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
+- flagged: 2026-12-06T15:13:31.698188+00:00
+
