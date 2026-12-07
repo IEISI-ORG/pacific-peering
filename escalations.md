@@ -1024,3 +1024,21 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 7018: hop 8 crosses Fiji-IXP (in-fishbowl) at 38.968ms, 22.6ms more than the hop before it (minimum over it and later hops), above the 14.0ms allowed (10.0ms local fibre + 4.0ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
 - flagged: 2026-12-06T15:13:31.698188+00:00
 
+
+## Probe 62046 (FM, AS14593) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 139759 -> 14593; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 249639340)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-07T15:00:54.699183+00:00
+## AS7131 (MP) -> AS17480 (NC)
+- measurement: 249642930
+- reason: detour hub differs from the filed finding
+- detail: finding #43 is filed via Tokyo; this run left the region via Sydney (Equinix Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-07T15:13:29.711458+00:00
+
+## AS17828 (PG) -> AS9751 (AS)
+- measurement: 249646603
+- reason: detour hub differs from the filed finding
+- detail: finding #38 is filed via San Jose; this run left the region via Portland (Equinix San Jose, then be1.cr4-pdx.bb.as11404.net (router in Portland)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-07T15:20:35.860993+00:00
+
