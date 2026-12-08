@@ -194,8 +194,16 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   separately. The owner's 2026-12-09 reply to Vodafone CK asked for its probe
   ID and island, and whether it is 52425.
 - [ ] **Retests due about 7-9 December:** #306 done (2026-12-03, detour
-  confirmed). #309 (GU) retested 2026-12-07 (measurement 249639756): local transit again, the second in a row after 11-24. Retirement
-  put to the owner 2026-12-08; awaiting a decision.
+  confirmed). #309 (GU) NOT validly retested yet: the 2026-12-07 rotation run
+  (249639756) sourced from GU probes 329, 64953 and 65337, not from 23039 (the
+  AS17456 vantage, briefly offline; Connected again since 2026-12-08 18:55Z),
+  so its local-transit outcome came from AS3605 and says nothing about AS17456.
+  Also, the detour runs (229248161, 236239545/236240492) leave probe 23039 via
+  Teleguam DSL (114.142.217.209, AS9246); the 11-24 local run leaves via PDS
+  (199.127.237.13, AS17456). 23039 is dual-homed and egresses by destination
+  (owner, 2026-10-05), so the change may be the probe's uplink, not PDS's
+  routing. Owner to decide: pinned retest from 23039, and whether #309 is
+  really AS9246's path.
 - [x] **First weekly router location run (2026-12-06):** ran with `--fire`,
   15 pings, 139 routers in `outputs/reports/router_locations.txt`, 85 confirmed.
 - [ ] **Eight detours whose last stop differs from the hub label** (owner
