@@ -224,7 +224,7 @@ confirmed (85)
       on no current detour
   Tokyo                  114.142.196.155  AS9246 Teleguam Holdings  114-142-196-155.core.static.teleguam.net
       0.84 Tokyo/AS3491, 1.66 Tokyo/AS2497, 9.1 Osaka/AS2523 ms  [2026-12-03, 247747262]
-      now on 14 detours: #57, #75, #90, #101, #105, #132, #151, #156, #158, #163, #170, #175, #300, #309; earlier runs only: #65, #120, #153, #272
+      now on 13 detours: #57, #75, #90, #101, #105, #132, #151, #156, #158, #163, #170, #175, #300; earlier runs only: #65, #120, #153, #272
   Tokyo                  202.47.216.253   AS4637 Telstra International Limited  i-97.jtha-core02.telstraglobal.net
       0.99 Tokyo/AS3491, 1.89 Tokyo/AS2497, 12.27 Osaka/AS2523 ms  [2026-12-03, 247744961]
       now on 10 detours: #57, #75, #132, #151, #156, #158, #163, #170, #175, #300; earlier runs only: #65, #90, #101, #120, #133, #153

@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-08T22:44:13.727683+00:00                  
+                 Generated: 2026-12-08T23:35:24.377705+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -11,9 +11,9 @@ SUMMARY
 HEADLINE: 57% of the real peering points this region's own networks use sit OUTSIDE the fish bowl (13 of 23)
 
 PATHWAYS (every corridor with a filed finding, of any kind):
-  Total pathways found:                    303
+  Total pathways found:                    302
   Internal (never leave the fish bowl):    97
-  External / Leaves the region:            206
+  External / Leaves the region:            205
   (full corridor-by-corridor detail -- every confirmed detour, confirmed local transit, and candidate peering entry -- is in the appendix at the end of this report, not repeated here)
 
 Economies in scope:            20
@@ -113,7 +113,7 @@ Sydney             125    61%       25 Melanesia, Micronesia, Polynesia
     Dependent economies: CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
 Los Angeles         39    19%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, PW, WF
-Tokyo               20    10%        8 Melanesia, Micronesia, Polynesia
+Tokyo               19     9%        8 Melanesia, Micronesia, Polynesia
     Dependent economies: GU, KI, MH, NR, PW, SB, WF
 Portland            16     8%        4 Polynesia
     Dependent economies: AS, TO
@@ -126,7 +126,7 @@ Just the top 3 cities above account for 89% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 185 current detours, 101 make two or more stops and 84 make one. Counted 8 December 2026. 21 of the 206 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 8 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 185 current detours, 101 make two or more stops and 84 make one. Counted 8 December 2026. 20 of the 205 confirmed detours are not counted: 12 with no supporting test in the last 45 days, 7 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
@@ -277,7 +277,7 @@ IXPS (registered exchanges, this project's confirmed classification)
 Name                         City             CC   In fishbowl  Members Verified  Economies
 ------------------------------------------------------------------------------
 Any2West                     Los Angeles and  US   False              4       10  GU, MP, PF
-BBIX Tokyo                   Tokyo            JP   False              4        6  GU, MP, PW
+BBIX Tokyo                   Tokyo            JP   False              4        5  GU, MP, PW
 CAN'L IX                     NOUMEA           NC   True               5        1  NC
 DRF IX                       Honolulu         US   False              3        0  AS, GU, PF
 EdgeIX - Auckland            Auckland         NZ   False              1        0  WS
@@ -292,7 +292,7 @@ Guam IX                      Tamuning         GU   True               7        5
 IX Australia Sydney (NSW-IX) Sydney           AU   False              1        8  SB
 JPIX TOKYO                   Tokyo            JP   False              1        0  GU
 JPNAP Tokyo                  Tokyo            JP   False              1        0  GU
-MARIIX                       Mangilao         GU   True               6        5  GU, MP
+MARIIX                       Mangilao         GU   True               6        4  GU, MP
 MegaIX Sydney                Sydney           AU   False              7       17  FJ, NC, PG, SB
 PNG Neutral IX Hagen         Mt Hagen         PG   True               1        0  PG
 PNG Neutral IX Lae           Lae              PG   True               3        0  PG
@@ -457,7 +457,7 @@ KI    1008229 AS14593   Connected     Starlink (AS14593): satellite egress via S
 PF      23002 AS2200    Connected     Renater (AS2200): backhauls straight to metropolitan France (~500ms), never touches Pacific transit
 TO      11691 AS24390   Connected     ASN registered Fiji but probe physically in Tonga (geo-audit): counts as a TO vantage point, not FJ; USP (AS24390, registered FJ): regional academic network via AARNet (Australia), not a local commercial carrier; valid source, path unverified
 
-APPENDIX: FULL CORRIDOR DETAIL (303 pathways -- see the PATHWAYS summary at the top of this report for the plain counts)
+APPENDIX: FULL CORRIDOR DETAIL (302 pathways -- see the PATHWAYS summary at the top of this report for the plain counts)
 ==============================================================================
 
 Confirmed sub-optimal routes (RIS + Atlas both agree)
@@ -1180,9 +1180,6 @@ VU -> NR (AS152706): detours via AS4637 (Telstra Global), then AS6453 (Tata Comm
     2 STOPS: Sydney > San Francisco Bay Area/Los Angeles (30 Nov 2026)
     RIS observation count: 292  [measurement 211657025]
     Telecom Vanuatu (AS9249) -> Neotel (AS152706, Nauru) -- a fresh VU<->NR pair, a second independent confirmation of the AS6453(Tata)<->AS152706 adjacency (after the GU entry via IIJ/Tokyo). Path: `AS9249 -> AS38442 (Vodafone Fiji) -> AS4637 (Telstra Global) -> AS6453`, upstream of the target, RIS-agreeing with the identical *exact* match (292). No IXP crossing this time (`ixp_crossings` empty for both probes); checked Tata's real PeeringDB facility list before keeping the hub -- genuine presence at both Equinix Tokyo and Sydney, so kept `detour_hub` as Tokyo, matching the original entry.
-GU -> GU (AS152735): detours via BBIX Tokyo (Tokyo)
-    RIS observation count: 320  [measurement 229248161]
-    measurement 229248161 (from GU); chain: AS9246 -> AS6939 -> AS7131 -> AS152735; RIS count 320; RIS agrees. measurement 236239545 (from GU); chain: AS9246 -> AS6939 -> AS152735; RIS disagrees. measurement 236240492 (from GU); chain: AS9246 -> AS6939 -> AS152735; RIS disagrees.
 FM -> WS (AS153053): detours via AS4637 (Telstra Global), then AS45177 and AS18400 (Sydney)
     2 STOPS: Tokyo > Sydney (4 Dec 2026)
     RIS observation count: 382  [measurement 212143021]

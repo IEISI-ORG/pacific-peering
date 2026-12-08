@@ -194,16 +194,15 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   separately. The owner's 2026-12-09 reply to Vodafone CK asked for its probe
   ID and island, and whether it is 52425.
 - [ ] **Retests due about 7-9 December:** #306 done (2026-12-03, detour
-  confirmed). #309 (GU) NOT validly retested yet: the 2026-12-07 rotation run
-  (249639756) sourced from GU probes 329, 64953 and 65337, not from 23039 (the
-  AS17456 vantage, briefly offline; Connected again since 2026-12-08 18:55Z),
-  so its local-transit outcome came from AS3605 and says nothing about AS17456.
-  Also, the detour runs (229248161, 236239545/236240492) leave probe 23039 via
-  Teleguam DSL (114.142.217.209, AS9246); the 11-24 local run leaves via PDS
-  (199.127.237.13, AS17456). 23039 is dual-homed and egresses by destination
-  (owner, 2026-10-05), so the change may be the probe's uplink, not PDS's
-  routing. Owner to decide: pinned retest from 23039, and whether #309 is
-  really AS9246's path.
+  confirmed). #309 retired 2026-12-09 (owner): its detour runs
+  were Teleguam's (AS9246) path, and PDS's own uplink is local on 11-24 and
+  12-08 (250440828).
+- [ ] **Teleguam (AS9246) -> Guam Exchange (AS152735): no vantage.** No
+  Connected Atlas or Globalping probe is on Teleguam alone (checked 2026-12-09).
+  #309's old runs show Teleguam carrying traffic to its own Tokyo router
+  (114.142.196.155, 0.31 ms from JP in the offshore check) and handing off at
+  BBIX Tokyo. Needs a Teleguam-hosted probe, or the owner's choice of the
+  reverse direction from Guam Exchange's probes.
 - [x] **First weekly router location run (2026-12-06):** ran with `--fire`,
   15 pings, 139 routers in `outputs/reports/router_locations.txt`, 85 confirmed.
 - [ ] **Eight detours whose last stop differs from the hub label** (owner

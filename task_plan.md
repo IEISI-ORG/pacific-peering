@@ -4532,3 +4532,24 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   reply), so it can't be placed by ping. HE is **unplaced**: fastest from Sydney (14.98 ms, AS63956; 31.92 ms AS4826), then Auckland
   35-38 ms. That is Sydney with HE's usual slow control-plane replies, like `be31-116.core3.syd1` (65.19.142.245, 14.6 ms). Neither
   contradicts the relabels; both rest on the traces (+100 ms after BBIX Tokyo for #47, Equinix Sydney for #43).
+
+## #309 retired: Teleguam's path, not PDS's (owner, 2026-12-09: "fire the pinned retest from 23039", then "retire #309 and test Teleguam to Guam Exchange")
+
+- **Correction first:** the 12-07 rotation run 249639756 (reported to the owner on 12-08 as #309's second local result) did not use probe
+  23039; it sourced GU probes 329, 64953 and 65337 (AS3605 and Starlink) while 23039 was offline. It said nothing about AS17456.
+- **Dual-homed vantage:** 23039 picks its uplink per destination (owner, 2026-10-05). Both detour runs left on Teleguam DSL
+  (114.142.217.209, AS9246): 229248161 (10-29, Teleguam core -> 114.142.196.28/.155, Teleguam's own Tokyo router -> BBIX Tokyo -> HE
+  `tyo1` -> target, 29.7 ms) and 236239545/236240492 (11-11, BBIX Tokyo -> HE `lax2` -> `hnl1` -> MARIIX -> target, 123 ms). Their stored
+  chains begin AS9246. Both runs on PDS's uplink are local: 243245785 (11-24, 0.9 ms) and pinned retest **250440828** (12-08 23:11Z, gap
+  limit 30): 10.175.20.1 -> 199.127.237.1 (PDS) -> 103.142.152.1, reply TTLs 64/254/62, nothing hidden. Its 85-110 ms was congestion on
+  the probe's PDS link: the built-in k-root trace (5001) saw the PDS gateway at 106.6 ms at 23:08Z, 0.6 ms in the other runs that day.
+- **Retired:** 1 finding, 3 corroborations, 3 reverification attempts, 16 `router_detours` rows; `tested_pairs` keeps (17456, 152735), so
+  the backlog won't fire it as new. Backup `data/analysis/findings.db.bak-20261209-pre-309-retire`. Findings 313 -> 312, pathways
+  303 -> 302, Tokyo 20 -> 19, BBIX Tokyo 6 -> 5, MARIIX 5 -> 4.
+- **Teleguam -> Guam Exchange can't be tested yet:** no Connected Atlas probe in GU is on AS9246 alone (329, 64953 AS3605; 7385, 60703,
+  1012513 AS152735; 23039 AS17456 dual; 60689, 62689 AS7131; 65337 Starlink), and Globalping's GU probes are Guam Exchange and the
+  University of Guam. The offshore check places 114.142.196.155 in Japan (0.31 ms from a JP probe), so Teleguam backhauls to its own
+  Tokyo PoP and hands off at BBIX Tokyo. Options for the owner: a Teleguam-hosted probe, or trace the reverse direction from Guam
+  Exchange's probes.
+- **Open root cause:** the 10-05 resolution queued "take the vantage ASN from each trace's first public hop". #309 was filed on 10-29 under
+  AS17456 although its first public hop was AS9246, so a dual-homed probe can still file a finding under the wrong source.
