@@ -4487,3 +4487,22 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - 117.20.32.9 is not an alternate: its /24 is a known loop (`known_anomalies.py`).
   - Side effects: `list_target_ips` also feeds the monthly offshore check (one address for AS45879 now, not the first three; only this one ever
     answered in the last two sweeps) and the weekly Globalping SB traces, which move to this address too.
+
+## Cook Islands anchor live (owner, 2026-12-09: "check the status of RIPE Atlas Probe 22761 and check my emails about a new Anchor in Cook Islands")
+
+- **Anchor 4936 (probe 7862) went live 2026-12-08 09:20Z:** `ck-rar-as10131.anchors.atlas.ripe.net`, a Vodafone CK VM in
+  Rarotonga, 202.65.34.30 (202.65.34.0/24, AS10131). It is the first anchor in the Cook Islands. It has **IPv4 only**:
+  RIPE NCC approved it without IPv6, and AS10131 still announces 18 IPv4 prefixes and no IPv6 (RIPEstat, 12-09). That
+  is another point for the IPv6 case: an anchor that cannot measure IPv6 because the operator has none.
+- **Mail:** Andre (Vodafone CK) wrote on 12-03 that an anchor application was in, and on 12-08 that the anchor was live. The
+  owner's reply was sent 12-09 (tcsweetser, same thread). It says thanks and asks whether IPv6 is planned for AS10131, whether the
+  returned PacNOG probe is 52425, and for its probe ID and island once installed.
+- **The pipeline already uses it.** Probe watch began tracking 7862 on 12-08 (egress first hop AS10131). It ran in the
+  12-09 Cloudflare ROV test (v4 not filtered, like 22761) and sourced the #130 retest (CK -> SB) with 22761. In
+  measurement 250250785 the two probes take identical paths from hop 3 onward (103.254.224.69 at about 290 ms, then
+  HE 184.104.194.221 ... 218.100.53.47), so mixing them as one CK source is sound. #130 was confirmed again.
+- **22761 (Telecom Aitutaki):** Connected since 12-07 22:23Z after a short drop. The `flash-drive-filesystem-corrupted`
+  tag is gone. CK moved from FRAGILE to ADEQUATE in `probe_gaps.txt` (2 connected).
+- **Next CK probe:** Andre plans to put the returned PacNOG probe on Mangaia or a Northern Group island (no fibre,
+  so satellite). It would be mixed with the cable-fed probes under AS10131, so trace from it first and put the
+  choice (exclude or report separately) to the owner. Tracked in `TODO.md`.

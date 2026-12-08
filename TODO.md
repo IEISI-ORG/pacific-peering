@@ -174,15 +174,30 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
 
 - [ ] **Retest #329 (PF to CK)** around 7 December (owner agreed, 2026-12-04).
   The label should stay Sydney. Escalations 248068523 and 248068918 stay open
-  until then.
-- [ ] **Cook Islands anchor or new AS10131 probe:** when one appears on Atlas,
-  trace from it before relying on its results. The nightly test treats every
-  probe on an ASN as equivalent, so a satellite-fed one would be mixed with the
-  cable-fed ones. If so, ask the owner whether to keep it out or report it
-  separately.
-- [ ] **Retests due about 7-9 December:** #306, and #309 (GU). If #309's detour
-  is still gone, put its retirement to the owner.
-- [ ] **First weekly router location run:** check Sunday 6 December's output.
+  until then. Not yet picked up by the rotation as of 2026-12-09 (last attempt
+  2026-12-03); fire it by hand if it hasn't run by about 12 December.
+- [x] **Cook Islands anchor (checked 2026-12-09).** Anchor 4936 (probe 7862,
+  `ck-rar-as10131.anchors.atlas.ripe.net`, a Vodafone CK VM in Rarotonga,
+  202.65.34.30) went live 2026-12-08 09:20Z. It has IPv4 only: AS10131 still
+  announces no IPv6. Probe watch traced it on 12-08 (first hop AS10131). In
+  its first shared test, 250250785 (#130 CK -> SB, 12-09), 7862 and Aitutaki
+  probe 22761 take identical paths from hop 3 onward (103.254.224.69, then
+  HE), so keeping both in the CK source set is fine. CK is now ADEQUATE in
+  `probe_gaps.txt` (2 connected). 22761 is healthy again: the flash-drive tag
+  is gone.
+- [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
+  plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
+  with no fibre, so it will be satellite-fed. The nightly test treats every
+  probe on an ASN as equivalent (`_source_probe_ids`), so it would be mixed with
+  the cable-fed 7862 and 22761. When it appears, trace from it first, then ask
+  the owner whether to keep it out of the CK source set or report it
+  separately. The owner's 2026-12-09 reply to Vodafone CK asked for its probe
+  ID and island, and whether it is 52425.
+- [ ] **Retests due about 7-9 December:** #306 done (2026-12-03, detour
+  confirmed). #309 (GU) retested 2026-12-07 (measurement 249639756): local transit again, the second in a row after 11-24. Retirement
+  put to the owner 2026-12-08; awaiting a decision.
+- [x] **First weekly router location run (2026-12-06):** ran with `--fire`,
+  15 pings, 139 routers in `outputs/reports/router_locations.txt`, 85 confirmed.
 - [ ] **Nine detours whose last stop differs from the hub label** (owner
   decision): #43, #55, #68, #133, #193, #264, #266, #315, #318.
 - [ ] **AS136996: verify when the issue arrives** (owner, 2026-12-03: confirmed
