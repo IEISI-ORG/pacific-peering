@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-08T15:45:49.442707+00:00                  
+                 Generated: 2026-12-08T22:44:13.727683+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -109,15 +109,15 @@ The mirror image of the regional hubs above: the real external cities where conf
 
 City           Entries  Share Carriers Subregions reached            
 ------------------------------------------------------------------------------
-Sydney             123    60%       25 Melanesia, Micronesia, Polynesia
+Sydney             125    61%       25 Melanesia, Micronesia, Polynesia
     Dependent economies: CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
 Los Angeles         39    19%        9 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, PW, WF
-Tokyo               22    11%        9 Melanesia, Micronesia, Polynesia
-    Dependent economies: GU, KI, MH, NC, NR, PW, SB, WF
-Portland            15     7%        4 Polynesia
+Tokyo               20    10%        8 Melanesia, Micronesia, Polynesia
+    Dependent economies: GU, KI, MH, NR, PW, SB, WF
+Portland            16     8%        4 Polynesia
     Dependent economies: AS, TO
-San Jose             5     2%        2 Melanesia, Polynesia
+San Jose             4     2%        2 Melanesia, Polynesia
     Dependent economies: AS, FJ
 Honolulu             2     1%        1 Micronesia, Polynesia
     Dependent economies: AS, GU
@@ -130,9 +130,9 @@ How many places around the Pacific rim the traffic visits on its way between two
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
-US west coast > Sydney                          54      21    23,400    2,900
-Sydney > US west coast                          19      10    23,000    2,300
-Tokyo > Sydney                                  11      10    15,200    3,000
+US west coast > Sydney                          53      21    23,400    2,800
+Sydney > US west coast                          19      11    23,000    2,300
+Tokyo > Sydney                                  12      10    15,200    3,500
 Sydney > Tokyo                                   9       5    14,900    2,700
 US west coast > Tokyo                            4       4    20,000    6,500
 Tokyo > US west coast                            2       0    20,100    4,700
@@ -277,14 +277,14 @@ IXPS (registered exchanges, this project's confirmed classification)
 Name                         City             CC   In fishbowl  Members Verified  Economies
 ------------------------------------------------------------------------------
 Any2West                     Los Angeles and  US   False              4       10  GU, MP, PF
-BBIX Tokyo                   Tokyo            JP   False              4        8  GU, MP, PW
+BBIX Tokyo                   Tokyo            JP   False              4        6  GU, MP, PW
 CAN'L IX                     NOUMEA           NC   True               5        1  NC
 DRF IX                       Honolulu         US   False              3        0  AS, GU, PF
 EdgeIX - Auckland            Auckland         NZ   False              1        0  WS
 Equinix Los Angeles          Los Angeles      US   False              1        0  PF
-Equinix San Jose             San Jose         US   False              0        1  
+Equinix San Jose             San Jose         US   False              0        0  
 Equinix Singapore            Singapore        SG   False              1        0  GU
-Equinix Sydney               Sydney           AU   False              9       36  CK, FJ, NC, PF, PG, TO, WS
+Equinix Sydney               Sydney           AU   False              9       37  CK, FJ, NC, PF, PG, TO, WS
 Fiji-IXP                     Suva             FJ   True               3        6  FJ
 GOREX                        Piti             GU   True               1        0  GU
 GU-IX                        Guam             GU   True               1        1  GU
@@ -523,8 +523,8 @@ NU -> AS (AS9751): detours via be1.cr4-pdx.bb.as11404.net (router in Portland, n
 PF -> AS (AS9751): detours via AS174 (Cogent Communications) -- international transit (Portland)
     RIS observation count: 1055  [measurement 211668556]
     ONATI (AS9471, French Polynesia) -> American Samoa (AS9751) -- a fresh PF<->AS pair, the first firing genuinely sourced from AS9471 to actually reach a target. Third confirmation for this specific target, via the same ultimate carrier (Cogent) as the original GU entry, but a different vantage point than either prior instance (GU/Cogent, VU/Wave Broadband). All 3 probes: `AS9471 -> AS174 -> AS9751`, RIS-agreeing with the identical *exact* match (1,055). No IXP crossing (`ixp_crossings` empty for all three). **Hub corrected from an original draft's "Tokyo"**: the original choice was carried over from Cogent's real but generic PeeringDB facility list (Cogent genuinely has both Tokyo and Sydney presence) without checking what this specific traceroute's own hops actually show -- caught when the project owner questioned whether a direct PF-Japan path was real. Reverse-DNS'd the resolved Cogent hops directly (via the new `hop_geolocation` module): `be2728.ccr42.lax01.atlas.cogentco.com` -> `be5991.ccr22.sfo01.atlas.cogentco.com` -> `be2467.ccr51.pdx02.atlas.cogentco.com` -- Los Angeles, San Francisco, then Portland, entirely US West Coast, nowhere near Japan. Kept `detour_hub` as Portland, the last confirmed location before the destination replies.
-PG -> AS (AS9751): detours via Equinix San Jose (San Jose)
-    AT LEAST 2 STOPS: Sydney > San Jose/Portland (24 Nov 2026)
+PG -> AS (AS9751): detours via Equinix San Jose, then be3.cr4-pdx.bb.as11404.net (router in Portland) (Portland)
+    2 STOPS: Sydney > San Jose/Portland (8 Dec 2026)
     RIS observation count: 267  [measurement 211800054]
     PNG DataCo (AS17828) -> American Samoa (AS9751) -- the first firing genuinely sourced from PNG DataCo to reach a target. Third independent confirmation of the Wave-Broadband(AS11404)<->AS9751 adjacency (after MP and VU): `AS17828 -> AS4826 (Vocus Connect) -> AS11404`, RIS-agreeing with the identical *exact* match (267). Crosses **Equinix San Jose** directly (`ixp_crossings` confirms it) -- the same exchange as the VU entry, a second confirmation of this specific crossing.
 PW -> AS (AS9751): detours via AS174 (Cogent Communications) -- international transit (Portland)
@@ -555,8 +555,7 @@ CK -> NC (AS17480): detours via Equinix Sydney (Sydney)
     AT LEAST 2 STOPS: (Honolulu) > Los Angeles/San Jose > Sydney (7 Dec 2026)
     RIS observation count: 1665  [measurement 211721420]
     Cook Islands (AS10131) -> a fresh New Caledonia ASN (AS17480) -- a fresh CK<->NC pair, a third independent confirmation of the AS18200(OPT NC)<->AS17480 adjacency (after the MP entry via BBIX Tokyo and the PF entry via Equinix Sydney). Only 1 of 3 requested probes returned; checked `participant_count` directly (1, not 3) -- the same genuine single-probe pattern as every other AS10131-sourced measurement this session. Result: `AS10131 -> AS9471 (ONATI, French Polynesia) -> AS6939 (Hurricane Electric) -> AS18200 -> AS17480`, fully contiguous, RIS-agreeing with the identical *exact* match (1,665). Crosses **Equinix Sydney** directly (`ixp_crossings` confirms it) -- the same exchange as the PF entry, and the same ONATI-then-Hurricane-Electric path shape, since Cook Islands' own traffic transits ONATI's network here too, matching the pattern already seen on the AS9751 corridor this same tranche cycle.
-MP -> NC (AS17480): detours via BBIX Tokyo (Tokyo)
-    AT LEAST 2 STOPS: (Honolulu) > Los Angeles/San Jose > Sydney (10 Nov 2026)
+MP -> NC (AS17480): detours via Equinix Sydney (Sydney)
     RIS observation count: 1665  [measurement 211549691]
     PTI Pacifica (AS7131, CNMI) -> a fresh, distinct New Caledonia ASN (AS17480) -- reached directly on the first address, no retry needed. Both probes fully contiguous: AS7131 -> AS38195 (Superloop, resolved via PeeringDB netixlan) -- crossing **BBIX Tokyo** (`ixp_crossings` confirms it directly, `in_fishbowl: false`) -- -> AS18200 (OPT NC, New Caledonia's own incumbent) -> AS17480. Upstream of the target is AS18200, RIS-agreeing with an *exact* match (1,665). Doubly corroborated: AS18200's own full neighbor list also directly confirms the AS38195 hop itself (`{174: 1156, 38195: 332, 6939: 135, ...}`), not just the final leg. Notably *not* the same shape as this session's NC->GU Superloop precedent (a real signal that RIS couldn't corroborate at all, filed nowhere) -- here Superloop's presence is independently confirmed on **both** sides of it (into AS18200 from RIS's own path data, and out of AS18200 to AS17480 with an exact count match), a clean, fully-confirmed detour rather than an unfileable one. Also directly explains why: AS17480's own `fishbowl.json` entry lists a real PeeringDB facility presence at "Equinix SY1/SY2 - Sydney" *and* an IXP membership at CAN'L IX in Noumea -- but its actual traffic to reach a source outside New Caledonia in this measurement transits via its own incumbent (AS18200) and a Tokyo-based carrier instead, using neither of its own registered regional presences for this particular path.
 NU -> NC (AS17480): detours via Equinix Sydney (Sydney)
@@ -570,7 +569,8 @@ PF -> NC (AS17480): detours via Equinix Sydney (Sydney)
 PG -> NC (AS17480): detours via Equinix Sydney (Sydney)
     RIS observation count: 1665  [measurement 211802668]
     PNG DataCo (AS17828) -> a fresh New Caledonia ASN (AS17480) -- a fresh PG<->NC pair, a fourth independent confirmation of the AS18200(OPT NC)<->AS17480 adjacency (after MP, PF, CK). `AS17828 -> AS4826 (Vocus Connect) -> AS18200 -> AS17480`, fully contiguous, RIS-agreeing with the identical *exact* match (1,665). Crosses Equinix Sydney directly (`ixp_crossings` confirms it) -- the same exchange as the CK and PF entries.
-PW -> NC (AS17480): detours via BBIX Tokyo (Tokyo)
+PW -> NC (AS17480): detours via BBIX Tokyo, then Bundle-Ether42.273.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney) (Sydney)
+    AT LEAST 2 STOPS: Tokyo > Sydney (8 Dec 2026)
     RIS observation count: 1665  [measurement 212001808]
     Palau NCC (AS17893) -> a fresh New Caledonia ASN (AS17480) -- a fresh PW<->NC pair, a fifth independent confirmation of the AS18200(OPT NC)<->AS17480 adjacency (after MP, PF, CK, PG), and the first of the five to cross **BBIX Tokyo** rather than Equinix Sydney. Only one probe responded (Palau's usual low-participant-count pattern), and it went dark after the target's own edge address -- but `202.171.64.251` resolves directly to AS17480 by RIS BGP lookup (PTR `canl.nc`), and the immediately preceding hop `202.87.128.134` resolves directly to AS18200, so the adjacency is fully contiguous despite the destination IP itself never answering. `AS17893 -> AS38195 (BBIX Tokyo) -> AS18200 -> AS17480`, RIS-agreeing with the identical *exact* match (1,665). The BBIX Tokyo crossing (`ixp_crossings` confirms it, ix_id 126) is a real IXP-LAN address match, not a carrier-facility guess -- unlike the Cogent/Tata Tokyo mislabeling caught earlier this session, this hub is solid.
 TV -> NC (AS17480): detours via Equinix Sydney (Sydney)

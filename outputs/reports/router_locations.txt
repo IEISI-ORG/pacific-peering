@@ -1,5 +1,5 @@
-Router locations by ping, to 2026-12-05
-139 routers, 161 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+Router locations by ping, to 2026-12-08
+141 routers, 163 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
 confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
@@ -113,10 +113,10 @@ confirmed (85)
       now on 7 detours: #30, #34, #35, #36, #37, #38, #40; earlier runs only: #32, #41
   Portland               174.127.151.44   AS11404 Astound (fka. Wave Broadband)  be3.cr4-pdx.bb.as11404.net
       1.16 Portland/AS212317, 1.36 Portland/AS212317, 1.57 Portland/AS26038 ms  [2026-12-03, 248206166]
-      now on 4 detours: #30, #34, #35, #37; earlier runs only: #36, #38, #40, #41
+      now on 5 detours: #30, #34, #35, #37, #38; earlier runs only: #36, #40, #41
   Portland               174.127.151.65   AS11404 Astound (fka. Wave Broadband)  be1.core2.pdx-pittock.or.bb.as11404.net
       1.2 Portland/AS212317, 1.36 Portland/AS212317, 1.56 Portland/AS26038 ms  [2026-12-03, 248206067]
-      now on 4 detours: #30, #34, #35, #37; earlier runs only: #36, #38, #40, #41
+      now on 5 detours: #30, #34, #35, #37, #38; earlier runs only: #36, #40, #41
   Portland               192.175.30.31    AS11404 Astound (fka. Wave Broadband)  be14.core1.pdx-pittock.or.bb.as11404.net
       1.17 Portland/AS212317, 1.24 Portland/AS212317, 1.28 Portland/AS26038 ms  [2026-12-03, 248206047]
       now on 7 detours: #30, #34, #35, #36, #37, #38, #40; earlier runs only: #41
@@ -265,7 +265,7 @@ confirmed (85)
 likely (14)
   Guam                   64.71.131.185    AS6939 Hurricane Electric LLC  10ge0-5.core1.gum1.he.net
       1.26 Guam/AS152735, 117.57 Los Angeles/AS16552, 117.75 Los Angeles/AS21699 ms  [2026-12-05, 248924923]
-      now on 13 detours: #27, #34, #50, #51, #59, #77, #122, #134, #310, #312, #320, #321, #322; earlier runs only: #43, #92
+      now on 14 detours: #27, #34, #43, #50, #51, #59, #77, #122, #134, #310, #312, #320, #321, #322; earlier runs only: #92
   Honiara                210.176.152.242  AS4637 Telstra International Limited  unknown.telstraglobal.net
       0.4 Honiara/AS132468 ms  [2026-12-03, 2PIbKycxiZuTu5Eme00021cJl]
       now on 7 detours: #132, #133, #138, #139, #151, #342, #345; earlier runs only: #137
@@ -275,7 +275,7 @@ likely (14)
       now on 2 detours: #27, #320
   Sydney                 202.4.32.9       AS17993 Vodafone Samoa Limited  (no name)
       1.22 Sydney/AS4826, 92.53 Singapore/AS3491, 93.32 Sydney/AS63956 ms  [2026-12-03, 247744978]
-      now on 15 detours: #56, #57, #58, #59, #60, #61, #62, #63, #163, #235, #302, #304, #330, #334, #344; earlier runs only: #65, #66, #67, #237
+      now on 14 detours: #56, #57, #58, #60, #61, #62, #63, #163, #235, #302, #304, #330, #334, #344; earlier runs only: #59, #65, #66, #67, #237
   Sydney                 202.84.141.146   AS4637 Telstra International Limited  Bundle-Ether10157.sydp-core03.sydney.telstraglobal.net
       1.98 Sydney/AS20473, 12.47 Melbourne/AS1221, 31.02 Auckland/AS38064 ms  [2026-12-03, 247802411]
       now on 6 detours: #57, #105, #158, #163, #342, #345; earlier runs only: #27, #90, #133, #156, #175
@@ -318,7 +318,10 @@ bound (3)
       11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
       now on 3 detours: #75, #170, #300
 
-unplaced (28)
+unplaced (29)
+  -                      184.104.194.234  AS6939 Hurricane Electric LLC  100ge0-0-0-4.core3.syd1.he.net
+      14.98 Sydney/AS63956, 31.92 Sydney/AS4826, 35.04 Auckland/AS38064 ms  [2026-12-08, 250429084]
+      now on 36 detours: #42, #44, #45, #49, #50, #51, #52, #56, #60, #61, #64, #85, #88, #92, #94, #95, #104, #106, #116, #130, #136, #137, #142, #148, #149, #150, #152, #154, #157, #162, #164, #310, #312, #321, #322, #329; earlier runs only: #43, #59, #67, #134
   -                      202.158.204.193  AS7575 Australian Academic and Research Network (AARNet)  gigabitethernet0.bb1.a.suv.aarnet.net.au
       36.26 Sydney/AS20473, 36.27 Sydney/AS4826, 36.33 Sydney/AS63956 ms  [2026-12-05, 248924922]
       now on 21 detours: #31, #74, #89, #100, #109, #119, #131, #235, #237, #240, #241, #242, #243, #244, #246, #247, #248, #250, #251, #252, #303
@@ -339,7 +342,7 @@ unplaced (28)
       now on 10 detours: #105, #106, #107, #158, #240, #241, #247, #312, #338, #339
   -                      216.243.25.207   AS11404 Astound (fka. Wave Broadband)  (no name)
       91.65 Portland/AS212317, 91.74 Portland/AS212317, 91.84 Portland/AS26038 ms  [2026-12-03, 248206268]
-      now on 5 detours: #30, #35, #36, #37, #40; earlier runs only: #31, #32, #34, #38, #41
+      now on 6 detours: #30, #35, #36, #37, #38, #40; earlier runs only: #31, #32, #34, #41
       note: almost certainly the American Samoa end of Wave's link from Portland: AS9751's hosts answer within 1 ms of it in 248204957 and 248205024, about 91 ms after Wave's last Portland router
   -                      38.142.108.162   AS174 Cogent Communications  (no name)
       92.15 Portland/AS212317, 92.16 Portland/AS26038, 122.18 San Francisco Bay Area/AS2497 ms  [2026-12-03, 247985026, 247988206]
@@ -407,7 +410,7 @@ unplaced (28)
       61.28 San Francisco Bay Area/AS55002, 61.38 San Francisco Bay Area/AS13925, 61.5 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247815212]
       on no current detour
 
-silent (9)
+silent (10)
   -                      14.1.90.1        AS14593 SpaceX Starlink  customer.mnlaphl1.isp.starlink.com
       no reply ms  [2026-12-05, 248924966]
       now on 4 detours: #153, #156, #170, #175; earlier runs only: #32, #57, #65, #75, #101, #120, #163, #297, #300
@@ -420,6 +423,9 @@ silent (9)
   -                      103.200.13.199   AS38195 Superloop  HundredGigE0-0-1-2.273.bdr01-ipt-3821higa-hnd.jp.as38195.net
       no reply ms  [2026-12-05, 248924950]
       now on 4 detours: #78, #172, #264, #266
+  -                      103.200.13.198   AS38195 Superloop  Bundle-Ether42.273.bdr03-ipt-4edenpar-syd.au.as38195.net
+      no reply ms  [2026-12-08, 250429081]
+      now on 2 detours: #47, #143; earlier runs only: #43
   -                      81.52.186.132    AS5511 Orange S.A.  (no name)
       no reply ms  [2026-12-03, 248219350]
       now on 3 detours: #118, #124, #125

@@ -4506,3 +4506,29 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **Next CK probe:** Andre plans to put the returned PacNOG probe on Mangaia or a Northern Group island (no fibre,
   so satellite). It would be mixed with the cable-fed probes under AS10131, so trace from it first and put the
   choice (exclude or report separately) to the owner. Tracked in `TODO.md`.
+
+## #38 -> Portland, #43 and #47 -> Sydney (owner, 2026-12-09: "rehearse #38, #43 and #47 relabels", then "apply all three relabels and fire the Sydney pings")
+
+- **Why they escalated:** the nightly check flagged #38 (12-07, 249646603), #43 (12-07, 249642930) and #47 (11-25 and 12-08) as "detour hub
+  differs". All three labels date from 2026-09-16 and name the first exchange crossed (Equinix San Jose, BBIX Tokyo), before the last-city rule.
+- **Cached runs (`temp/hubs_38_43_47_2026-12-09/dump.txt`):** #38 6/6 Portland (Wave `cr4-pdx`, probes 50365 and 1087). #47 6/6 Sydney (probe
+  7455: BBIX Tokyo 48 ms, Superloop `bdr03-ipt-4edenpar-syd` 149 ms, OPT-NC, CAN'L). #43 (probes 60689, 62689, 65653) always ends in Sydney: in
+  September via BBIX Tokyo then Superloop, since October via HE Guam, Honolulu, Los Angeles, San Jose, `core3.syd1` and Equinix Sydney (OPT-NC's
+  port). `find_router_hub` reads #43's later runs as San Jose only because the Sydney hop answers from two addresses.
+- **Retests (gap limit 30):** #38 4/4 reach the target via Vocus Sydney, Vocus and Equinix San Jose, Wave Great Oaks, Wave Portland, then
+  216.243.25.207 (American Samoa end) about 91 ms later. #47 to 103.23.55.1 reaches it via Superloop Sydney. #43 to 103.23.55.1 goes dark for 9
+  hops after HE Los Angeles; its trace to the nightly target shows Equinix Sydney at 267 ms.
+- **Rehearsal (two scratchpad tree copies):** new labels: #38 3/3, #43 2/3, #47 2/3 corroborate; control (filed labels): all escalate except
+  #47's 250420030, which corroborates Tokyo. Applied live: 250419992, 250419998, 250420017, 250420044 all corroborate, no escalations.
+- **Two traps, both on 103.23.55.1:** it is on the CAN'L IX LAN, so traces to it raise "local IXP crossing with implausibly high latency" and
+  #43's reads Los Angeles after the silent hops. #47's reads BBIX Tokyo because OPT-NC is hidden, the step Superloop -> CAN'L rests on a prefix
+  override that RIS hasn't seen (`override_step_unconfirmed`), and Rule 1 then skips the router refinement but keeps the exchange vote. Not
+  filed, and no pin: the nightly 103.23.52.1 never answers, but its traces reach CAN'L's router 202.171.64.251 and classify cleanly. The Rule 1
+  behaviour is a TODO item for the owner.
+- **Report effect:** Sydney 123 -> 125 detours, Tokyo 22 -> 20, Portland 15 -> 16, San Jose 5 -> 4; NC drops out of Tokyo's dependent
+  economies; BBIX Tokyo 8 -> 6 detours, Equinix Sydney 36 -> 37.
+- **Sydney hub pings:** 103.200.13.198 (Superloop) and 184.104.194.234 (HE `core3.syd1`) had no ping on record; pinged from 27 data-centre
+  probes in 9 cities (250429081, 250429084) and filed in `router_locations`. Superloop is **silent** (0 of 26 reporting probes got a
+  reply), so it can't be placed by ping. HE is **unplaced**: fastest from Sydney (14.98 ms, AS63956; 31.92 ms AS4826), then Auckland
+  35-38 ms. That is Sydney with HE's usual slow control-plane replies, like `be31-116.core3.syd1` (65.19.142.245, 14.6 ms). Neither
+  contradicts the relabels; both rest on the traces (+100 ms after BBIX Tokyo for #47, Equinix Sydney for #43).

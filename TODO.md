@@ -198,8 +198,17 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   put to the owner 2026-12-08; awaiting a decision.
 - [x] **First weekly router location run (2026-12-06):** ran with `--fire`,
   15 pings, 139 routers in `outputs/reports/router_locations.txt`, 85 confirmed.
-- [ ] **Nine detours whose last stop differs from the hub label** (owner
-  decision): #43, #55, #68, #133, #193, #264, #266, #315, #318.
+- [ ] **Eight detours whose last stop differs from the hub label** (owner
+  decision): #55, #68, #133, #193, #264, #266, #315, #318. #43 was relabelled
+  Tokyo -> Sydney on 2026-12-09, with #38 (San Jose -> Portland) and #47
+  (Tokyo -> Sydney).
+- [ ] **Rule 1 votes for the first exchange when the step into the target is an
+  unconfirmed override** (found 2026-12-09, #47 retest 250420030). With
+  `override_step_unconfirmed` set, `auto_classify` skips the router refinement
+  after an IXP crossing but still counts the crossing, so a trace with a named
+  Sydney router after BBIX Tokyo votes Tokyo. Owner decision: skip the vote, or
+  refine anyway (where the hub is doesn't depend on the adjacency being
+  confirmed). Rare: it needs a target that answers past a hidden hop.
 - [ ] **AS136996: verify when the issue arrives** (owner, 2026-12-03: confirmed
   not a Vanuatu-based network; someone will raise an issue to verify it). No
   issue open as of 2026-12-03. When it appears on

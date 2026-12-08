@@ -891,6 +891,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #47 is filed via Tokyo; this run left the region via Sydney (BBIX Tokyo, then Bundle-Ether42.273.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-11-25T15:04:43.082178+00:00
+- resolved: 2026-12-09 -- relabelled Tokyo -> Sydney (owner: "apply all three relabels"). All six runs from probe 7455 cross BBIX Tokyo (48 ms), then Superloop bdr03 Sydney (149 ms); retest 250420044 corroborates.
 
 
 ## AS45924 (PG) -- possible offshore-hosted address space
@@ -1035,16 +1036,19 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #43 is filed via Tokyo; this run left the region via Sydney (Equinix Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-07T15:13:29.711458+00:00
+- resolved: 2026-12-09 -- relabelled Tokyo -> Sydney (owner: "apply all three relabels"). Every run since September ends in Sydney (Superloop, then HE core3.syd1 and Equinix Sydney); "BBIX Tokyo" was the first exchange crossed, from before the last-city rule. Retest 250420017 corroborates. 250420011 (to 103.23.55.1, on the CAN'L IX LAN) reads Los Angeles after 9 silent hops: an artefact, not filed.
 
 ## AS17828 (PG) -> AS9751 (AS)
 - measurement: 249646603
 - reason: detour hub differs from the filed finding
 - detail: finding #38 is filed via San Jose; this run left the region via Portland (Equinix San Jose, then be1.cr4-pdx.bb.as11404.net (router in Portland)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-07T15:20:35.860993+00:00
+- resolved: 2026-12-09 -- relabelled San Jose -> Portland (owner: "apply all three relabels"). All six cached runs and retests 250419992 (38.111.133.1) and 250419998 (103.117.168.1) from probes 50365 and 1087 cross Equinix San Jose, then Wave Portland, and reach AS9751 about 91 ms later; all four retest traces corroborate.
 
 ## AS17893 (PW) -> AS17480 (NC)
 - measurement: 250248291
 - reason: detour hub differs from the filed finding
 - detail: finding #47 is filed via Tokyo; this run left the region via Sydney (BBIX Tokyo, then Bundle-Ether42.273.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-08T15:07:04.590846+00:00
+- resolved: 2026-12-09 -- relabelled Tokyo -> Sydney (owner: "apply all three relabels"), as in the 2026-11-25 entry for the same corridor. 250420030 (to 103.23.55.1, CAN'L IX LAN) reads BBIX Tokyo only because its step into AS17480 is an unconfirmed prefix override, which skips the router refinement; not filed.
 
