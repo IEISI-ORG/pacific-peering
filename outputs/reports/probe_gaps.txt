@@ -18,12 +18,7 @@ ZERO CONNECTED PROBES (4/20) -- cannot source or target a traceroute here at all
       Probes: 6 listed, 0 actually useful
         Not useful yet -- fix the data or get it back online: 14446 (Abandoned), 14448 (Never Connected), 21019 (Abandoned), 21159 (Abandoned), 23008 (Abandoned), 23105 (Abandoned)
 
-FRAGILE -- exactly 1 connected probe (9/20) -- a single point of failure, and there's no second probe to cross-check it against. ASNs listed are candidates for a second, independent probe:
-  CK  Cook Islands [used in a confirmed/candidate finding]
-      ASNs: 10131, 152093
-      Probes: 7 listed, 1 actually useful
-        Useful (Connected): 22761
-        Not useful yet -- fix the data or get it back online: 3616 (Abandoned), 21042 (Abandoned), 21054 (Abandoned), 21091 (Written Off), 21158 (Abandoned), 52425 (Never Connected)
+FRAGILE -- exactly 1 connected probe (8/20) -- a single point of failure, and there's no second probe to cross-check it against. ASNs listed are candidates for a second, independent probe:
   FJ  Fiji [used in a confirmed/candidate finding]
       ASNs: 4638, 9241, 24390, 37976, 38442, 45349, 45355, 132248, 133625, 134208, 135647, 136415, 136921, 137890, 140046, 141470, 141695, 142245, 149429, 153509, 154229
       Probes: 19 listed, 1 actually useful
@@ -65,7 +60,11 @@ FRAGILE -- exactly 1 connected probe (9/20) -- a single point of failure, and th
         Not useful yet -- fix the data or get it back online: 1069 (Abandoned), 3322 (Abandoned), 3324 (Abandoned), 14447 (Abandoned), 64531 (Abandoned), 65709 (Abandoned), 1008536 (Disconnected)
       Local IXP: VIX.VU (Port Vila) -- members: AS132228, AS132797
 
-ADEQUATE -- 2+ connected probes (7/20):
+ADEQUATE -- 2+ connected probes (8/20):
+  CK  Cook Islands (2 connected)
+      Probes: 8 listed, 2 actually useful
+        Useful (Connected): 7862, 22761
+        Not useful yet -- fix the data or get it back online: 3616 (Abandoned), 21042 (Abandoned), 21054 (Abandoned), 21091 (Written Off), 21158 (Abandoned), 52425 (Never Connected)
   FM  Micronesia, Federated States of (4 connected)
       Probes: 9 listed, 4 actually useful
         Useful (Connected): 7448, 50897, 52465, 62046
@@ -136,7 +135,7 @@ PATHWAY COVERAGE (20 economies) -- same table as the main report's Pathway Cover
   MP  Northern Mariana Islands (Micronesia) -- 2 ASN(s), 6 listed / 3 active probe(s) on a tracked ASN, 2 untested pathway(s)
   PW  Palau (Micronesia) -- 3 ASN(s), 3 listed / 1 active probe(s) on a tracked ASN, 2 untested pathway(s)
   TO  Tonga (Polynesia) -- 5 ASN(s), 3 listed / 1 active probe(s) on a tracked ASN, 2 untested pathway(s)
-  CK  Cook Islands (Polynesia) -- 2 ASN(s), 6 listed / 1 active probe(s) on a tracked ASN, 1 untested pathway(s)
+  CK  Cook Islands (Polynesia) -- 2 ASN(s), 7 listed / 1 active probe(s) on a tracked ASN, 1 untested pathway(s)
   FJ  Fiji (Melanesia) -- 21 ASN(s), 20 listed / 2 active probe(s) on a tracked ASN, 1 untested pathway(s)
   PF  French Polynesia (Polynesia) -- 6 ASN(s), 9 listed / 6 active probe(s) on a tracked ASN, 1 untested pathway(s)
   PG  Papua New Guinea (Melanesia) -- 40 ASN(s), 10 listed / 2 active probe(s) on a tracked ASN, 1 untested pathway(s)

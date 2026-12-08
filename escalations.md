@@ -1042,3 +1042,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #38 is filed via San Jose; this run left the region via Portland (Equinix San Jose, then be1.cr4-pdx.bb.as11404.net (router in Portland)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-07T15:20:35.860993+00:00
 
+## AS17893 (PW) -> AS17480 (NC)
+- measurement: 250248291
+- reason: detour hub differs from the filed finding
+- detail: finding #47 is filed via Tokyo; this run left the region via Sydney (BBIX Tokyo, then Bundle-Ether42.273.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-08T15:07:04.590846+00:00
+

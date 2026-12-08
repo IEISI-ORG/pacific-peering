@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T15:00:54.699183+00:00",
+ "at": "2026-12-08T15:00:46.313985+00:00",
  "pending_trace": [
   32810,
   64237
@@ -7,7 +7,7 @@
  "probes": {
   "1001562": {
    "asn_v4": 9471,
-   "asn_v6": null,
+   "asn_v6": 9471,
    "cc": "PF",
    "status": "Connected"
   },
@@ -273,6 +273,12 @@
    "asn_v4": 141682,
    "asn_v6": 141682,
    "cc": "GU",
+   "status": "Connected"
+  },
+  "7862": {
+   "asn_v4": 10131,
+   "asn_v6": null,
+   "cc": "CK",
    "status": "Connected"
   }
  }
