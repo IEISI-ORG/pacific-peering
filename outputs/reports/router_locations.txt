@@ -1,11 +1,11 @@
 Router locations by ping, to 2026-12-08
-141 routers, 163 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+141 routers, 164 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
 confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
 Detours: 'now' = the detour's latest supporting run crosses the router.
 
-confirmed (85)
+confirmed (86)
   Ashburn                216.66.41.150    AS6939 Hurricane Electric LLC  (no name)
       0.57 Ashburn/AS16552, 0.63 Ashburn/AS917, 0.7 Ashburn/AS36236 ms  [2026-12-04, 248286640]
       now on 2 detours: #122, #128
@@ -186,6 +186,10 @@ confirmed (85)
   Singapore              113.197.15.234   AS7575 Australian Academic and Research Network (AARNet)  ae1.bdr1.sing.sin.aarnet.net.au
       1.13 Singapore/AS132337, 1.28 Singapore/AS16552, 1.36 Singapore/AS14907 ms  [2026-12-04, 248286686]
       on no current detour
+  Sydney                 184.104.194.234  AS6939 Hurricane Electric LLC  100ge0-0-0-4.core3.syd1.he.net
+      0.94 Sydney/AS153346, 1.8 Sydney/AS16552, 12.51 Melbourne/AS16509 ms  [2026-12-08, 250438801]
+      now on 36 detours: #42, #44, #45, #49, #50, #51, #52, #56, #60, #61, #64, #85, #88, #92, #94, #95, #104, #106, #116, #130, #136, #137, #142, #148, #149, #150, #152, #154, #157, #162, #164, #310, #312, #321, #322, #329; earlier runs only: #43, #59, #67, #134
+      note: One-off run from Sydney, Melbourne and Brisbane probes (owner, 2026-12-09), after 250429084's usual groups left it unplaced: two Sydney networks answered in 0.94 ms (AS153346) and 1.80 ms (AS16552); Melbourne 12.5 ms, Brisbane 16.6 ms. Telstra AS1221 probes took 330-352 ms from all three cities.
   Sydney                 202.137.111.77   AS4826 Vocus Connect International Backbone  202-137-111-77.ip.vocus.network
       0.56 Sydney/AS4826, 0.58 Sydney/AS20473, 1.5 Sydney/AS63956 ms  [2026-12-05, 248924924]
       now on 11 detours: #29, #38, #46, #71, #81, #96, #113, #126, #138, #193, #302; earlier runs only: #297
@@ -318,10 +322,7 @@ bound (3)
       11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
       now on 3 detours: #75, #170, #300
 
-unplaced (29)
-  -                      184.104.194.234  AS6939 Hurricane Electric LLC  100ge0-0-0-4.core3.syd1.he.net
-      14.98 Sydney/AS63956, 31.92 Sydney/AS4826, 35.04 Auckland/AS38064 ms  [2026-12-08, 250429084]
-      now on 36 detours: #42, #44, #45, #49, #50, #51, #52, #56, #60, #61, #64, #85, #88, #92, #94, #95, #104, #106, #116, #130, #136, #137, #142, #148, #149, #150, #152, #154, #157, #162, #164, #310, #312, #321, #322, #329; earlier runs only: #43, #59, #67, #134
+unplaced (28)
   -                      202.158.204.193  AS7575 Australian Academic and Research Network (AARNet)  gigabitethernet0.bb1.a.suv.aarnet.net.au
       36.26 Sydney/AS20473, 36.27 Sydney/AS4826, 36.33 Sydney/AS63956 ms  [2026-12-05, 248924922]
       now on 21 detours: #31, #74, #89, #100, #109, #119, #131, #235, #237, #240, #241, #242, #243, #244, #246, #247, #248, #250, #251, #252, #303

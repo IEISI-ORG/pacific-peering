@@ -4580,3 +4580,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **Probe-host ask:** draft to Jose Santiago (Guam Exchange) in the Globalping thread (tcsweetser), asking for a Teleguam network
   contact to host a software probe and whether the picture matches theirs. SENT by the owner 2026-12-09 00:19Z, with the
   line on how the software probe runs removed.
+
+## HE core3.syd1 filed as confirmed Sydney (owner, 2026-12-09: "HE core3.syd1 (184.104.194.234) is confirmed as Sydney, so record that")
+
+- Ping 250438801 (fired 12-08 at the owner's request, 24 probes, 8 each in Sydney/Melbourne/Brisbane, 23 reported) run through
+  `router_locations.location_from_results` with that run's own city groups: verdict `confirmed`, Sydney. Filed with a note
+  (`temp/hubs_38_43_47_2026-12-09/file_he_syd1.py`); the 12-08 `unplaced` row (250429084) stays as history. Telstra AS1221 probes
+  answered in 330-352 ms from all three cities, a long Telstra-to-HE return path, not distance. Router now on 36 current detours.
+  Detour stop counts unchanged.
