@@ -4588,3 +4588,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   (`temp/hubs_38_43_47_2026-12-09/file_he_syd1.py`); the 12-08 `unplaced` row (250429084) stays as history. Telstra AS1221 probes
   answered in 330-352 ms from all three cities, a long Telstra-to-HE return path, not distance. Router now on 36 current detours.
   Detour stop counts unchanged.
+
+## Samoa anchor ask to CSL (2026-12-09)
+
+- No probe follow-up with CSL since the owner's 10-22 nudge to Fuga (no reply). Dave Main's 12-08 note to Fuga and Remy (Cc owner) asked only about routing changes after the 12-03 "Pohnpei to Apia" PacNOG post.
+- Samoa and American Samoa have no connected Atlas probe (`probe_gaps.txt`: WS 10 ASNs, 6 probes ever listed; AS 2 ASNs, 2 listed). CSL's own v3 probe 23008 ran 2015-07-23 to 2020-02-06. Detours into CSL (#240 TO, #312 NR, #338 MH) all go via Sydney; nothing measures traffic leaving Samoa. AS38227 announces no IPv6.
+- Owner: "convince Dave to put up an Anchor", Cc Lia (RIPE NCC, back since late Nov), note that AS and WS need more probes on more networks, and list the lapsed probes so someone can find and reconnect them. Reply-all SENT 2026-12-09 ~01:33Z (tcsweetser): VM anchor first (IPv4-only is fine, as for CK anchor 4936), software probe as fallback, table of 7 lapsed probes (WS 23008, 21019, 23105, 14446, 14448, 21159; AS 22834; written-off v1 272 left out). No bounce at the time of sending.
+- Draft lesson: with the signature on, mailmcp's HTML part collapses space-aligned columns; the table went in as an HTML `<table>` with the aligned text in the plain part.
+- Next: watch for replies from CSL or Lia; if a lapsed probe or a new WS/AS probe or anchor appears, trace from it first and check the Sunday refresh adds the corridors. Tracked in TODO.md.
