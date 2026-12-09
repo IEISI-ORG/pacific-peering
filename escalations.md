@@ -1052,3 +1052,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-08T15:07:04.590846+00:00
 - resolved: 2026-12-09 -- relabelled Tokyo -> Sydney (owner: "apply all three relabels"), as in the 2026-11-25 entry for the same corridor. 250420030 (to 103.23.55.1, CAN'L IX LAN) reads BBIX Tokyo only because its step into AS17480 is an unconfirmed prefix override, which skips the router refinement; not filed.
 
+## AS45345 (NC) -> AS154100 (KI)
+- measurement: 250843107
+- reason: detour hub differs from the filed finding
+- detail: finding #266 is filed via Sydney; this run left the region via Tokyo (if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-09T15:19:52.663398+00:00
+
