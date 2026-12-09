@@ -4553,3 +4553,29 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   Exchange's probes.
 - **Open root cause:** the 10-05 resolution queued "take the vantage ASN from each trace's first public hop". #309 was filed on 10-29 under
   AS17456 although its first public hop was AS9246, so a dual-homed probe can still file a finding under the wrong source.
+
+## Probe 23039 findings check; Guam Exchange -> Teleguam reverse trace; probe-host ask (owner, 2026-12-09: "do both, and check the other 23039 findings")
+
+- **Scan** (read-only, `temp/309_retest_2026-12-09/scan_23039.py`): every corroboration and retest run that included probe 23039,
+  with its first public hop. 46 relevant runs; the 8 not cached locally were fetched from Atlas and none included 23039.
+  - Source attribution correct: #229, #256, #258 (all on the PDS uplink); #272 (Teleguam -> OneQode, filed from a Teleguam-uplink run,
+    its note already says "on AS9246"); #325 (labels match both uplinks).
+  - **#260 (PDS -> Guam Exchange, candidate peering)**: no valid retest. Attempts 90 and 354 (`confirmed_detour`) are #309's
+    Teleguam-uplink runs 229248161/236240492; attempt 928 (249643057, 12-07, `confirmed_local_transit`) ran from 329/62689/64953, none
+    on PDS. PDS-uplink runs 243245785 and 250440828 show PDS -> Guam Exchange in 3 hops. Owner to decide.
+  - **Vantage labels only** (chains right): 230525812 on #231 labelled AS17456 but left via Teleguam; 244754533 (#229) and 245285361
+    (#231) labelled AS9246 but left via PDS.
+  - **Unfiled:** 231073205 (corroborating #272) from 23039 on PDS: 199.127.237.13 -> 103.212.24.x (PDS) -> AS3605 202.128.10.206
+    (1.3 ms) -> 202.128.5.120 (30 ms) -> 198.81.233.102 -> 210.173.177.17 (124 ms) -> OneQode 103.151.64.31 (156 ms). PDS -> OneQode
+    (17456 -> 140627) is not in tested_pairs.
+- **Root cause of the wrong-vantage retests:** `auto_classify._fire_measurement` sources by `country=` when the source ASN has no
+  connected probe, and the result is logged against the finding (#309's 249639756 and #260's 249643057, both 12-07, while 23039 was
+  offline). Proposal for the owner: retests log `no_source_probe` instead. Not changed.
+- **Reverse trace 250460852** (report only, not filed): Guam Exchange probes 7385/60703/1012513 -> Teleguam DSL edge 114.142.217.209.
+  Path: Guam Exchange -> 202.88.72.118 (PTI AS7131, 0.3 ms) -> 202.151.89.46 (Teleguam, 29-39 ms, reply TTL 54-56) ->
+  114.142.196.24 `et31-1.tum-ar3-p01` / .28 / .81 / .83 (29-39 ms, reply TTL 243-247) -> dark to the target. Out 3-4 hops, back ~9-12:
+  the slow leg is most likely Teleguam's return path via Tokyo. Inconclusive for the target itself (dark before it).
+- **PeeringDB (12-09):** Teleguam AS9246 at MARIIX, SIX Seattle, Any2West, BBIX Tokyo (100G); Guam Exchange AS152735 at Guam IX only;
+  PDS at Guam IX, MARIIX, DRF IX. Teleguam and Guam Exchange share no exchange in Guam.
+- **Probe-host ask:** draft to Jose Santiago (Guam Exchange) in the Globalping thread (tcsweetser), asking for a Teleguam network
+  contact to host a software probe and whether the picture matches his. Not sent; owner to approve.

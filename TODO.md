@@ -203,6 +203,25 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   (114.142.196.155, 0.31 ms from JP in the offshore check) and handing off at
   BBIX Tokyo. Needs a Teleguam-hosted probe, or the owner's choice of the
   reverse direction from Guam Exchange's probes.
+  2026-12-09: reverse run 250460852 (report only) leaves Guam Exchange via PTI
+  in Guam, jumps to ~29 ms at the first Teleguam router, returns over ~12 hops
+  vs 3-4 out, then goes dark before the target. Probe-host ask drafted to Jose
+  Santiago (Guam Exchange), threaded in the Globalping thread, awaiting owner's send.
+- [ ] **#260 (PDS -> Guam Exchange, candidate) has no valid retest.** Its
+  10-29 and 11-11 `confirmed_detour` attempts are #309's Teleguam-uplink runs;
+  12-07 (249643057) ran from probes 329/62689/64953, not on PDS. Two valid PDS
+  runs (243245785, 250440828) show PDS -> Guam Exchange direct. Owner: drop the
+  three attempts and/or add those runs as corroborations.
+- [ ] **Retests fall back to `country=` sourcing** when the source ASN has no
+  connected probe (`auto_classify._fire_measurement`), and the outcome is logged
+  against the finding. Proposal: for reverification, log `no_source_probe` and
+  skip instead. Owner decision before any code change.
+- [ ] **IX route-server ping check for #229/#256/#260** (pending since 12-02):
+  23039 is back, so `pacific-peering-ix-rs-ping-check --findings 229,256,260
+  --fire` can run. Needs owner's OK (Atlas credits).
+- [ ] **PDS -> OneQode Guam via Tokyo, unfiled.** #272 (Teleguam -> OneQode) holds a
+  corroboration from 23039 on its PDS uplink (231073205): PDS -> AS3605 -> Tokyo ->
+  OneQode, 156 ms. Pair 17456 -> 140627 not in tested_pairs. Owner: file or test.
 - [x] **First weekly router location run (2026-12-06):** ran with `--fire`,
   15 pings, 139 routers in `outputs/reports/router_locations.txt`, 85 confirmed.
 - [ ] **Eight detours whose last stop differs from the hub label** (owner
