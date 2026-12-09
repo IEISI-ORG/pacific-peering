@@ -185,6 +185,17 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   HE), so keeping both in the CK source set is fine. CK is now ADEQUATE in
   `probe_gaps.txt` (2 connected). 22761 is healthy again: the flash-drive tag
   is gone.
+- [ ] **Samoa probe (CSL, AS38227): awaiting reply.** Samoa has no connected
+  Atlas probe, so only traffic into Samoa can be measured (detours #240, #312,
+  #338 into CSL all go via Sydney). CSL's own hardware probe 23008 ran
+  2015-07-23 to 2020-02-06 and has been Abandoned since. History: Dave Main (CSL
+  CEO) passed the 09-16 PacNOG probe ask to Fuga on 09-17; the owner's 10-22
+  nudge to Fuga got no reply; the 12-03 PacNOG post asked for a Samoa software
+  probe; Dave's 12-08 note to Fuga and Remy (Cc owner) asked only about routing
+  changes. 2026-12-09: reply-all to Dave's 12-08 note drafted (tcsweetser,
+  unsent until the owner sends it), asking CSL to run a software probe or
+  revive 23008. When a WS probe connects, trace from it first and check the
+  Sunday refresh adds WS source corridors.
 - [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
   plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
   with no fibre, so it will be satellite-fed. The nightly test treats every
