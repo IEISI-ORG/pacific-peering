@@ -193,9 +193,11 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   nudge to Fuga got no reply; the 12-03 PacNOG post asked for a Samoa software
   probe; Dave's 12-08 note to Fuga and Remy (Cc owner) asked only about routing
   changes. 2026-12-09: reply-all to Dave's 12-08 note drafted (tcsweetser,
-  unsent until the owner sends it), asking CSL to run a software probe or
-  revive 23008. When a WS probe connects, trace from it first and check the
-  Sunday refresh adds WS source corridors.
+  unsent until the owner sends it). Owner: "convince Dave to put up an
+  Anchor", so it asks CSL for a VM anchor first (IPv4-only is fine, as for
+  CK anchor 4936; AS38227 announces no IPv6), with a software probe as the
+  fallback. When a WS probe or anchor connects, trace from it first and check
+  the Sunday refresh adds WS source corridors.
 - [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
   plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
   with no fibre, so it will be satellite-fed. The nightly test treats every
