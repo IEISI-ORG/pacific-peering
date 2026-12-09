@@ -206,7 +206,8 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   2026-12-09: reverse run 250460852 (report only) leaves Guam Exchange via PTI
   in Guam, jumps to ~29 ms at the first Teleguam router, returns over ~12 hops
   vs 3-4 out, then goes dark before the target. Probe-host ask drafted to Jose
-  Santiago (Guam Exchange), threaded in the Globalping thread, awaiting owner's send.
+  Santiago (Guam Exchange), SENT by the owner 2026-12-09 00:19Z in the Globalping
+  thread (owner cut the software-probe how-to line). Watch for Jose's reply.
 - [ ] **#260 (PDS -> Guam Exchange, candidate) has no valid retest.** Its
   10-29 and 11-11 `confirmed_detour` attempts are #309's Teleguam-uplink runs;
   12-07 (249643057) ran from probes 329/62689/64953, not on PDS. Two valid PDS

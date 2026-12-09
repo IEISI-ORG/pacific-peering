@@ -4578,4 +4578,5 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **PeeringDB (12-09):** Teleguam AS9246 at MARIIX, SIX Seattle, Any2West, BBIX Tokyo (100G); Guam Exchange AS152735 at Guam IX only;
   PDS at Guam IX, MARIIX, DRF IX. Teleguam and Guam Exchange share no exchange in Guam.
 - **Probe-host ask:** draft to Jose Santiago (Guam Exchange) in the Globalping thread (tcsweetser), asking for a Teleguam network
-  contact to host a software probe and whether the picture matches his. Not sent; owner to approve.
+  contact to host a software probe and whether the picture matches theirs. SENT by the owner 2026-12-09 00:19Z, with the
+  line on how the software probe runs removed.
