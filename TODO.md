@@ -196,7 +196,11 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   unsent until the owner sends it). Owner: "convince Dave to put up an
   Anchor", so it asks CSL for a VM anchor first (IPv4-only is fine, as for
   CK anchor 4936; AS38227 announces no IPv6), with a software probe as the
-  fallback. Cc Lia Hestina (RIPE NCC) at the owner's request. When a WS probe or anchor connects, trace from it first and check
+  fallback. Cc Lia Hestina (RIPE NCC) at the owner's request. Owner: AS and
+  WS need more probes on more networks, so the draft also says so (WS: 10
+  tracked ASNs, 6 probes ever listed, 0 connected; AS: 2 ASNs, 2 listed, 0
+  connected, per `probe_gaps.txt` 2026-12-09) and asks for introductions
+  to other Samoan and American Samoan networks. When a WS probe or anchor connects, trace from it first and check
   the Sunday refresh adds WS source corridors.
 - [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
   plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
