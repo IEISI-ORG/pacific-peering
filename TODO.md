@@ -200,7 +200,11 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   WS need more probes on more networks, so the draft also says so (WS: 10
   tracked ASNs, 6 probes ever listed, 0 connected; AS: 2 ASNs, 2 listed, 0
   connected, per `probe_gaps.txt` 2026-12-09) and asks for introductions
-  to other Samoan and American Samoan networks. When a WS probe or anchor connects, trace from it first and check
+  to other Samoan and American Samoan networks. It also lists the 7 lapsed
+  probes that could come back (WS 23008, 21019, 23105, 14446, 14448, 21159;
+  AS 22834; 272 is a written-off v1, left out) in case someone finds and
+  reconnects one. If one reappears, the nightly probe watch should pick it
+  up; trace from it first. When a WS probe or anchor connects, trace from it first and check
   the Sunday refresh adds WS source corridors.
 - [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
   plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
