@@ -192,8 +192,9 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   CEO) passed the 09-16 PacNOG probe ask to Fuga on 09-17; the owner's 10-22
   nudge to Fuga got no reply; the 12-03 PacNOG post asked for a Samoa software
   probe; Dave's 12-08 note to Fuga and Remy (Cc owner) asked only about routing
-  changes. 2026-12-09: reply-all to Dave's 12-08 note drafted (tcsweetser,
-  unsent until the owner sends it). Owner: "convince Dave to put up an
+  changes. 2026-12-09: reply-all to Dave's 12-08 note SENT by the owner
+  (tcsweetser, message 1a25871bc19321ee, ~01:33Z). Watch for replies from
+  CSL or Lia and for bounces. Owner: "convince Dave to put up an
   Anchor", so it asks CSL for a VM anchor first (IPv4-only is fine, as for
   CK anchor 4936; AS38227 announces no IPv6), with a software probe as the
   fallback. Cc Lia Hestina (RIPE NCC) at the owner's request. Owner: AS and
