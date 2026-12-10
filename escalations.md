@@ -1058,3 +1058,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #266 is filed via Sydney; this run left the region via Tokyo (if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-09T15:19:52.663398+00:00
 
+
+## Probe 64237 (MH, AS24439) -- deferred regression trace
+- reason: probe watch (atlas/probe_watch.py)
+- detail: egress trace after an earlier metadata change: AS24439 (measurement 251420340)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-10T15:00:54.818590+00:00
+## AS7131 (GU) -> AS9751 (AS)
+- measurement: 251425358
+- reason: detour hub differs from the filed finding
+- detail: finding #34 is filed via Honolulu; this run left the region via Portland (be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-10T15:20:01.477504+00:00
+
