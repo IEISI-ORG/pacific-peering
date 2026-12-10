@@ -913,6 +913,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 14593 -> 24439; egress trace: not traced yet (not Connected, or no resolvable result) -- retried nightly until it resolves
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-11-27T15:00:38.099042+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). 64237 has been Connected on AS24439 since 2026-12-09 and its egress trace 251420340 leaves over the national network via Tata, not Starlink. No data or exclusion change.
 ## AS23917 (TV) -> AS140504 (NR)
 - measurement: 245285362
 - reason: detour hub differs from the filed finding
@@ -932,6 +933,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: unrecognized routing loop
 - detail: probe 60689: loop involving address 202.158.204.194, not in known_anomalies.py
 - flagged: 2026-11-29T15:13:16.995293+00:00
+- resolved: 2026-12-11 -- duplicate of the open AS7131 -> AS24390 loop entry for measurement 231753360 (owner: "yes, close the 11 and run the retests"). 245838728 shows the same cycle from probe 60689: 113.197.15.213 -> 202.158.204.194 at hops 10-11 and again at 14-15.
 
 
 ## Probe 23039 (GU, AS17456) -- metadata changed
@@ -951,6 +953,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 139759 -> 14593; egress trace: AS139759 (measurement 246951206)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-01T15:00:43.238262+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). Probe 62046 flips between AS139759 and Starlink (AS14593); the classifier already drops probes whose first hop is Starlink (auto_classify.NON_LOCAL_FIRST_HOP_ASNS), so no data or exclusion change.
 ## AS23917 (TV) -> AS9751 (AS)
 - measurement: 246952879
 - reason: detour hub differs from the filed finding
@@ -975,6 +978,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-02T15:13:28.593786+00:00
+- resolved: 2026-12-11 -- keep Los Angeles (owner: "yes, close the 11 and run the retests"). Expected on each rotation: Orange routers after the hub carry no city names, so the path reads as the earlier city (San Jose).
 
 ## AS9471 (PF) -> AS10131 (CK)
 - measurement: 248068523
@@ -1001,29 +1005,34 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 14593 -> 139759; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 248603579)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-04T15:00:56.574251+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). Probe 62046 flips between AS139759 and Starlink (AS14593); the classifier already drops probes whose first hop is Starlink (auto_classify.NON_LOCAL_FIRST_HOP_ASNS), so no data or exclusion change.
 
 ## Probe 1087 (PG, AS17828) -- deferred regression trace
 - reason: probe watch (atlas/probe_watch.py)
 - detail: egress trace after an earlier metadata change: AS17828 (measurement 248603579)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-04T15:00:56.574251+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). Egress trace 248603579 leaves via the probe's own network, AS17828. No data or exclusion change.
 ## AS45345 (NC) -> AS4638 (FJ)
 - measurement: 249156442
 - reason: local IXP crossing with implausibly high latency
 - detail: probe 1008625: hop 8 crosses Fiji-IXP (in-fishbowl) at 38.749ms, 22.6ms more than the hop before it (minimum over it and later hops), above the 13.9ms allowed (10.0ms local fibre + 3.9ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
 - flagged: 2026-12-06T15:13:31.698188+00:00
+- resolved: 2026-12-11 -- duplicate of the open AS45345 -> AS4638 entry for measurement 228735988, as the 2026-11-24 note there directs (owner: "yes, close the 11 and run the retests"). Same cause: local forward path, return via Sydney.
 
 ## AS45345 (NC) -> AS4638 (FJ)
 - measurement: 249156442
 - reason: local IXP crossing with implausibly high latency
 - detail: probe 63050: hop 8 crosses Fiji-IXP (in-fishbowl) at 39.529ms, 22.7ms more than the hop before it (minimum over it and later hops), above the 13.4ms allowed (10.0ms local fibre + 3.4ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
 - flagged: 2026-12-06T15:13:31.698188+00:00
+- resolved: 2026-12-11 -- duplicate of the open AS45345 -> AS4638 entry for measurement 228735988, as the 2026-11-24 note there directs (owner: "yes, close the 11 and run the retests"). Same cause: local forward path, return via Sydney.
 
 ## AS45345 (NC) -> AS4638 (FJ)
 - measurement: 249156442
 - reason: local IXP crossing with implausibly high latency
 - detail: probe 7018: hop 8 crosses Fiji-IXP (in-fishbowl) at 38.968ms, 22.6ms more than the hop before it (minimum over it and later hops), above the 14.0ms allowed (10.0ms local fibre + 4.0ms cable leg in + 0.0ms to a confirmed remote port) -- either this hop isn't genuinely local despite the registry, or there's an unexpected detour/backhaul before reaching it; needs a human look, not a guess
 - flagged: 2026-12-06T15:13:31.698188+00:00
+- resolved: 2026-12-11 -- duplicate of the open AS45345 -> AS4638 entry for measurement 228735988, as the 2026-11-24 note there directs (owner: "yes, close the 11 and run the retests"). Same cause: local forward path, return via Sydney.
 
 
 ## Probe 62046 (FM, AS14593) -- metadata changed
@@ -1031,6 +1040,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 139759 -> 14593; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 249639340)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-07T15:00:54.699183+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). Probe 62046 flips between AS139759 and Starlink (AS14593); the classifier already drops probes whose first hop is Starlink (auto_classify.NON_LOCAL_FIRST_HOP_ASNS), so no data or exclusion change.
 ## AS7131 (MP) -> AS17480 (NC)
 - measurement: 249642930
 - reason: detour hub differs from the filed finding
@@ -1064,6 +1074,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: egress trace after an earlier metadata change: AS24439 (measurement 251420340)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-10T15:00:54.818590+00:00
+- resolved: 2026-12-11 -- reviewed (owner: "yes, close the 11 and run the retests"). 64237 has been Connected on AS24439 since 2026-12-09 and its egress trace 251420340 leaves over the national network via Tata, not Starlink. No data or exclusion change.
 ## AS7131 (GU) -> AS9751 (AS)
 - measurement: 251425358
 - reason: detour hub differs from the filed finding
