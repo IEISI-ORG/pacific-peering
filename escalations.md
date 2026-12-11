@@ -1081,3 +1081,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #34 is filed via Honolulu; this run left the region via Portland (be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-10T15:20:01.477504+00:00
 
+## AS7131 (GU) -> AS24390 (FJ)
+- measurement: 251932732
+- reason: unrecognized routing loop
+- detail: probe 60689: loop involving address 113.197.15.213, not in known_anomalies.py
+- flagged: 2026-12-11T15:11:13.353362+00:00
+
