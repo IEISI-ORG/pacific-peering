@@ -4596,3 +4596,12 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - Owner: "convince Dave to put up an Anchor", Cc Lia (RIPE NCC, back since late Nov), note that AS and WS need more probes on more networks, and list the lapsed probes so someone can find and reconnect them. Reply-all SENT 2026-12-09 ~01:33Z (tcsweetser): VM anchor first (IPv4-only is fine, as for CK anchor 4936), software probe as fallback, table of 7 lapsed probes (WS 23008, 21019, 23105, 14446, 14448, 21159; AS 22834; written-off v1 272 left out). No bounce at the time of sending.
 - Draft lesson: with the signature on, mailmcp's HTML part collapses space-aligned columns; the table went in as an HTML `<table>` with the aligned text in the plain part.
 - Next: watch for replies from CSL or Lia; if a lapsed probe or a new WS/AS probe or anchor appears, trace from it first and check the Sunday refresh adds the corridors. Tracked in TODO.md.
+
+## Daily check, escalation closures and hub retests (2026-12-11)
+
+- Daily check (interactive): the 12-10T15:00Z nightly tested 26 corridors and pushed; backlog 0; tree clean; Workers build and pip-audit passed. 24 escalations open.
+- Closed 11 (owner: "yes, close the 11 and run the retests", `838de09`): three Fiji-IXP latency duplicates, a repeat of the AARNet/USP loop, the expected #128 San Jose reading, and six probe-watch entries (64237 x2, 62046 x3, 1087). 13 open.
+- Fired 12 one-off retests about 09:20 AEST, two targets per finding (IDs in TODO.md). All still `synchronizing` at 11:11 AEST: public hourly counts show Atlas started no one-offs from 12-10T18:00Z, while status.ripe.net said "All Systems Operational".
+- Rehearsed the cached flagged runs on two tree copies, proposed hub against control: #34 -> Portland (251425358), #32 -> Portland (247527256), #55 -> Tokyo (247527293) and #266 -> Tokyo (250843107) corroborate and the filed hubs escalate; #329 (248068918) corroborates the filed Sydney. For #34, #32, #55 and #266 the path matches an earlier run that supported the old label; the reading changed, not the route.
+- #303 (240373634) reads Sydney under today's code although the path goes on to Los Angeles and Guam: AARNet's `bdr1.laxc` PTR for 113.197.15.137 is gone, and Any2West's two-city registry entry never sets a hub.
+- Nothing relabelled. Next: collect the retests by ID, rehearse, put the relabels to the owner.

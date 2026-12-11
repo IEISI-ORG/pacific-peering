@@ -176,6 +176,22 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   The label should stay Sydney. Escalations 248068523 and 248068918 stay open
   until then. Not yet picked up by the rotation as of 2026-12-09 (last attempt
   2026-12-03); fire it by hand if it hasn't run by about 12 December.
+  **2026-12-11:** fired by hand (251620001, 251620008), still queued in an Atlas
+  stall. The cached run 248068918 reads Sydney under today's code (a Los Angeles
+  control escalates), so the proposal is keep Sydney and close both entries.
+- [ ] **Collect the 2026-12-11 hub retests, then the owner decides.** Fetch by ID
+  (no new credits): #34 251620011/251620013, #32 251620021/251620040, #55
+  251620048/251620051, #266 251620054/251620059, #303 251620063/251620064, #329
+  above. If they ended Failed with no results, ask before re-firing. Proposed
+  from cached runs, none applied: #34 Honolulu -> Portland, #32 San Jose ->
+  Portland, #55 Los Angeles -> Tokyo, #266 Sydney -> Tokyo, #303 Sydney -> Los
+  Angeles (needs 113.197.15.137 added to `LOCATED_ROUTERS` first; owner's OK).
+- [ ] **Two reasons a Los Angeles hop can go unread** (found on #303, 2026-12-11;
+  owner decision before any code change). AARNet removed the PTR for
+  113.197.15.137 (`ptr_cache.json` had `et-0-0-0.bdr1.laxc` on 12-07; now
+  NXDOMAIN), and the classifier doesn't fall back to the cached name. Any2West's
+  registry city is "Los Angeles and Silicon Valley", which isn't in
+  `EXTERNAL_HUB_LATLON`, so its crossings never set a hub.
 - [x] **Cook Islands anchor (checked 2026-12-09).** Anchor 4936 (probe 7862,
   `ck-rar-as10131.anchors.atlas.ripe.net`, a Vodafone CK VM in Rarotonga,
   202.65.34.30) went live 2026-12-08 09:20Z. It has IPv4 only: AS10131 still
@@ -207,6 +223,8 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   reconnects one. If one reappears, the nightly probe watch should pick it
   up; trace from it first. When a WS probe or anchor connects, trace from it first and check
   the Sunday refresh adds WS source corridors.
+  **2026-12-09 09:42Z:** Lia replied to all, offering to get a CSL anchor
+  application prioritised, and a demo. No CSL reply seen as of 2026-12-11.
 - [ ] **CK outer-island probe (owner decision when it appears).** Vodafone CK
   plans to put the returned PacNOG probe on Mangaia or a Northern Group island,
   with no fibre, so it will be satellite-fed. The nightly test treats every
