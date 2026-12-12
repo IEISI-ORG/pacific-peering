@@ -1,11 +1,11 @@
-Router locations by ping, to 2026-12-08
-141 routers, 164 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
+Router locations by ping, to 2026-12-12
+146 routers, 169 ping runs. Each router's latest run is shown; all runs are in router_locations_export.jsonl.
 confirmed = replies within 5 ms (500 km of fibre) from two networks in one city; likely = from one network;
 bound = fastest reply 5-12 ms, city is the nearest probe's, not a placement; unplaced = slower; silent = no reply.
 A slow reply doesn't rule a city out. Only confirmed routers are used, and only to count scenic routing stops.
 Detours: 'now' = the detour's latest supporting run crosses the router.
 
-confirmed (86)
+confirmed (89)
   Ashburn                216.66.41.150    AS6939 Hurricane Electric LLC  (no name)
       0.57 Ashburn/AS16552, 0.63 Ashburn/AS917, 0.7 Ashburn/AS36236 ms  [2026-12-04, 248286640]
       now on 2 detours: #122, #128
@@ -143,7 +143,7 @@ confirmed (86)
       on no current detour; earlier runs only: #65, #120, #153, #163
   San Francisco Bay Area 202.40.149.30    AS4637 Telstra International Limited  unknown.telstraglobal.net
       1.17 San Francisco Bay Area/AS55002, 1.19 San Francisco Bay Area/AS14061, 1.49 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247805354]
-      now on 2 detours: #84, #174; earlier runs only: #41
+      now on 1 detour: #174; earlier runs only: #41, #84
   San Francisco Bay Area 202.84.251.62    AS4637 Telstra International Limited  i-1041.paix02.telstraglobal.net
       1.56 San Francisco Bay Area/AS7247, 1.57 San Francisco Bay Area/AS13925, 1.71 San Francisco Bay Area/AS55002 ms  [2026-12-03, 247808129]
       now on 1 detour: #147; earlier runs only: #57, #65
@@ -162,6 +162,9 @@ confirmed (86)
   San Francisco Bay Area 202.84.247.18    AS4637 Telstra International Limited  i-92.eqnx-core02.telstraglobal.net
       1 San Francisco Bay Area/AS55002, 1.56 San Francisco Bay Area/AS14061, 1.58 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247812611]
       on no current detour; earlier runs only: #28
+  San Francisco Bay Area 213.248.104.141  AS1299 Arelion (fka. Telia Carrier)  sjo-b23-link.ip.twelve99.net
+      0.49 San Francisco Bay Area/AS2497, 1.07 San Francisco Bay Area/AS20473, 1.11 San Francisco Bay Area/AS14061 ms  [2026-12-12, 252249175]
+      now on 1 detour: #163
   San Francisco Bay Area 193.251.128.126  AS5511 Orange S.A.  (no name)
       0.59 San Francisco Bay Area/AS16552, 1.08 San Francisco Bay Area/AS14061, 7.84 Los Angeles/AS22611 ms  [2026-12-04, 248297228]
       on no current detour
@@ -171,12 +174,15 @@ confirmed (86)
   San Francisco Bay Area 202.84.247.45    AS4637 Telstra International Limited  i-73.paix-core02.telstraglobal.net
       1.67 San Francisco Bay Area/AS13925, 2.14 San Francisco Bay Area/AS14061, 2.3 San Francisco Bay Area/AS7247 ms  [2026-12-03, 247812457]
       on no current detour
+  Singapore              72.52.92.112     AS6939 Hurricane Electric LLC  100ge0-0-0-16.core4.sin1.he.net
+      2.13 Singapore/AS132337, 2.78 Singapore/AS141235, 7.4 Singapore/AS3491 ms  [2026-12-12, 252249173]
+      now on 4 detours: #24, #161, #315, #318
   Singapore              116.51.31.253    AS2914 NTT America  ce-1-1-1.a01.sngpsi08.sg.bb.gin.ntt.net
       0.9 Singapore/AS16552, 0.92 Singapore/AS3491, 1.13 Singapore/AS55002 ms  [2026-12-03, 248215796]
       now on 1 detour: #119; earlier runs only: #74
   Singapore              202.84.141.109   AS4637 Telstra International Limited  i-15152.sgcn-core01.telstraglobal.net
       2.28 Singapore/AS141235, 2.67 Singapore/AS3491, 31.55 Hong Kong/AS3491 ms  [2026-12-03, 247810955]
-      now on 2 detours: #156, #337
+      now on 1 detour: #156; earlier runs only: #337
   Singapore              129.250.2.228    AS2914 NTT America  ae-18.r25.sngpsi07.sg.bb.gin.ntt.net
       0.54 Singapore/AS16552, 0.55 Singapore/AS3491, 0.61 Singapore/AS41095 ms  [2026-12-03, 248215799]
       on no current detour; earlier runs only: #119
@@ -241,6 +247,9 @@ confirmed (86)
   Tokyo                  58.138.112.110   AS2497 Internet Initiative Japan Inc.  tky009bb11.IIJ.Net
       1.47 Tokyo/AS3491, 2.05 Tokyo/AS2497, 2.82 Tokyo/AS59105 ms  [2026-12-05, 248924930]
       now on 8 detours: #21, #33, #54, #58, #76, #121, #144, #171
+  Tokyo                  58.138.112.108   AS2497 Internet Initiative Japan Inc.  tky009bb10.IIJ.Net
+      1.4 Tokyo/AS3491, 1.81 Tokyo/AS2497, 2.65 Tokyo/AS59105 ms  [2026-12-12, 252249172]
+      now on 4 detours: #33, #58, #144, #171; earlier runs only: #133
   Tokyo                  202.47.216.146   AS4637 Telstra International Limited  i-95.jtha01.telstraglobal.net
       1.12 Tokyo/AS3491, 1.62 Tokyo/AS2497, 10.5 Osaka/AS2523 ms  [2026-12-03, 247805374]
       now on 3 detours: #75, #170, #300; earlier runs only: #101
@@ -311,7 +320,7 @@ likely (14)
       1.95 Tokyo/AS2497, 10.88 Osaka/AS2523, 11.37 Osaka/AS59105 ms  [2026-12-03, 247812539]
       on no current detour
 
-bound (3)
+bound (4)
   Melbourne              202.84.222.94    AS4637 Telstra International Limited  unknown.telstraglobal.net
       11.94 Melbourne/AS1221, 30.95 Auckland/AS38064, 35.81 Auckland/AS138398 ms  [2026-12-03, 247815271]
       on no current detour; earlier runs only: #29
@@ -321,6 +330,9 @@ bound (3)
   Osaka                  210.57.53.145    AS4637 Telstra International Limited  unknown.telstraglobal.net
       11.32 Osaka/AS59105, 14.81 Tokyo/AS59105, 80.9 Guam/AS141682 ms  [2026-12-03, 247805241]
       now on 3 detours: #75, #170, #300
+  Portland               184.105.213.117  AS6939 Hurricane Electric LLC  be1.core1.sea1.he.net
+      5.49 Portland/AS26038, 5.86 Portland/AS212317, 20.14 San Francisco Bay Area/AS2497 ms  [2026-12-12, 252249178]
+      now on 1 detour: #101; earlier runs only: #34, #50, #51, #58, #59, #86, #92, #122, #312
 
 unplaced (28)
   -                      202.158.204.193  AS7575 Australian Academic and Research Network (AARNet)  gigabitethernet0.bb1.a.suv.aarnet.net.au
@@ -353,7 +365,7 @@ unplaced (28)
       now on 7 detours: #68, #69, #70, #71, #72, #278, #297
   -                      180.87.60.185    AS6453 TATA Communications (America) Inc  (no name)
       33.51 Tokyo/AS2497, 35.28 Majuro/AS24439, 46.39 Tokyo/AS59105 ms  [2026-12-03, 247985036, 247988222, 247990170, 247991363]
-      now on 6 detours: #73, #74, #75, #78, #79, #81
+      now on 7 detours: #73, #74, #75, #78, #79, #81, #84
   -                      202.158.204.194  AS7575 Australian Academic and Research Network (AARNet)  fastethernet0-0.aarnie.usp.ac.fj
       36.38 Sydney/AS20473, 36.55 Sydney/AS4826, 36.62 Sydney/AS63956 ms  [2026-12-05, 248924947]
       now on 6 detours: #68, #69, #70, #71, #72, #297
@@ -411,7 +423,7 @@ unplaced (28)
       61.28 San Francisco Bay Area/AS55002, 61.38 San Francisco Bay Area/AS13925, 61.5 San Francisco Bay Area/AS14061 ms  [2026-12-03, 247815212]
       on no current detour
 
-silent (10)
+silent (11)
   -                      14.1.90.1        AS14593 SpaceX Starlink  customer.mnlaphl1.isp.starlink.com
       no reply ms  [2026-12-05, 248924966]
       now on 4 detours: #153, #156, #170, #175; earlier runs only: #32, #57, #65, #75, #101, #120, #163, #297, #300
@@ -436,6 +448,9 @@ silent (10)
   -                      57.35.6.64       network unknown  (no name)
       no reply ms  [2026-12-04, 248288995]
       now on 1 detour: #128; earlier runs only: #122
+  -                      110.35.88.9      network unknown  (no name)
+      no reply ms  [2026-12-12, 252249180]
+      on no current detour; earlier runs only: #297
   -                      57.35.104.67     network unknown  (no name)
       no reply ms  [2026-12-04, 248297045]
       on no current detour
