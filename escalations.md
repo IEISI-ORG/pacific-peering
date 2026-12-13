@@ -1087,3 +1087,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 60689: loop involving address 113.197.15.213, not in known_anomalies.py
 - flagged: 2026-12-11T15:11:13.353362+00:00
 
+## AS9249 (VU) -> AS152706 (NR)
+- measurement: 252499531
+- reason: detour hub differs from the filed finding
+- detail: finding #174 is filed via Los Angeles; this run left the region via Sydney (MegaIX Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-13T15:10:30.686754+00:00
+
