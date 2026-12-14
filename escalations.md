@@ -1112,3 +1112,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-14T05:07:01.607183+00:00
 - resolved: 2026-12-14 -- closed with the #55 relabel to Tokyo (owner: "yes, apply the relabels, close those entries, commit and push"). Probes 30712 and 52614 leave via HE Tokyo; 53098 still leaves via HE Los Angeles, so this can recur.
 
+## AS24390 (TO) -> AS9751 (AS)
+- measurement: 252961468
+- reason: detour hub differs from the filed finding
+- detail: finding #31 is filed via San Jose; this run left the region via Sydney (et-1-1-0.pe1.rsby.nsw.aarnet.net.au (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-14T15:08:41.088919+00:00
+
+## AS3605 (GU) -> AS152706 (NR)
+- measurement: 252963874
+- reason: detour hub differs from the filed finding
+- detail: finding #171 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-14T15:14:46.246749+00:00
+
