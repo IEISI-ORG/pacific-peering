@@ -182,7 +182,7 @@ def check_detour_trace(
     (`router_location`, 2026-10-12): it stands in for the IXP-LAN hop on a
     detour that crossed no exchange, and gets the same hub floor.
     `resolved_hops` are `traceroute_topology.resolve_traceroute_hops` output
-    for this trace; `ix_city` maps IXP id to its registry city.
+    for this trace; `ix_city` maps IXP id to the city a crossing counts as for a hub.
     """
     single = {h["hop"]: h.get("min_rtt_ms") for h in traceroute["hops"] if len(h.get("addresses", [])) == 1}
     hub_hop = router_hub_hop if router_hub_hop is not None else next(

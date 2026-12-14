@@ -43,6 +43,10 @@ logger = logging.getLogger(__name__)
 DEFAULT_REGISTRY_PATH = Path("data/analysis/ixp_lan_registry.json")
 TBA = "TBA"
 
+# The one city an exchange votes for as a detour hub, where its registry city names two metros (owner, 2026-12-14,
+# #303). The registry keeps both: the detour-stops map measures fibre floors to whichever is nearer.
+_HUB_CITY = {"Los Angeles and Silicon Valley": "Los Angeles"}
+
 
 @dataclass(frozen=True)
 class IxpLanEntry:
@@ -58,6 +62,11 @@ class IxpLanEntry:
     country: str
     in_fishbowl: bool | str
     prefixes: tuple[str, ...]
+
+
+def hub_city_of(entry: IxpLanEntry) -> str:
+    """The city a crossing of `entry` counts as, for choosing and checking a detour hub."""
+    return _HUB_CITY.get(entry.city, entry.city)
 
 
 def _collect_known_ixps(fishbowl_path: Path) -> dict[int, dict]:

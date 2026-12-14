@@ -36,7 +36,7 @@ from pacific_peering.analysis.feasibility import (
     claim_probes,
     claim_verdict,
 )
-from pacific_peering.analysis.ixp_lan_registry import DEFAULT_REGISTRY_PATH, load_ixp_lan_registry
+from pacific_peering.analysis.ixp_lan_registry import DEFAULT_REGISTRY_PATH, hub_city_of, load_ixp_lan_registry
 from pacific_peering.analysis.traceroute_topology import (
     extract_as_sequence,
     resolve_traceroute_hops,
@@ -66,7 +66,7 @@ def finding_verdict(probe_results: list[dict]) -> str:
 def sweep(parsed_dir: Path = DEFAULT_ATLAS_PARSED_DIR) -> list[dict]:
     listing = load_probe_listing()
     probe_cc = {p["id"]: cc for cc, probes in listing.items() for p in probes}
-    ix_city = {ix_id: e.city for ix_id, e in load_ixp_lan_registry(DEFAULT_REGISTRY_PATH).items()}
+    ix_city = {ix_id: hub_city_of(e) for ix_id, e in load_ixp_lan_registry(DEFAULT_REGISTRY_PATH).items()}
     conn = _store.connect()
     results = []
     try:

@@ -119,6 +119,7 @@ from pacific_peering.analysis.feasibility import (
 )
 from pacific_peering.analysis.ixp_lan_registry import (
     DEFAULT_REGISTRY_PATH as IXP_REGISTRY_PATH,
+    hub_city_of,
     load_ixp_lan_registry,
 )
 from pacific_peering.analysis.router_location import (
@@ -962,7 +963,7 @@ def _classify_corridor(
                 continue
             if in_fishbowl is False:
                 entry = ixp_registry.get(crossing.get("ix_id"))
-                hub_city = entry.city if entry else None
+                hub_city = hub_city_of(entry) if entry else None
                 if hub_city in EXTERNAL_HUB_LATLON:
                     # Crossings are in path order, so the last one stands.
                     ixp_hits[probe["probe_id"]] = (crossing, crossing.get("name", "?"), hub_city)
@@ -1134,7 +1135,7 @@ def _classify_corridor(
     if detour_pick is not None:
         feasibility = _detour_feasibility(
             candidate, measurement_id, {p["probe_id"] for p in clean_probes}, detour_pick[2],
-            {ix_id: e.city for ix_id, e in ixp_registry.items()},
+            {ix_id: hub_city_of(e) for ix_id, e in ixp_registry.items()},
             # Only routers in the claimed city stand in for its hub hop: another
             # city's router judged against this city's floors can pass them and
             # turn an impossible claim into a filed, mixed one.

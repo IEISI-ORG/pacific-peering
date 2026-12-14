@@ -679,7 +679,7 @@ def test_superloop_la_router_files_the_detour_via_los_angeles(env, monkeypatch, 
     assert "router address has no single BGP owner" not in [e.reason for e in result.escalations]
     assert result.outcome == "confirmed_detour"
     assert _rows(env, "SELECT kind, detour_hub, detour_ix_name FROM findings WHERE kind = 'confirmed_detour'") == [
-        ("confirmed_detour", "Los Angeles", f"{SUPERLOOP_LAX} (router in Los Angeles, no IXP crossing)")]
+        ("confirmed_detour", "Los Angeles", "Any2West")]  # the crossing names it since 2026-12-14
 
 
 # --- F1 option 2 (owner, 2026-11-19): the override never files an adjacency RIS hasn't seen --------
@@ -760,3 +760,31 @@ def test_override_bridged_step_ris_agrees_with_still_files(env, monkeypatch, tmp
     result = _run_nc_gu(env, monkeypatch, tmp_path, _NC_GU_PTR, neighbours_of_3605=[38195])
     assert result.outcome == "confirmed_detour"
     assert _rows(env, "SELECT kind, detour_hub FROM findings") == [("confirmed_detour", "Los Angeles")]
+
+
+# --- 2026-12-14 owner decision (#303): Any2West reads as Los Angeles --------------------------------
+# The registry gives Any2West two metros, which matched no hub city, so its crossing never voted.
+# #303 (TO -> NR, 251620063) goes AARNet Sydney -> unnamed routers -> Any2West -> Guam and read Sydney.
+
+
+def _any2west_crossing(env):
+    env["registry"] = {142: ANY2WEST}
+    env["triangulation"] = _triangulation([{"ix_id": 142, "name": "Any2West", "in_fishbowl": False,
+                                            "hop": 6, "min_rtt_ms": 110.0}])
+
+
+def test_two_metro_any2west_crossing_files_los_angeles(env):
+    _any2west_crossing(env)
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+    assert _detours(env) == [("Los Angeles", "Any2West")]
+
+
+def test_feasibility_check_sees_any2west_as_los_angeles(env, monkeypatch):
+    """The fibre-floor check finds the hub hop by exchange city, so it needs the same reading."""
+    _any2west_crossing(env)
+    seen = {}
+    monkeypatch.setattr(auto_classify, "_detour_feasibility",
+                        lambda candidate, mid, probes, hub_city, ix_city, hops=None: seen.update(ix_city))
+    auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert seen == {142: "Los Angeles"}

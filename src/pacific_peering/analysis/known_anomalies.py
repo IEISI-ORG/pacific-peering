@@ -205,6 +205,24 @@ KNOWN_LOOP_LOCATIONS: tuple[KnownLoopLocation, ...] = (
         "direction (2026-10-27).",
         asn=4638,
     ),
+    KnownLoopLocation(
+        "113.197.15.213/32",
+        "AARNet's Suva PE, AARNet side of a loop with USP's border for "
+        "144.120.0.1 (no host answers there; likely unused): USP sends the "
+        "packet back into AARNet by another path, re-entering at Sydney. Seen "
+        "only from Guam probe 60689 since 2026-11-03 (231753360 to 251932732); "
+        "other probes stop at .194. AARNet closed the ticket on 2026-11-23: "
+        "its routing is correct and USP needs a discard route. Added at the "
+        "owner's direction (2026-12-14).",
+        asn=7575,
+    ),
+    KnownLoopLocation(
+        "202.158.204.194/32",
+        "USP's side of the same AARNet-USP loop as 113.197.15.213. The loop "
+        "check names this address when the trace splits over two paths at the "
+        "AARNet hop (245838728).",
+        asn=7575,
+    ),
 )
 
 
