@@ -172,26 +172,19 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
 
 ## P2: watch / later
 
-- [ ] **Retest #329 (PF to CK)** around 7 December (owner agreed, 2026-12-04).
-  The label should stay Sydney. Escalations 248068523 and 248068918 stay open
-  until then. Not yet picked up by the rotation as of 2026-12-09 (last attempt
-  2026-12-03); fire it by hand if it hasn't run by about 12 December.
-  **2026-12-11:** fired by hand (251620001, 251620008), still queued in an Atlas
-  stall. The cached run 248068918 reads Sydney under today's code (a Los Angeles
-  control escalates), so the proposal is keep Sydney and close both entries.
-- [ ] **Collect the 2026-12-11 hub retests, then the owner decides.** Fetch by ID
-  (no new credits): #34 251620011/251620013, #32 251620021/251620040, #55
-  251620048/251620051, #266 251620054/251620059, #303 251620063/251620064, #329
-  above. If they ended Failed with no results, ask before re-firing. Proposed
-  from cached runs, none applied: #34 Honolulu -> Portland, #32 San Jose ->
-  Portland, #55 Los Angeles -> Tokyo, #266 Sydney -> Tokyo, #303 Sydney -> Los
-  Angeles (needs 113.197.15.137 added to `LOCATED_ROUTERS` first; owner's OK).
-- [ ] **Two reasons a Los Angeles hop can go unread** (found on #303, 2026-12-11;
+- [x] **Retest #329 (PF to CK)** (2026-12-14): 251620001 and 251620008 corroborate
+  Sydney; 248068523 and 248068918 closed.
+- [x] **2026-12-11 hub retests collected and applied (2026-12-14, owner).** #32 and
+  #34 -> Portland, #55 and #266 -> Tokyo, #303 -> Los Angeles, #329 stays Sydney.
+- [ ] **A router whose name disappears goes unread** (found on #303, 2026-12-11;
   owner decision before any code change). AARNet removed the PTR for
   113.197.15.137 (`ptr_cache.json` had `et-0-0-0.bdr1.laxc` on 12-07; now
-  NXDOMAIN), and the classifier doesn't fall back to the cached name. Any2West's
-  registry city is "Los Angeles and Silicon Valley", which isn't in
-  `EXTERNAL_HUB_LATLON`, so its crossings never set a hub.
+  NXDOMAIN), and the classifier doesn't fall back to the cached name. The other
+  half, Any2West's two-metro city, was fixed 2026-12-14.
+- [ ] **Any2West fibre floor uses Los Angeles** (review, 2026-12-14). A crossing at
+  the Silicon Valley fabric from the western Pacific would be checked against a
+  floor about 2-4 ms too high each way and could escalate as impossible.
+  `detour_stops` takes the nearer metro. Owner decision if it ever fires.
 - [x] **Cook Islands anchor (checked 2026-12-09).** Anchor 4936 (probe 7862,
   `ck-rar-as10131.anchors.atlas.ripe.net`, a Vodafone CK VM in Rarotonga,
   202.65.34.30) went live 2026-12-08 09:20Z. It has IPv4 only: AS10131 still

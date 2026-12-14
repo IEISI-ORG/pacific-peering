@@ -4605,3 +4605,11 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - Rehearsed the cached flagged runs on two tree copies, proposed hub against control: #34 -> Portland (251425358), #32 -> Portland (247527256), #55 -> Tokyo (247527293) and #266 -> Tokyo (250843107) corroborate and the filed hubs escalate; #329 (248068918) corroborates the filed Sydney. For #34, #32, #55 and #266 the path matches an earlier run that supported the old label; the reading changed, not the route.
 - #303 (240373634) reads Sydney under today's code although the path goes on to Los Angeles and Guam: AARNet's `bdr1.laxc` PTR for 113.197.15.137 is gone, and Any2West's two-city registry entry never sets a hub.
 - Nothing relabelled. Next: collect the retests by ID, rehearse, put the relabels to the owner.
+
+## Hub retests applied, Any2West fixed (2026-12-14)
+
+- The 12 retests of 2026-12-11 ran after the Atlas stall. Applied (owner: "yes, apply the relabels, close those entries, commit and push", run at noon and finished after a usage-limit pause): #32/#34 -> Portland, #55/#266 -> Tokyo, #303 -> Los Angeles, #329 keeps Sydney. Backup `findings.db.bak-20261214-pre-relabel`. Finding count unchanged at 312.
+- Any2West's registry city ("Los Angeles and Silicon Valley") matched no hub, so its crossings never voted. `ixp_lan_registry.hub_city_of` reads it as Los Angeles; test first.
+- Replay of the 107 cached runs that cross it, old code against new: 64 classify differently. On the findings' own retest vantages every change is a repair (#68, #70, #109, #112, #305, #320 corroborate their filed Los Angeles) or follows from #303's relabel. No retest files a new detour. Nine corridor/economy pairs with no finding would file one if tested again (PF->AS9249, NC->AS3605, PF/CK/PG/TV/TO->AS38875, TO->AS152706, TO->AS132462).
+- AARNet/USP loop listed as known (two addresses: the review found run 245838728 names the USP side).
+- Open: AS152706 forged path, NC -> FJ latency (228735988), #174 (Sydney reading; last routers unnamed).

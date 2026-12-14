@@ -552,6 +552,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: 2026-11-06 MPLS read (owner: "AARNet are using MPLS"). In 232195299, hop 12 (113.197.15.136, mcqp) quotes an RFC 4950 label stack: label 830, S=1, TTL=1. Fernando's own Sydney trace shows the same label 830 at ae425.pe1.mcqp, with pe1.a.suv as the next hop. So the packet USP sent back was inside AARNet's Sydney->Suva LSP at Macquarie Park, and the hops between USP and mcqp are hidden by MPLS. On the forward pass the probe enters AARNet at EdgeIX Sydney (202.77.88.26, as7575.syd.edgeix, hop 9) and the next visible hop is pe1.a.suv, so that Sydney->Suva leg is hidden too. This contradicts "any loop would stay within Fiji": wherever USP's default enters AARNet, it is carried to Sydney before coming back to Suva. Open question for AARNet: what FEC/service label 830 is, and which PE, interface and routing instance (inet.0 or a VRF) traffic from USP on .194/.198 enters.
 - detail: 2026-11-06 01:13Z follow-up sent on NOC-150312 (tcsweetser -> noc@aarnet.edu.au): label 830 evidence, asked Fernando what label 830 on pe1.mcqp maps to and which PE/interface/routing instance USP's returned traffic enters. Edwin (USP) discard-route question still open. Awaiting answers.
 - detail: 2026-11-23 00:06Z AARNet closed NOC-150312 (Fernando): 144.120.0.0/16 routed correctly on their side, no AARNet changes in the period, USP is sending the packets back, fix is a discard (null) route for the /16 on USP's border; follow up with USP directly. Edwin Sandys (USP, Cc'd on the ticket) has not answered. Open for the owner: write to USP directly, add .213/.194 to known_anomalies, or leave open.
+- resolved: 2026-12-14 -- 113.197.15.213 and 202.158.204.194 added to known_anomalies.py (owner: "yes, apply the relabels, close those entries, commit and push"). AARNet closed NOC-150312 on 2026-11-23; the fix (a discard route) is USP's.
 
 ## AS3605 (GU) -> AS9751 (AS)
 - measurement: 231754538
@@ -835,12 +836,14 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #55 is filed via Los Angeles; this run left the region via Tokyo (be15.core1.tyo1.he.net (router in Tokyo, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-11-19T03:11:11.352121+00:00
+- resolved: 2026-12-14 -- relabelled #55 Los Angeles -> Tokyo (owner: "yes, apply the relabels, close those entries, commit and push"). Retest 251620048 corroborates.
 
 ## AS24390 (TO) -> AS140504 (NR)
 - measurement: 240373634
 - reason: detour hub differs from the filed finding
 - detail: finding #303 is filed via Sydney; this run left the region via Los Angeles (et-0-0-0.bdr1.laxc.us.aarnet.net.au (router in Los Angeles, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-11-19T03:14:28.207281+00:00
+- resolved: 2026-12-14 -- relabelled #303 Sydney -> Los Angeles (owner: "yes, apply the relabels, close those entries, commit and push"). The path is AARNet Sydney -> Any2West (Los Angeles) -> Guam; the classifier skipped Any2West because its registry city names two metros. Fixed (ixp_lan_registry.hub_city_of). Retests 251620063/251620064 corroborate.
 
 ## AS45345 (NC) -> AS152706 (NR)
 - measurement: 240684326
@@ -941,11 +944,13 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 9246 -> 17456; egress trace: AS17456 (measurement 246304141)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-11-30T15:00:56.243747+00:00
+- resolved: 2026-12-14 -- closed as reviewed (owner: "yes, apply the relabels, close those entries, commit and push"): 23039 is dual-homed (Teleguam and PDS) and picks its uplink per destination, as found when #309 was retired (2026-12-09). No data or exclusion change.
 ## AS9471 (PF) -> AS45193 (FM)
 - measurement: 246312637
 - reason: router hubs in several cities
 - detail: probe 30712: router hub: hop 5 184.104.194.221 port-channel4.core2.hnl1.he.net -> Honolulu, 99.342ms (floor 27.16ms, ok); probe 52614: router hub: hop 8 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 107.589ms (floor 49.31ms, ok); probe 53098: router hub: hop 6 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 103.288ms (floor 49.31ms, ok) -- probes leave the region through different cities; needs a human read, not a detour
 - flagged: 2026-11-30T15:19:42.625626+00:00
+- resolved: 2026-12-14 -- closed as mixed routing (owner: "yes, apply the relabels, close those entries, commit and push"): probes left via Honolulu (HE) or Los Angeles. With the Any2West fix this run reads Los Angeles, #112's hub.
 
 
 ## Probe 62046 (FM, AS14593) -- metadata changed
@@ -966,12 +971,14 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #55 is filed via Los Angeles; this run left the region via Tokyo (BBIX Tokyo) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-02T15:07:04.055026+00:00
+- resolved: 2026-12-14 -- relabelled #55 Los Angeles -> Tokyo (owner: "yes, apply the relabels, close those entries, commit and push"). Retest 251620048 corroborates.
 
 ## AS139759 (FM) -> AS9751 (AS)
 - measurement: 247527256
 - reason: detour hub differs from the filed finding
 - detail: finding #32 is filed via San Jose; this run left the region via Portland (be2467.ccr51.pdx02.atlas.cogentco.com (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-02T15:07:05.008625+00:00
+- resolved: 2026-12-14 -- relabelled #32 San Jose -> Portland (owner: "yes, apply the relabels, close those entries, commit and push"). Retests 251620021/251620040 both reach AS9751 via Portland and corroborate.
 
 ## AS23917 (TV) -> AS45879 (WF)
 - measurement: 247529142
@@ -985,12 +992,14 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #329 is filed via Sydney; this run left the region via Los Angeles (ae11.cr4-lax2.ip4.gtt.net (router in Los Angeles, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-03T15:16:42.093415+00:00
+- resolved: 2026-12-14 -- closed, #329 keeps Sydney (owner: "yes, apply the relabels, close those entries, commit and push"). This flag came from unread NTT names (fixed 2026-12-04); retests 251620001/251620008 both corroborate Sydney.
 
 ## AS9471 (PF) -> AS10131 (CK)
 - measurement: 248068918
 - reason: detour hub differs from the filed finding
 - detail: finding #329 is filed via Sydney; this run left the region via Los Angeles (ae11.cr4-lax2.ip4.gtt.net (router in Los Angeles, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-03T15:19:51.006755+00:00
+- resolved: 2026-12-14 -- closed, #329 keeps Sydney (owner: "yes, apply the relabels, close those entries, commit and push"). This flag came from unread NTT names (fixed 2026-12-04); retests 251620001/251620008 both corroborate Sydney.
 
 ## AS10131 (CK) -> AS9751 (AS)
 - measurement: 248070054
@@ -1067,6 +1076,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #266 is filed via Sydney; this run left the region via Tokyo (if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-09T15:19:52.663398+00:00
+- resolved: 2026-12-14 -- relabelled #266 Sydney -> Tokyo (owner: "yes, apply the relabels, close those entries, commit and push"). Retests 251620054/251620059 both corroborate; the change of path dates from the AS154100 target pin (2026-12-03).
 
 
 ## Probe 64237 (MH, AS24439) -- deferred regression trace
@@ -1080,16 +1090,25 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #34 is filed via Honolulu; this run left the region via Portland (be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-10T15:20:01.477504+00:00
+- resolved: 2026-12-14 -- relabelled #34 Honolulu -> Portland (owner: "yes, apply the relabels, close those entries, commit and push"). Retests 251620011/251620013 both corroborate.
 
 ## AS7131 (GU) -> AS24390 (FJ)
 - measurement: 251932732
 - reason: unrecognized routing loop
 - detail: probe 60689: loop involving address 113.197.15.213, not in known_anomalies.py
 - flagged: 2026-12-11T15:11:13.353362+00:00
+- resolved: 2026-12-14 -- same loop as 231753360; added to known_anomalies.py (owner: "yes, apply the relabels, close those entries, commit and push").
 
 ## AS9249 (VU) -> AS152706 (NR)
 - measurement: 252499531
 - reason: detour hub differs from the filed finding
 - detail: finding #174 is filed via Los Angeles; this run left the region via Sydney (MegaIX Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-13T15:10:30.686754+00:00
+
+## AS9471 (PF) -> AS17893 (PW)
+- measurement: 251620051
+- reason: router hubs in several cities
+- detail: probe 30712: router hub: hop 7 184.105.65.97 be15.core1.tyo1.he.net -> Tokyo, 203.881ms (floor 78.09ms, ok); probe 52614: router hub: hop 9 184.105.65.97 be15.core1.tyo1.he.net -> Tokyo, 205.471ms (floor 78.09ms, ok); probe 53098: router hub: hop 6 184.104.194.220 be5.core1.lax2.he.net -> Los Angeles, 107.839ms (floor 49.31ms, ok) -- probes leave the region through different cities; needs a human read, not a detour
+- flagged: 2026-12-14T05:07:01.607183+00:00
+- resolved: 2026-12-14 -- closed with the #55 relabel to Tokyo (owner: "yes, apply the relabels, close those entries, commit and push"). Probes 30712 and 52614 leave via HE Tokyo; 53098 still leaves via HE Los Angeles, so this can recur.
 
