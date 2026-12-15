@@ -1165,6 +1165,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: unrecognized routing loop
 - detail: probe 1069: loop involving address 180.222.211.6, not in known_anomalies.py
 - flagged: 2026-12-15T15:20:09.745402+00:00
+- resolved: 2026-12-16 -- #347 re-filed on 253616122 (owner: "ok" to the 2026-12-16 question), and an unrecognised loop that never reaches the target no longer supplies local transit (auto_classify.py).
 
 ## Finding #347 AS45935 (VU) -> AS45495 (VU) -- filed from a looping trace
 - measurement: 253612941 (compare 253616122)
@@ -1172,4 +1173,4 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 1069 (180.222.210.141) to 202.4.251.1: hop 1 180.222.210.129 (1.2 ms), then 180.222.211.6 and 180.222.211.9 alternate from hop 2 to hop 32 (3.2 -> 42.0 ms), with no AS45495 address and no target reply. The filed chain is just "AS45935". Seven minutes later the same probe reached AS45495 to a different target (253616122, 103.72.90.1): 180.222.210.129 -> 180.222.211.2 -> 202.4.251.157 (AS45495, 3.7 ms) -> target 4.4 ms. So the AS45935 -> AS45495 link works, and the loop looks specific to 202.4.251.1 or its prefix. The loop check (auto_classify.py around line 877) escalates an unknown loop but doesn't stop the finding being filed. Confidence: high that #347 isn't supported by 253612941; the AS45935 -> AS45495 relationship itself is probably real (253616122, RIS 1660).
 - proposed correction: owner's call -- either retract #347 or re-file it on a trace that reaches AS45495 (for example 253616122 or a retest to a different AS45495 address, not 202.4.251.1), and decide whether an unrecognised loop should block filing from that probe.
 - flagged: 2026-12-15T21:45:00+00:00
-
+- resolved: 2026-12-16 -- #347 re-filed on 253616122 (owner: "ok" to the 2026-12-16 question), and an unrecognised loop that never reaches the target no longer supplies local transit (auto_classify.py).

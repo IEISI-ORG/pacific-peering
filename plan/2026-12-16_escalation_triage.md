@@ -1,0 +1,50 @@
+# Escalation triage queue (2026-12-16)
+
+13 of 163 entries in `escalations.md` are open. They make 7 work items, worked one per
+hour by a session loop (owner, 2026-12-16: "triage the escalation queue and loop hourly
+through each one with the most probable fix to be tested").
+
+## Rules for each iteration
+
+1. Take the first item with status `todo`. Check `git status` and pull first.
+2. Read the raw hops and earlier rulings (`escalations.md`, `task_plan.md`,
+   `known_anomalies.py`) before accepting the "most probable fix" below.
+3. Code fixes: write the failing test first, run `uv run pytest -q`, `ruff check .` and
+   `mypy src/`, then commit and push.
+4. Retests: one-off traceroutes from the finding's own probes, at most 6 per item. Do not
+   wait more than a few minutes for results; record the measurement IDs and finish next hour.
+5. Changes to filed findings (relabel, retract, exclude, target pin) and closing an entry
+   that no ruling already covers: rehearse on copies, then set `needs ruling`. Do not apply.
+   Item 1 is the exception (see its row).
+6. No blocking questions during a loop firing. Record the question here and move on.
+7. Record the result under "Results". When no `todo` is left, delete the loop job and
+   list the rulings owed.
+
+## Queue
+
+| # | Pri | Item | Most probable fix | Test | Status |
+|---|-----|------|-------------------|------|--------|
+| 1 | P0 | #347 AS45935 -> AS45495 (VU), filed from a looping trace (2 entries) | Re-file on 253616122; an unrecognised loop must not file a finding from that probe. Re-file approved by the owner's "ok" to the question of 2026-12-16 | Regression test from 253612941; DB backup before the change | done |
+| 2 | P1 | Nauru hubs #171, #172, #174 now read Sydney | One routing change into AS152706: relabel all three to Sydney | Raw hops plus retests from each probe; rehearse with a control | todo |
+| 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | todo |
+| 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | todo |
+| 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | todo |
+| 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | todo |
+| 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | todo |
+
+## Results
+
+### 1. #347 (done)
+
+- Cause: the trace never resolved AS45495, so RIS was compared against the last AS reached
+  (the source), which agreed. #347 was the only finding resting on a source-only trace.
+- Fix: a probe with an unrecognised loop and no target AS can't supply or corroborate local
+  transit. Recognised loops, loops after the target, IXP detours and non-looping short traces
+  (23 of 56 local-transit findings, ICMP-filtered destinations) are unchanged.
+- #347 re-filed on 253616122; 253612941's corroboration (id 2188) removed.
+- Tests: 870 pass; code review found no defects.
+- Ruling owed: #347's next retest still targets 202.4.251.1, loops, and now escalates without
+  trying another address. Either pin AS45495 to 103.72.90.1, or retry an alternate address
+  after such a loop.
+- Seen in review, pre-existing: an unrecognised loop after the target is stored with
+  `has_loop=False`.

@@ -876,6 +876,11 @@ def _classify_corridor(
 
     # Loop check, per probe -- always with the real target IP for this attempt.
     loop_notes: dict[int, str] = {}
+    # Probes caught in an unrecognised loop before reaching the target: the packet
+    # never got there, so the last AS reached isn't the target's upstream (finding
+    # #347, 253612941: 31 hops inside the source's own network, filed because RIS
+    # agreed with the source AS). A loop after the target was reached is fine.
+    looped_short: set[int] = set()
     for probe in clean_probes:
         hops = hops_by_probe.get(probe["probe_id"], [])
         looping_addr = looping_address(hops, target=target_by_probe.get(probe["probe_id"]))
@@ -885,6 +890,8 @@ def _classify_corridor(
         if known is not None:
             loop_notes[probe["probe_id"]] = f"loop at {looping_addr} ({known.description[:80]}...)"
         else:
+            if candidate.target_asn not in {e["asn"] for e in probe.get("as_sequence", [])}:
+                looped_short.add(probe["probe_id"])
             escalations.append(
                 _Escalation(
                     candidate=candidate,
@@ -980,7 +987,7 @@ def _classify_corridor(
         if upstream_asn is None:
             continue
         if probe.get("ris_agrees") and probe.get("contiguous", True):
-            if upstream_asn in asn_to_cc:
+            if upstream_asn in asn_to_cc and probe["probe_id"] not in looped_short:
                 local_transit_pick = local_transit_pick or probe
         elif not probe.get("ris_agrees") and candidate.target_asn in {
             e["asn"] for e in probe.get("as_sequence", [])
@@ -1193,7 +1200,10 @@ def _classify_corridor(
         upstream_asn = local_transit_pick["traceroute_upstream_asn"]
         edge = _store.find_existing(conn, _store.KIND_CONFIRMED_LOCAL_TRANSIT, upstream_asn, candidate.target_asn)
         if edge is not None:
-            _corroborate(conn, edge.id, [p for p in clean_probes if p.get("traceroute_upstream_asn") == upstream_asn])
+            _corroborate(conn, edge.id, [
+                p for p in clean_probes
+                if p.get("traceroute_upstream_asn") == upstream_asn and p["probe_id"] not in looped_short
+            ])
 
     def _finalize() -> ClassifyResult:
         conn = _store.connect()
@@ -1266,7 +1276,10 @@ def _classify_corridor(
                 _corroborate(
                     conn,
                     finding_id,
-                    [p for p in clean_probes if p.get("traceroute_upstream_asn") == upstream_asn],
+                    [
+                        p for p in clean_probes
+                        if p.get("traceroute_upstream_asn") == upstream_asn and p["probe_id"] not in looped_short
+                    ],
                 )
                 mark_corridor_tested(candidate.source_asn, candidate.target_asn)
                 if regenerate:
