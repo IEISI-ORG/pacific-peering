@@ -82,7 +82,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 <body>
 <div class="wrap">
     <h1>Pacific Peering — Regional Routing Report</h1>
-    <div class="meta">Generated 2026-12-14T15:22:12.331366+00:00</div>
+    <div class="meta">Generated 2026-12-15T16:12:14.912960+00:00</div>
 
     <div class="feedback-box"><strong>Found a bug?</strong> This report is generated
         automatically, and bugs very likely remain in both the code and the data. If
@@ -98,13 +98,13 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
     </div>
 
     <div class="stat-row">
-        <div class="stat-tile"><div class="value">302</div><div class="label">Pathways found (total)</div></div>
-        <div class="stat-tile"><div class="value">97</div><div class="label">Internal (never leave the fish bowl)</div></div>
-        <div class="stat-tile red-box"><div class="value">205</div>
+        <div class="stat-tile"><div class="value">307</div><div class="label">Pathways found (total)</div></div>
+        <div class="stat-tile"><div class="value">101</div><div class="label">Internal (never leave the fish bowl)</div></div>
+        <div class="stat-tile red-box"><div class="value">206</div>
             <div class="label">External / Leaves the region</div></div>
     </div>
     <p class="section-intro">Full corridor-by-corridor detail for all
-        302 pathways above is further down this report
+        307 pathways above is further down this report
         (Confirmed sub-optimal routes / Confirmed local transit / Candidate
         peering), collapsed by default so it doesn't dominate the page &mdash;
         click any of those section headings to expand.</p>
@@ -290,6 +290,12 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>16</td>
             <td>no</td>
         </tr><tr>
+            <td>AS6453</td><td>Tata Communications</td>
+            <td>KI, MH, NR</td>
+            <td>CK, FJ, FM, GU, MP, NC, NU, PF, PG, PW, TV, VU</td>
+            <td>18</td>
+            <td>no</td>
+        </tr><tr>
             <td>AS45355</td><td>Digicel Fiji Limited</td>
             <td>FJ, TO, VU</td>
             <td>CK, FM, GU, MP, NC, NR, NU, PF, PG, PW, TV</td>
@@ -307,12 +313,6 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>FJ</td>
             <td>10</td>
             <td>yes</td>
-        </tr><tr>
-            <td>AS6453</td><td>Tata Communications</td>
-            <td>MH, NR</td>
-            <td>CK, FJ, FM, GU, MP, NC, NU, PF, PG, PW, TV, VU</td>
-            <td>17</td>
-            <td>no</td>
         </tr><tr>
             <td>AS7575</td><td>AARNet</td>
             <td>FJ, SB</td>
@@ -419,8 +419,8 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <td>FJ, FM, GU, KI, MH, NR, PF, WF</td>
         </tr><tr>
             <td>Tokyo</td>
-            <td>21</td>
-            <td>10%</td>
+            <td>22</td>
+            <td>11%</td>
             <td>9</td>
             <td>Melanesia, Micronesia, Polynesia</td>
             <td>GU, KI, MH, NR, PW, SB, WF</td>
@@ -453,11 +453,11 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
         out-of-fishbowl traffic funnels through three physical places.</div>
 
     <h2>Findings: scenic routing</h2>
-    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 188 current detours, 102 make two or more stops and 86 make one. Counted 14 December 2026. 17 of the 205 confirmed detours are not counted: 11 with no supporting test in the last 45 days, 5 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.</p>
+    <p class="section-intro">How many places around the Pacific rim the traffic visits on its way between two islands. Of 189 current detours, 103 make two or more stops and 86 make one. Counted 15 December 2026. 17 of the 206 confirmed detours are not counted: 11 with no supporting test in the last 45 days, 5 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.</p>
     <table>
         <thead><tr><th>Stops, in order</th><th>Detours</th><th>Reached target</th>
             <th>Typical path (km)</th><th>Direct (km)</th></tr></thead>
-        <tbody><tr><td>US west coast &gt; Sydney</td><td>52</td><td>20</td><td>23,400</td><td>2,800</td></tr><tr><td>Sydney &gt; US west coast</td><td>20</td><td>13</td><td>23,200</td><td>2,400</td></tr><tr><td>Tokyo &gt; Sydney</td><td>12</td><td>10</td><td>15,200</td><td>3,500</td></tr><tr><td>Sydney &gt; Tokyo</td><td>9</td><td>5</td><td>14,900</td><td>2,700</td></tr><tr><td>Tokyo &gt; US west coast</td><td>3</td><td>0</td><td>19,600</td><td>5,100</td></tr><tr><td>US west coast &gt; Tokyo</td><td>3</td><td>2</td><td>19,500</td><td>7,800</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>27,000</td><td>5,700</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
+        <tbody><tr><td>US west coast &gt; Sydney</td><td>52</td><td>20</td><td>23,400</td><td>2,800</td></tr><tr><td>Sydney &gt; US west coast</td><td>20</td><td>13</td><td>23,200</td><td>2,400</td></tr><tr><td>Tokyo &gt; Sydney</td><td>12</td><td>10</td><td>15,200</td><td>3,500</td></tr><tr><td>Sydney &gt; Tokyo</td><td>10</td><td>6</td><td>15,000</td><td>2,700</td></tr><tr><td>Tokyo &gt; US west coast</td><td>3</td><td>0</td><td>19,600</td><td>5,100</td></tr><tr><td>US west coast &gt; Tokyo</td><td>3</td><td>2</td><td>19,500</td><td>7,800</td></tr><tr><td>Hong Kong &gt; Sydney</td><td>1</td><td>1</td><td>16,800</td><td>2,300</td></tr><tr><td>Tokyo &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>27,000</td><td>5,700</td></tr><tr><td>Tokyo &gt; Sydney &gt; US west coast &gt; Sydney</td><td>1</td><td>1</td><td>39,800</td><td>4,000</td></tr></tbody>
     </table>
     <p>Three stops or more:</p><div><strong>GU -&gt; WS (AS17993)</strong>, measurement 249639758<br><div class="stops stops-3">3 STOPS: Tokyo &gt; Portland &gt; Sydney (7 Dec 2026)</div></div><div><strong>FM -&gt; WS (AS150321)</strong>, measurement 247753999<br><div class="stops stops-3">4 STOPS: Tokyo &gt; Sydney &gt; San Jose/San Francisco/Portland &gt; Sydney (3 Dec 2026)</div></div>
     <p><a href="https://pacific-peering.ieisi.org/scenic-routing">See it as a map</a>, updated monthly.</p>
@@ -508,7 +508,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
 
     <details class="section-toggle">
         <summary>Confirmed sub-optimal routes (RIS + Atlas both agree)
-            <span class="count">(205)</span></summary>
+            <span class="count">(206)</span></summary>
         <div class="detour-card">
             <div class="headline">NC -&gt; FJ
                 (AS4638): detours via MegaIX Sydney
@@ -681,7 +681,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">VU -&gt; AS
                 (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing)
                 (Portland)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; Los Angeles/San Jose/San Francisco/Portland (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; San Francisco Bay Area/Portland (15 Dec 2026)</div>
             <div>RIS observation count: 267
                 &middot; measurement 211613571</div>
             <details class="note"><summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward…</summary>Telecom Vanuatu (AS9249) -&gt; American Samoa (AS9751) -- the first corridor genuinely sourced from AS9249 to reach the target (the previous AS9249 firing, toward AS9471, dead-ended on the first address). Path: AS9249 -&gt; AS38442 (Vodafone Fiji) -&gt; AS4637 (Telstra Global) -&gt; AS11404 (Wave Broadband) -&gt; AS9751. Upstream of the target is AS11404, RIS-agreeing with an *exact* match (267) -- landing on the existing MP(AS7131)-&gt;AS adjacency (Wave Broadband&lt;-&gt;AS9751), a second independent confirmation. **A genuine improvement on that original entry**: this traceroute directly crosses a real, named exchange -- **Equinix San Jose** (`ixp_crossings` confirms it, `in_fishbowl: false`) -- where the original found no IXP crossing at all. A new external hub for this project (added `&quot;San Jose&quot;: (37.3382, -121.8863)` to `economy_coordinates.EXTERNAL_HUB_LATLON`), directly observed rather than inferred.</details>
@@ -841,7 +841,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">FM -&gt; WS
                 (AS17993): detours via AS174 (Cogent Communications) -- international transit
                 (Sydney)</div>
-            <div class="stops stops-2">2 STOPS: Tokyo &gt; Sydney (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Tokyo &gt; Sydney (15 Dec 2026)</div>
             <div>RIS observation count: 1455
                 &middot; measurement 212142988</div>
             <details class="note"><summary>**A genuinely new confirmed relationship for this target**: AS174(Cogent)&lt;-&gt;AS17993, distinct from the already-established AS6939(Hurricane Electric)&lt;-&gt;AS17993…</summary>**A genuinely new confirmed relationship for this target**: AS174(Cogent)&lt;-&gt;AS17993, distinct from the already-established AS6939(Hurricane Electric)&lt;-&gt;AS17993 adjacency (RIS count ~150 in earlier entries). `AS139759 -&gt; AS9246 -&gt; AS4637 (Telstra Global) -&gt; AS1299 (Arelion) -&gt; AS174 -&gt; AS17993`, RIS agrees exactly (1,455) -- a much larger observation count, consistent with AS174 being AS17993&#x27;s dominant real neighbor (checked directly: AS17993&#x27;s full list is `{174: 9774, 6939: 1146, 9241: 163, ...}`, Cogent clearly dominant). `has_routing_loop` False on all 3 probes.</details>
@@ -965,7 +965,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">NC -&gt; AS
                 (AS23657): detours via be2378.ccr51.pdx02.atlas.cogentco.com (router in Portland, no IXP crossing)
                 (Portland)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; San Francisco/Portland (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; San Francisco/Portland (15 Dec 2026)</div>
             <div>RIS observation count: 329
                 &middot; measurement 212119894</div>
             <details class="note"><summary>New Caledonia (AS45345) -&gt; Blue Sky Communications (AS23657) [name corrected 2026-10-22: originally labelled American Samoa Telecommunications Authority, which…</summary>New Caledonia (AS45345) -&gt; Blue Sky Communications (AS23657) [name corrected 2026-10-22: originally labelled American Samoa Telecommunications Authority, which is AS9751] -- **the first-ever confirmation of the AS17993(Vodafone Samoa)&lt;-&gt;AS23657 adjacency**, no prior entry for this target ASN existed anywhere in the project. Fully contiguous on all 3 probes: `AS45345 -&gt; AS18200 (OPT-NC) -&gt; AS17993 (Vodafone Samoa) -&gt; AS23657`, RIS-agreeing with the identical exact match (329) -- checked AS23657&#x27;s full RIS neighbor list directly: `{174 (Cogent): 11905, 6939 (Hurricane Electric): 1422, 17993 (Vodafone Samoa): 329}`, an exact match to what this traceroute found, and a genuinely real in-region relationship (Samoa&#x27;s own carrier serving American Samoa) rather than a global transit giant. Crosses **Equinix Sydney** directly (`ixp_crossings` confirms it, member AS17993, both hops 4 and 5 land inside the registered LAN prefix -- `45.127.172.0/22`, this project&#x27;s own `ixp_lan_registry` entry for ix_id 94). **`has_routing_loop` correctly flagged `True` on all 3 probes** -- hops 4 and 5 both resolve to the identical address `45.127.173.64`, inside that same registered Equinix Sydney LAN prefix -- an ordinary IXP-fabric router answering twice at consecutive TTLs (same class of harmless artifact as this project&#x27;s prior silent-IXP-boundary dead ends, just manifesting as a repeated address instead of silence, confirmed independently via PeeringDB (peeringdb.com/ix/94) rather than assumed). Not a newly-discovered loop-prone network -- the same, already-registered Equinix Sydney fabric this project crosses constantly elsewhere.
@@ -1065,7 +1065,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">FJ -&gt; MH
                 (AS24439): detours via if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)
                 (Tokyo)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (15 Dec 2026)</div>
             <div>RIS observation count: 997
                 &middot; measurement 212094707</div>
             <details class="note"><summary>University of the South Pacific (AS24390, Fiji) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh FJ&lt;-&gt;MH pair, a ninth independent confirmation of the…</summary>University of the South Pacific (AS24390, Fiji) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh FJ&lt;-&gt;MH pair, a ninth independent confirmation of the AS6453(Tata)&lt;-&gt;AS24439 adjacency (after GU, MP, VU, PF, CK, PG, PW, TV). `AS24390 -&gt; AS7575 (AARNet) -&gt; AS2914 (NTT) -&gt; AS6453`, target never resolved, RIS-agreeing with the identical exact match (997). NTT (AS2914) is a genuinely new intermediate carrier for this adjacency (every prior entry used Hurricane Electric or Cogent). Kept `detour_hub` as Los Angeles, matching the dominant already-verified attribution for this adjacency (the TV entry&#x27;s real hostname evidence). `has_routing_loop` correctly returned `False`.</details>
@@ -1097,7 +1097,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">NC -&gt; MH
                 (AS24439): detours via if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)
                 (Tokyo)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (15 Dec 2026)</div>
             <div>RIS observation count: 997
                 &middot; measurement 212128886</div>
             <details class="note"><summary>New Caledonia (AS45345) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh NC&lt;-&gt;MH pair, a tenth independent confirmation of the AS6453(Tata)&lt;-&gt;AS24439 adjacency…</summary>New Caledonia (AS45345) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh NC&lt;-&gt;MH pair, a tenth independent confirmation of the AS6453(Tata)&lt;-&gt;AS24439 adjacency (after GU, MP, VU, PF, CK, PG, PW, TV, FJ). `AS45345 -&gt; AS18200 (OPT-NC) -&gt; AS38195 (Superloop) -&gt; AS174 (Cogent) -&gt; AS6453`, target never resolved, RIS-agreeing with the identical exact match (997) on all 3 probes. Superloop and Cogent together are a genuinely new two-carrier combination for this adjacency. Kept `detour_hub` as Los Angeles, matching the dominant already-verified attribution. `has_routing_loop` correctly flagged `True` on all 3 probes -- hops 4 and 5 both resolve to `125.63.12.157`, inside Superloop&#x27;s (AS38195) own announced prefix (`125.63.0.0/19`, confirmed via RIPEstat), the same carrier already resolved at that hop position -- an ordinary intra-carrier router artifact (consecutive-TTL repeat), not a cross-network anomaly; not escalated.</details>
@@ -1121,7 +1121,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">PG -&gt; MH
                 (AS24439): detours via if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)
                 (Tokyo)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (15 Dec 2026)</div>
             <div>RIS observation count: 997
                 &middot; measurement 211965108</div>
             <details class="note"><summary>PNG DataCo (AS17828) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh PG&lt;-&gt;MH pair, a sixth independent confirmation of the AS6453(Tata)&lt;-&gt;AS24439 adjacency…</summary>PNG DataCo (AS17828) -&gt; Marshall Islands NTA ISP (AS24439) -- a fresh PG&lt;-&gt;MH pair, a sixth independent confirmation of the AS6453(Tata)&lt;-&gt;AS24439 adjacency (after GU, MP, VU, PF, CK). `AS17828 -&gt; AS4826 (Vocus Connect) -&gt; AS174 (Cogent) -&gt; AS6453`, target never resolved, RIS-agreeing with the identical *exact* match (997). **Geolocated with the `hop_geolocation` module from the start**, per the established discipline for this specific corridor: the resolved Tata hops (`64.86.252.141`, `180.87.9.2`, `180.87.60.178`) are the exact same addresses as the already-corrected PF and CK entries -- Los Angeles, then Piti, Guam. Kept `detour_hub` as Los Angeles, matching those corrected entries. Notable: this is the retry of the corridor that hit the earlier zero-probes-scheduled anomaly, now confirming that failure was genuinely transient.</details>
@@ -1253,7 +1253,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">PW -&gt; TO
                 (AS38198): detours via AS174 (Cogent Communications), via AS1299 (Telia) and AS4637 (Telstra Global) -- international transit
                 (Sydney)</div>
-            <div class="stops stops-2">AT LEAST 2 STOPS: Los Angeles &gt; Sydney (2 Dec 2026)</div>
+            <div class="stops stops-2">AT LEAST 2 STOPS: Los Angeles &gt; Sydney (15 Dec 2026)</div>
             <div>RIS observation count: 1321
                 &middot; measurement 212022541</div>
             <details class="note"><summary>Palau NCC (AS17893) -&gt; Digicel Tonga (AS38198) -- a fresh PW&lt;-&gt;TO pair, a seventh independent confirmation of the AS45355(Digicel Fiji)&lt;-&gt;AS38198 adjacency…</summary>Palau NCC (AS17893) -&gt; Digicel Tonga (AS38198) -- a fresh PW&lt;-&gt;TO pair, a seventh independent confirmation of the AS45355(Digicel Fiji)&lt;-&gt;AS38198 adjacency (after GU, MP, VU, PF, CK, PG) -- still AS38198&#x27;s only RIS-observed neighbor of consequence. `AS17893 -&gt; AS174 (Cogent) -&gt; AS1299 (Telia) -&gt; AS4637 (Telstra Global) -&gt; AS45355`, target technically reached (the same real, BGP-confirmed AS38198 address `202.43.12.5` one hop after the last AS45355 hop), separated by the usual routine silent boundary hop rather than a real gap. RIS-agreeing with the identical *exact* match (1,321). **Telia is a genuinely new intermediate carrier for this adjacency** (after Level 3/Lumen, Vocus Connect, Telstra domestic, Hurricane Electric, and SES ASTRA on prior entries). Telstra Global&#x27;s own hop confirms Sydney directly (`i-1053.sydp-core04.telstraglobal.net`), extra confirmation alongside the five prior entries&#x27; `detour_hub`.</details>
@@ -1405,7 +1405,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">FJ -&gt; FM
                 (AS45193): detours via Any2West
                 (Los Angeles)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; Los Angeles/Los Angeles and Silicon Valley (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Los Angeles and Silicon Valley (15 Dec 2026)</div>
             <div>RIS observation count: 1681
                 &middot; measurement 212097709</div>
             <details class="note"><summary>University of the South Pacific (AS24390, Fiji) -&gt; a fourth FSM Telecommunications Corporation sibling ASN (AS45193) -- a fresh FJ&lt;-&gt;FM pair, a fifth…</summary>University of the South Pacific (AS24390, Fiji) -&gt; a fourth FSM Telecommunications Corporation sibling ASN (AS45193) -- a fresh FJ&lt;-&gt;FM pair, a fifth independent confirmation of the direct AS139759&lt;-&gt;AS45193 adjacency (after PF, CK, PG, TV). `AS24390 -&gt; AS7575 (AARNet) -&gt; AS9246 (Teleguam Holdings/GTA) -&gt; AS139759 -&gt; AS45193`, fully contiguous -- the literal target resolves directly again, RIS-agreeing with the identical exact match (1,681). Crosses Any2West directly, the same exchange as every prior confirmation. Notable: this same tranche&#x27;s prior corridor (FJ-&gt;AS38875, FSM&#x27;s other sibling) landed on the identical AS9246-&gt;AS139759 chain but stayed unconfirmed (candidate only), the same structural distinction already documented for the TV-sourced pair. `has_routing_loop` correctly returned `False`.</details>
@@ -1445,7 +1445,7 @@ footer.about h2 { border-bottom: none; margin-top: 0; font-size: 0.95rem; color:
             <div class="headline">TV -&gt; FM
                 (AS45193): detours via Any2West
                 (Los Angeles)</div>
-            <div class="stops stops-2">2 STOPS: Sydney &gt; San Jose/Los Angeles/Los Angeles and Silicon Valley (2 Dec 2026)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; San Jose/Los Angeles/Los Angeles and Silicon Valley (15 Dec 2026)</div>
             <div>RIS observation count: 1681
                 &middot; measurement 212067642</div>
             <details class="note"><summary>Tuvalu (AS23917) -&gt; a fourth FSM Telecommunications Corporation sibling ASN (AS45193) -- a fresh TV&lt;-&gt;FM pair, a fourth independent confirmation of the direct…</summary>Tuvalu (AS23917) -&gt; a fourth FSM Telecommunications Corporation sibling ASN (AS45193) -- a fresh TV&lt;-&gt;FM pair, a fourth independent confirmation of the direct AS139759&lt;-&gt;AS45193 adjacency (after PF, CK, PG). `AS23917 -&gt; AS9241 (FINTEL) -&gt; AS6939 (Hurricane Electric) -&gt; AS9246 (Teleguam Holdings/GTA) -&gt; AS139759 -&gt; AS45193`, fully contiguous -- the literal target resolves directly again, RIS-agreeing with the identical exact match (1,681). Crosses Any2West directly -- the same exchange as every prior confirmation of this relationship. Notable: this same tranche&#x27;s prior corridor (TV-&gt;AS38875, FSM&#x27;s other sibling) landed on the identical AS9246-&gt;AS139759 chain but stayed unconfirmed (candidate only, since AS38875&#x27;s real RIS neighbor is AS10130, not AS139759) -- here the direct AS139759&lt;-&gt;AS45193 pair is genuinely RIS-confirmed instead, the structural difference between this project&#x27;s `Confirmed` and `Candidate` shapes made concrete in one back-to-back pair of measurements.</details>
@@ -1993,10 +1993,10 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
             <div class="headline">FJ -&gt; NR
                 (AS141368): detours via MegaIX Sydney
                 (Sydney)</div>
-            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Tokyo (30 Nov 2026)</div>
+            <div class="stops stops-2">AT LEAST 2 STOPS: Sydney &gt; Tokyo (15 Dec 2026)</div>
             <div>RIS observation count: 0
                 &middot; measurement 231085325</div>
-            <details class="note"><summary>measurement 231085325 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131; RIS disagrees…</summary>measurement 231085325 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131; RIS disagrees. measurement 246309316 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131 -&gt; AS55722; RIS count 379; RIS agrees.</details>
+            <details class="note"><summary>measurement 231085325 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131; RIS disagrees…</summary>measurement 231085325 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131; RIS disagrees. measurement 246309316 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131 -&gt; AS55722; RIS count 379; RIS agrees. measurement 253607676 (from FJ); chain: AS141695 -&gt; AS4638 -&gt; AS45349 -&gt; AS6939 -&gt; AS7131 -&gt; AS55722; RIS count 378; RIS agrees.</details>
         </div><div class="detour-card">
             <div class="headline">PG -&gt; NR
                 (AS141368): detours via IX Australia Sydney (NSW-IX)
@@ -2165,12 +2165,20 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
             <div>RIS observation count: 361
                 &middot; measurement 212158151</div>
             <details class="note"><summary>Fourteenth direct confirmation of AS154100&lt;-&gt;AS14593 (Starlink)…</summary>Fourteenth direct confirmation of AS154100&lt;-&gt;AS14593 (Starlink). `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS14593`, RIS agrees exactly (361). `has_routing_loop` False.</details>
+        </div><div class="detour-card">
+            <div class="headline">VU -&gt; KI
+                (AS154100): detours via if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing)
+                (Tokyo)</div>
+            <div class="stops stops-2">2 STOPS: Sydney &gt; Tokyo (15 Dec 2026)</div>
+            <div>RIS observation count: 651
+                &middot; measurement 253626082</div>
+            <details class="note"><summary>measurement 253626082 (from VU); chain: AS45935 -&gt; AS45495 -&gt; AS15830 -&gt; AS4826 -&gt; AS174 -&gt; AS6453 -&gt; AS154100; RIS count 651; RIS agrees.</summary>measurement 253626082 (from VU); chain: AS45935 -&gt; AS45495 -&gt; AS15830 -&gt; AS4826 -&gt; AS174 -&gt; AS6453 -&gt; AS154100; RIS count 651; RIS agrees.</details>
         </div>
     </details>
 
     <details class="section-toggle">
         <summary>Confirmed local transit (RIS + Atlas both agree, stays in-fishbowl)
-            <span class="count">(54)</span></summary>
+            <span class="count">(56)</span></summary>
         <div class="transit-card">
             <div class="headline">AS141695 (Pacific Community,
                 FJ) -&gt; AS4638
@@ -2274,7 +2282,7 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
             <div>RIS observation count: 1875
                 &middot; measurement 213186840
                 &middot; vantage point PG</div>
-            <details class="note"><summary>measurement 213186840 (from PG); chain: AS17828; RIS count 1875; RIS agrees…</summary>measurement 213186840 (from PG); chain: AS17828; RIS count 1875; RIS agrees. measurement 218709879 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828; RIS count 1875; RIS agrees. measurement 221441668 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828; RIS count 1875; RIS agrees. measurement 227790808 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1581; RIS agrees. measurement 230524072 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1877; RIS agrees. measurement 233083413 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1877; RIS agrees. measurement 234376179 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1857; RIS agrees. measurement 237475896 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1857; RIS agrees. measurement 240076485 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1852; RIS agrees. measurement 241341889 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1852; RIS agrees. measurement 244752041 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 247524540 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 248607448 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 250836877 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1863; RIS agrees.</details>
+            <details class="note"><summary>measurement 213186840 (from PG); chain: AS17828; RIS count 1875; RIS agrees…</summary>measurement 213186840 (from PG); chain: AS17828; RIS count 1875; RIS agrees. measurement 218709879 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828; RIS count 1875; RIS agrees. measurement 221441668 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828; RIS count 1875; RIS agrees. measurement 227790808 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1581; RIS agrees. measurement 230524072 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1877; RIS agrees. measurement 233083413 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1877; RIS agrees. measurement 234376179 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1857; RIS agrees. measurement 237475896 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1857; RIS agrees. measurement 240076485 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1852; RIS agrees. measurement 241341889 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1852; RIS agrees. measurement 244752041 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 247524540 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 248607448 (from NU); chain: AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1858; RIS agrees. measurement 250836877 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS17828 -&gt; AS38009; RIS count 1863; RIS agrees. measurement 253610018 (from TV); chain: AS23917 -&gt; AS9241 -&gt; AS6939 -&gt; AS17828 -&gt; AS38009; RIS count 1863; RIS agrees.</details>
         </div><div class="transit-card">
             <div class="headline">AS45355 (Digicel Fiji Limited,
                 FJ) -&gt; AS38198
@@ -2282,7 +2290,7 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
             <div>RIS observation count: 1321
                 &middot; measurement 221439393
                 &middot; vantage point MP</div>
-            <details class="note"><summary>measurement 221439393 (from MP); chain: AS7131 -&gt; AS6453 -&gt; AS4637 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees…</summary>measurement 221439393 (from MP); chain: AS7131 -&gt; AS6453 -&gt; AS4637 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees. measurement 231752061 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1317; RIS agrees. measurement 239438929 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1317; RIS agrees. measurement 246954885 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees. measurement 252966427 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1313; RIS agrees.</details>
+            <details class="note"><summary>measurement 221439393 (from MP); chain: AS7131 -&gt; AS6453 -&gt; AS4637 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees…</summary>measurement 221439393 (from MP); chain: AS7131 -&gt; AS6453 -&gt; AS4637 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees. measurement 231752061 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1317; RIS agrees. measurement 239438929 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1317; RIS agrees. measurement 246954885 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1321; RIS agrees. measurement 252966427 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1313; RIS agrees. measurement 252965042 (from MP); chain: AS7131 -&gt; AS6939 -&gt; AS45355 -&gt; AS38198; RIS count 1313; RIS agrees.</details>
         </div><div class="transit-card">
             <div class="headline">AS38800 (Digicel Samoa Ltd,
                 WS) -&gt; AS38227
@@ -2316,13 +2324,21 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
                 &middot; vantage point NC</div>
             <details class="note"><summary>measurement 213190028 (from NC); chain: AS56089 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees…</summary>measurement 213190028 (from NC); chain: AS56089 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 213190028 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 213190028 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 213458978 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 213458978 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 213458978 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 667; RIS agrees. measurement 229792921 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 557; RIS agrees. measurement 229792921 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 557; RIS agrees. measurement 229792921 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 557; RIS agrees. measurement 236864946 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 658; RIS agrees. measurement 236864946 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 658; RIS agrees. measurement 236864946 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 658; RIS agrees. measurement 244176989 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 661; RIS agrees. measurement 244176989 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 661; RIS agrees. measurement 244176989 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 661; RIS agrees. measurement 250250800 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 665; RIS agrees. measurement 250250800 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 665; RIS agrees. measurement 250250800 (from NC); chain: AS45345 -&gt; AS18200 -&gt; AS45461; RIS count 665; RIS agrees.</details>
         </div><div class="transit-card">
+            <div class="headline">AS45935 (Wantok Network Limited,
+                VU) -&gt; AS45495
+                (Interchange Ltd., VU)</div>
+            <div>RIS observation count: 1660
+                &middot; measurement 253612941
+                &middot; vantage point VU</div>
+            <details class="note"><summary>measurement 253612941 (from VU); chain: AS45935; RIS count 1660; RIS agrees.</summary>measurement 253612941 (from VU); chain: AS45935; RIS count 1660; RIS agrees.</details>
+        </div><div class="transit-card">
             <div class="headline">AS139609 (Solomon Islands Submarine Cable Company,
                 SB) -&gt; AS45891
                 (Solomon Telekom Co Ltd, SB)</div>
             <div>RIS observation count: 1652
                 &middot; measurement 213458961
                 &middot; vantage point PG</div>
-            <details class="note"><summary>measurement 213458961 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131…</summary>measurement 213458961 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 216155931 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 216157010 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 218709381 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 218710314 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221441311 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 221442051 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 224429318 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 224429815 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 224429815 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 227407797 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 227407797 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 227407996 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 228738513 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 228738513 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 233087038 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688546 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 235636917 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 235636917 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240679685 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240685228 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 245843180 (from MH); chain: AS24439 -&gt; AS6453 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 247528383 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 248065837 (from FM); chain: AS38875 -&gt; AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 248065874 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 249643028 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 249643028 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees.</details>
+            <details class="note"><summary>measurement 213458961 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131…</summary>measurement 213458961 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 216155931 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 216157010 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 218709381 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 218710314 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221441311 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 221442035 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 221442051 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees; loop noted (loop at 103.142.98.131 (SISCC&#x27;s (AS139609) own address space -- the loop-history address 103.142.98.131 ...)). measurement 224429318 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 224429815 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 224429815 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 227407797 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 227407797 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 227407996 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 228738513 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 228738513 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1387; RIS agrees. measurement 233087038 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688546 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 233688511 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1652; RIS agrees. measurement 235636917 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 235636917 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240679685 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240684611 (from FM); chain: AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 240685228 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1635; RIS agrees. measurement 245843180 (from MH); chain: AS24439 -&gt; AS6453 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 247528383 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 248065837 (from FM); chain: AS38875 -&gt; AS139759 -&gt; AS9246 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 248065874 (from PG); chain: AS17828 -&gt; AS4826 -&gt; AS1221 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 249643028 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 249643028 (from GU); chain: AS3605 -&gt; AS3356 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees. measurement 253610335 (from PW); chain: AS17893 -&gt; AS174 -&gt; AS1299 -&gt; AS4637 -&gt; AS139609; RIS count 1645; RIS agrees.</details>
         </div><div class="transit-card">
             <div class="headline">AS7131 (PTI Pacifica Inc.,
                 MP) -&gt; AS55722
@@ -2395,6 +2411,14 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
                 &middot; measurement 219586621
                 &middot; vantage point FJ</div>
             <details class="note"><summary>measurement 219586621 (from FJ); chain: AS141695 -&gt; AS4638; RIS count 335; RIS agrees…</summary>measurement 219586621 (from FJ); chain: AS141695 -&gt; AS4638; RIS count 335; RIS agrees. measurement 231094621 (from FJ); chain: AS141695 -&gt; AS4638; RIS count 333; RIS agrees.</details>
+        </div><div class="transit-card">
+            <div class="headline">AS45495 (Interchange Ltd.,
+                VU) -&gt; AS132254
+                (PRIMA DC LIMITED, VU)</div>
+            <div>RIS observation count: 662
+                &middot; measurement 253616122
+                &middot; vantage point VU</div>
+            <details class="note"><summary>measurement 253616122 (from VU); chain: AS45935 -&gt; AS45495 -&gt; AS132254; RIS count 662; RIS agrees.</summary>measurement 253616122 (from VU); chain: AS45935 -&gt; AS45495 -&gt; AS132254; RIS count 662; RIS agrees.</details>
         </div><div class="transit-card">
             <div class="headline">AS154100 (BNL Tarawa,
                 KI) -&gt; AS132486
@@ -2616,7 +2640,7 @@ Twelfth confirmation of AS139609(SISCC)&lt;-&gt;AS45891. `AS55885 -&gt; AS9471 -
 
     <details class="section-toggle">
         <summary>Candidate peering (strong traceroute signal, RIS disagrees &mdash; unconfirmed)
-            <span class="count">(43)</span></summary>
+            <span class="count">(45)</span></summary>
         <div class="candidate-card">
             <div class="headline">AS7131 (PTI Pacifica Inc.,
                 MP) -&gt; AS3605
@@ -2894,6 +2918,14 @@ NU(AS55885) -&gt; AS38875: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS9246 -&gt;
                 &middot; vantage point VU</div>
             <details class="note"><summary>measurement 213192774 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees…</summary>measurement 213192774 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees. measurement 213192774 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees. measurement 228740459 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees. measurement 236240685 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees. measurement 249645588 (from VU); chain: AS9249 -&gt; AS132228; RIS disagrees.</details>
         </div><div class="candidate-card">
+            <div class="headline">AS45935 (Wantok Network Limited,
+                VU) -&gt; AS132228
+                (Vanuatu Government, VU)</div>
+            <div>Traceroute agreement: 1/1 probes
+                &middot; measurement 253615542
+                &middot; vantage point VU</div>
+            <details class="note"><summary>measurement 253615542 (from VU); chain: AS45935 -&gt; AS132228; RIS disagrees.</summary>measurement 253615542 (from VU); chain: AS45935 -&gt; AS132228; RIS disagrees.</details>
+        </div><div class="candidate-card">
             <div class="headline">AS9249 (Telecom Vanuatu Limited,
                 VU) -&gt; AS132429
                 (Digicel Vanuatu LTD, VU)</div>
@@ -2918,13 +2950,21 @@ NU(AS55885) -&gt; AS38875: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS9246 -&gt;
                 &middot; vantage point VU</div>
             <details class="note"><summary>measurement 213196571 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees…</summary>measurement 213196571 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees. measurement 213196571 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees. measurement 229248163 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees. measurement 236242742 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees. measurement 244175732 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees. measurement 250249530 (from VU); chain: AS9249 -&gt; AS132797; RIS disagrees.</details>
         </div><div class="candidate-card">
+            <div class="headline">AS45935 (Wantok Network Limited,
+                VU) -&gt; AS132797
+                (Vanuatu Internet Exchange (VIX), VU)</div>
+            <div>Traceroute agreement: 1/1 probes
+                &middot; measurement 253622346
+                &middot; vantage point VU</div>
+            <details class="note"><summary>measurement 253622346 (from VU); chain: AS45935 -&gt; AS132797; RIS disagrees.</summary>measurement 253622346 (from VU); chain: AS45935 -&gt; AS132797; RIS disagrees.</details>
+        </div><div class="candidate-card">
             <div class="headline">AS132228 (Vanuatu Government,
                 VU) -&gt; AS133383
                 (Vanuatu Government, VU)</div>
             <div>Traceroute agreement: 2/2 probes
                 &middot; measurement 213197674
                 &middot; vantage point VU</div>
-            <details class="note"><summary>measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees…</summary>measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 229249276 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 236245662 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 244176980 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 250250812 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees.</details>
+            <details class="note"><summary>measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees…</summary>measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 213197674 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 229249276 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 236245662 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 244176980 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 250250812 (from VU); chain: AS9249 -&gt; AS132228 -&gt; AS133383; RIS disagrees. measurement 253622846 (from VU); chain: AS45935 -&gt; AS132228 -&gt; AS133383; RIS disagrees.</details>
         </div><div class="candidate-card">
             <div class="headline">AS141197 (Pacific Community,
                 NC) -&gt; AS136402
@@ -3087,7 +3127,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
     <h2>ASPA progress (draft-ietf-sidrops-aspa-profile, upstream-authorization adoption)</h2>
     <p class="section-intro">
         <strong>23 of 163</strong> in-scope ASNs
-        now publish an ASPA record (4630 total across the
+        now publish an ASPA record (4655 total across the
         whole internet, per Cloudflare Radar). Adoption is still early &mdash; absence
         means "not published yet," not "no real upstream." Per economy: how many of its
         own ASNs publish a record, and the distinct upstream ASNs those records declare,
@@ -3157,7 +3197,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
 
     <h2>ROV enforcement (Cloudflare RPKI-invalid test, weekly)</h2>
     <p class="section-intro">
-        Latest run <strong>2026-12-08</strong>. Every connected probe traces
+        Latest run <strong>2026-12-15</strong>. Every connected probe traces
         Cloudflare's RPKI-valid and RPKI-invalid test prefixes; where the valid one answers but
         the invalid one dies, something on that path drops invalid routes. Where ASPA above counts
         who has <em>published</em> route-security data, this shows whose paths actually
@@ -3168,13 +3208,13 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
     </p>
     <table>
         <thead><tr><th>CC</th><th>Name</th><th>ASNs</th><th>Probes</th><th>IPv4</th><th>IPv6</th></tr></thead>
-        <tbody><tr><td>CK</td><td>Cook Islands</td><td>1</td><td>2</td><td>0/2/0</td><td>&ndash;</td></tr><tr><td>FJ</td><td>Fiji</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>FM</td><td>Micronesia, Federated States of</td><td>3</td><td>4</td><td>0/3/1</td><td>0/1/0</td></tr><tr><td>GU</td><td>Guam</td><td>6</td><td>10</td><td>1/9/0</td><td>1/2/0</td></tr><tr><td>KI</td><td>Kiribati</td><td>1</td><td>2</td><td>0/2/0</td><td>0/0/2</td></tr><tr><td>MH</td><td>Marshall Islands</td><td>1</td><td>1</td><td>1/0/0</td><td>&ndash;</td></tr><tr><td>MP</td><td>Northern Mariana Islands</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>NC</td><td>New Caledonia</td><td>2</td><td>5</td><td>5/0/0</td><td>3/0/0</td></tr><tr><td>NR</td><td>Nauru</td><td>1</td><td>1</td><td>0/1/0</td><td>0/1/0</td></tr><tr><td>NU</td><td>Niue</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>PF</td><td>French Polynesia</td><td>2</td><td>7</td><td>0/7/0</td><td>1/0/1</td></tr><tr><td>PG</td><td>Papua New Guinea</td><td>1</td><td>2</td><td>0/2/0</td><td>&ndash;</td></tr><tr><td>PW</td><td>Palau</td><td>1</td><td>1</td><td>0/1/0</td><td>0/1/0</td></tr><tr><td>TO</td><td>Tonga</td><td>2</td><td>2</td><td>2/0/0</td><td>&ndash;</td></tr><tr><td>TV</td><td>Tuvalu</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>VU</td><td>Vanuatu</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr></tbody>
+        <tbody><tr><td>CK</td><td>Cook Islands</td><td>1</td><td>2</td><td>0/2/0</td><td>&ndash;</td></tr><tr><td>FJ</td><td>Fiji</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>FM</td><td>Micronesia, Federated States of</td><td>3</td><td>4</td><td>0/4/0</td><td>0/1/0</td></tr><tr><td>GU</td><td>Guam</td><td>7</td><td>10</td><td>2/8/0</td><td>1/2/0</td></tr><tr><td>KI</td><td>Kiribati</td><td>1</td><td>2</td><td>0/2/0</td><td>0/0/2</td></tr><tr><td>MH</td><td>Marshall Islands</td><td>2</td><td>2</td><td>2/0/0</td><td>0/1/0</td></tr><tr><td>MP</td><td>Northern Mariana Islands</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>NC</td><td>New Caledonia</td><td>2</td><td>5</td><td>5/0/0</td><td>3/0/0</td></tr><tr><td>NR</td><td>Nauru</td><td>1</td><td>1</td><td>0/1/0</td><td>0/1/0</td></tr><tr><td>NU</td><td>Niue</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>PF</td><td>French Polynesia</td><td>2</td><td>7</td><td>0/7/0</td><td>2/0/0</td></tr><tr><td>PG</td><td>Papua New Guinea</td><td>1</td><td>2</td><td>0/2/0</td><td>&ndash;</td></tr><tr><td>PW</td><td>Palau</td><td>1</td><td>1</td><td>0/1/0</td><td>0/1/0</td></tr><tr><td>TO</td><td>Tonga</td><td>2</td><td>2</td><td>2/0/0</td><td>&ndash;</td></tr><tr><td>TV</td><td>Tuvalu</td><td>1</td><td>1</td><td>0/1/0</td><td>&ndash;</td></tr><tr><td>VU</td><td>Vanuatu</td><td>2</td><td>2</td><td>0/2/0</td><td>&ndash;</td></tr></tbody>
     </table>
     <p>Not testable (no connected probe): AS, SB, WF, WS</p>
     <p>Where invalid traces died (last network reached; it or its upstream dropped the route):</p>
-    <ul><li>IPv4 &mdash; AS18200: 4 probe(s)</li><li>IPv6 &mdash; AS18200: 3 probe(s)</li><li>IPv4 &mdash; AS141197: 1 probe(s)</li><li>IPv4 &mdash; AS24390: 1 probe(s)</li><li>IPv4 &mdash; AS45355: 1 probe(s)</li><li>IPv6 &mdash; AS3257: 1 probe(s)</li><li>IPv6 &mdash; before the first public hop: 1 probe(s)</li><li>IPv4 &mdash; AS140627: 1 probe(s)</li><li>IPv4 &mdash; AS6453: 1 probe(s)</li></ul>
-    <p>Valid and invalid traces left via different upstreams (a sign one of them drops the invalid route):</p><ul><li>PG probe 1087 (IPv4): valid via AS4826, invalid via AS7474</li><li>PG probe 50365 (IPv4): valid via AS4826, invalid via AS7474</li><li>FJ probe 60575 (IPv4): valid via AS45355, invalid via AS4638</li></ul>
-    <p class="section-intro">Measurements: {&#x27;v4&#x27;: [250258341, 250260288], &#x27;v6&#x27;: [250260955, 250263234]}.
+    <ul><li>IPv4 &mdash; AS18200: 3 probe(s)</li><li>IPv6 &mdash; AS18200: 3 probe(s)</li><li>IPv6 &mdash; AS3257: 2 probe(s)</li><li>IPv4 &mdash; AS6453: 2 probe(s)</li><li>IPv4 &mdash; AS141197: 1 probe(s)</li><li>IPv4 &mdash; AS45345: 1 probe(s)</li><li>IPv4 &mdash; AS24390: 1 probe(s)</li><li>IPv4 &mdash; AS45355: 1 probe(s)</li><li>IPv6 &mdash; before the first public hop: 1 probe(s)</li><li>IPv4 &mdash; before the first public hop: 1 probe(s)</li><li>IPv4 &mdash; AS140627: 1 probe(s)</li></ul>
+    <p>Valid and invalid traces left via different upstreams (a sign one of them drops the invalid route):</p><ul><li>PG probe 1087 (IPv4): valid via AS4826, invalid via AS7474</li><li>PG probe 50365 (IPv4): valid via AS4826, invalid via AS7474</li><li>FJ probe 60575 (IPv4): valid via AS4826, invalid via AS7474</li></ul>
+    <p class="section-intro">Measurements: {&#x27;v4&#x27;: [253631158, 253633874], &#x27;v6&#x27;: [253634989, 253636027]}.
         Detail: <code>outputs/reports/rov_cloudflare.txt</code></p>
 
     <h2>IPv6 coverage</h2>
@@ -3184,7 +3224,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
         <strong>45 of 163</strong> in-scope ASNs
         have at least one RIS-observed IPv6-originated prefix.
         <strong>8 of 42</strong> connected
-        Atlas probes work over IPv6 (5 more are
+        Atlas probes work over IPv6 (6 more are
         IPv6-capable but tagged as not working).
     </p>
     <table>
@@ -3430,7 +3470,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>VIX.VU</td><td>Port Vila</td>
             <td>VU</td><td><span class="bool-true">in-fishbowl</span></td>
             <td>2</td>
-            <td>3</td>
+            <td>4</td>
             <td>VU</td>
         </tr></tbody>
     </table>
@@ -3451,7 +3491,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>KI</td><td>Kiribati</td>
             <td>Micronesia</td>
             <td>6</td><td>0</td><td>0</td>
-            <td>15</td>
+            <td>14</td>
         </tr><tr>
             <td>WF</td><td>Wallis and Futuna</td>
             <td>Polynesia</td>
@@ -3523,11 +3563,6 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>40</td><td>10</td><td>2</td>
             <td>1</td>
         </tr><tr>
-            <td>VU</td><td>Vanuatu</td>
-            <td>Melanesia</td>
-            <td>11</td><td>5</td><td>2</td>
-            <td>1</td>
-        </tr><tr>
             <td>FM</td><td>Micronesia, Federated States of</td>
             <td>Micronesia</td>
             <td>6</td><td>6</td><td>4</td>
@@ -3546,6 +3581,11 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
             <td>NU</td><td>Niue</td>
             <td>Polynesia</td>
             <td>2</td><td>1</td><td>1</td>
+            <td>0</td>
+        </tr><tr>
+            <td>VU</td><td>Vanuatu</td>
+            <td>Melanesia</td>
+            <td>11</td><td>5</td><td>2</td>
             <td>0</td>
         </tr></tbody>
     </table>
@@ -3717,7 +3757,7 @@ NU(AS55885) -&gt; AS150403: `AS55885 -&gt; AS9471 -&gt; AS6939 -&gt; AS139609 -&
         and the probe geo-audit.</p>
     <table>
         <thead><tr><th>CC</th><th>Probe</th><th>ASN</th><th>Status</th><th>Why</th></tr></thead>
-        <tbody><tr><td>FM</td><td>62046</td><td>AS14593</td><td>Connected</td><td>dual uplink: Atlas labels it Starlink from its control-plane address (14.1.90.35). Its traceroutes left via AS139759 FSM Telecom at &lt;2ms through 2026-10-02, but since 2026-10-20 they leave via Starlink (14.1.90.1, ~54ms). Kept as an AS139759 source (asn_probes.PROBE_ASN_OVERRIDES); corridor results whose first hop is Starlink are dropped, so it adds nothing to FM corridors until the site switches back</td></tr><tr><td>GU</td><td>60689</td><td>AS7131</td><td>Connected</td><td>ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP</td></tr><tr><td>GU</td><td>62689</td><td>AS7131</td><td>Connected</td><td>ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP</td></tr><tr><td>GU</td><td>65337</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>KI</td><td>1008228</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>KI</td><td>1008229</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>PF</td><td>23002</td><td>AS2200</td><td>Connected</td><td>Renater (AS2200): backhauls straight to metropolitan France (~500ms), never touches Pacific transit</td></tr><tr><td>TO</td><td>11691</td><td>AS24390</td><td>Connected</td><td>ASN registered Fiji but probe physically in Tonga (geo-audit): counts as a TO vantage point, not FJ; USP (AS24390, registered FJ): regional academic network via AARNet (Australia), not a local commercial carrier; valid source, path unverified</td></tr></tbody>
+        <tbody><tr><td>FM</td><td>62046</td><td>AS14593</td><td>Connected</td><td>dual uplink: Atlas labels it Starlink from its control-plane address (14.1.90.35). Its traceroutes left via AS139759 FSM Telecom at &lt;2ms through 2026-10-02, but since 2026-10-20 they leave via Starlink (14.1.90.1, ~54ms). Kept as an AS139759 source (asn_probes.PROBE_ASN_OVERRIDES); corridor results whose first hop is Starlink are dropped, so it adds nothing to FM corridors until the site switches back</td></tr><tr><td>GU</td><td>60689</td><td>AS7131</td><td>Connected</td><td>ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP</td></tr><tr><td>GU</td><td>62689</td><td>AS7131</td><td>Disconnected</td><td>ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP</td></tr><tr><td>GU</td><td>65337</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>KI</td><td>1008228</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>KI</td><td>1008229</td><td>AS14593</td><td>Connected</td><td>Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy</td></tr><tr><td>PF</td><td>23002</td><td>AS2200</td><td>Connected</td><td>Renater (AS2200): backhauls straight to metropolitan France (~500ms), never touches Pacific transit</td></tr><tr><td>TO</td><td>11691</td><td>AS24390</td><td>Connected</td><td>ASN registered Fiji but probe physically in Tonga (geo-audit): counts as a TO vantage point, not FJ; USP (AS24390, registered FJ): regional academic network via AARNet (Australia), not a local commercial carrier; valid source, path unverified</td></tr></tbody>
     </table>
 
     <footer class="about">

@@ -1124,3 +1124,45 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #171 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-14T15:14:46.246749+00:00
 
+## AS7131 (MP) -> AS38198 (TO)
+- measurement: 252965042
+- reason: detour hub differs from the filed finding
+- detail: finding #92 is filed via Sydney; this run left the region via San Jose (be7.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:04:10.586471+00:00
+
+## AS45345 (NC) -> AS152706 (NR)
+- measurement: 253609847
+- reason: detour hub differs from the filed finding
+- detail: finding #172 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:13:41.775325+00:00
+
+## AS9249 (VU) -> AS45879 (WF)
+- measurement: 253610174
+- reason: detour hub differs from the filed finding
+- detail: finding #129 is filed via Tokyo; this run left the region via Sydney (i-91.sydp-core04.telstraglobal.net (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:13:53.485973+00:00
+
+## AS17828 (PG) -> AS45879 (WF)
+- measurement: 253610383
+- reason: detour hub differs from the filed finding
+- detail: finding #126 is filed via Los Angeles; this run left the region via Sydney (be2.bdr02.syd11.nsw.vocus.network (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:13:58.811713+00:00
+
+## AS45345 (NC) -> AS45879 (WF)
+- measurement: 253612164
+- reason: detour hub differs from the filed finding
+- detail: finding #123 is filed via Los Angeles; this run left the region via Sydney (Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:16:54.015933+00:00
+
+## AS23917 (TV) -> AS45879 (WF)
+- measurement: 253612933
+- reason: detour hub differs from the filed finding
+- detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-15T15:20:04.612318+00:00
+
+## AS45935 (VU) -> AS45495 (VU)
+- measurement: 253612941
+- reason: unrecognized routing loop
+- detail: probe 1069: loop involving address 180.222.211.6, not in known_anomalies.py
+- flagged: 2026-12-15T15:20:09.745402+00:00
+

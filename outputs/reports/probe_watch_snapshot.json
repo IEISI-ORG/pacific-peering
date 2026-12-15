@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T15:01:08.884372+00:00",
+ "at": "2026-12-15T15:00:41.432039+00:00",
  "pending_trace": [
   32810
  ],
@@ -56,6 +56,12 @@
    "asn_v4": 55722,
    "asn_v6": 55722,
    "cc": "NR",
+   "status": "Connected"
+  },
+  "1069": {
+   "asn_v4": 45935,
+   "asn_v6": null,
+   "cc": "VU",
    "status": "Connected"
   },
   "1087": {
@@ -188,7 +194,7 @@
    "asn_v4": 7131,
    "asn_v6": null,
    "cc": "GU",
-   "status": "Connected"
+   "status": "Disconnected"
   },
   "63050": {
    "asn_v4": 45345,
