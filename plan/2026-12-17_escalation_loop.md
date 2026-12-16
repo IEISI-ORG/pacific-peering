@@ -33,7 +33,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | needs ruling |
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | needs ruling |
-| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | todo |
+| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | needs ruling |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | todo |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | todo |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | todo |
@@ -94,3 +94,12 @@ Asked 2026-12-17 and not yet answered:
 - Rehearsed with `classify_corridor` on two tree copies: with Sydney, 254416983 corroborates #170;
   with the filed Tokyo (control) it escalates. 254418372 corroborates #173 as Los Angeles in both.
 - #170 has no open entry yet; its next rotation will raise one unless it is relabelled first.
+
+### 5. #31 (needs ruling: unchanged, Portland)
+
+- No run since the triage. The latest cached run, 252961468 (12-14), goes AARNet Sydney, AARNet
+  Seattle, Wave, 216.243.25.207, ASTCA.
+- Rechecked pings 248206248 and 248206260: 174.127.138.44 and 174.127.150.87 answer in under
+  1.4 ms from three Portland probes and about 4.6 ms from a Seattle probe.
+- 216.243.25.207, after those two, is about 92 ms further on. The 12-03 note (248206268) puts it
+  at the American Samoa end of Wave's link, so Portland is the last city outside the region.
