@@ -356,6 +356,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reported: 2026-10-27T05:00:58Z to APNIC (Dave Phelan, dave.phelan@apnic.net) from terry@ieisi.org, thread 1a17bb8c4babafa5; awaiting reply
 - detail: 2026-10-28 23:40Z Dave Phelan acknowledged ("I will have a dig and chat with the services team"); nothing since as of 2026-11-24. RIPEstat 2026-11-23: 103.21.248.0/22 still origin AS132462, 321/322 RIS peers, all 326 bgp-state paths end `38008 45904 132462`; 103.36.150.0/23 RIB paths all via AS6453 (forged path still not winning). Owner decisions on AS132462 exclusion and finding #15 don't depend on APNIC's answer.
 - detail: 2026-11-24 RIPEstat bgp-updates: no `38008 45904 152706` announcement since 2026-10-26 (zero 10-27..11-24); all 434 updates 11-17..11-24 via AS6453. Stays open until APNIC answers; reminder sent 2026-11-24T05:58Z (terry@ieisi.org thread 1a17bb8c4babafa5, message 1a20c227825fc1d9); awaiting reply.
+- detail: 2026-12-16: RIS now shows AS14593 as a second upstream of AS152706, but its ASPA still lists only AS6453, so the Starlink paths are ASPA-invalid.
 
 ## Finding #15 (PG AS38008 -> SB AS132462) -- AS38008 mislabelled as Telikom PNG
 - measurement: 212143004, 212158110, 213459523, 220513022
@@ -1104,6 +1105,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #174 is filed via Los Angeles; this run left the region via Sydney (MegaIX Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-13T15:10:30.686754+00:00
+- detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
 
 ## AS9471 (PF) -> AS17893 (PW)
 - measurement: 251620051
@@ -1123,6 +1125,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #171 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-14T15:14:46.246749+00:00
+- detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
 
 ## AS7131 (MP) -> AS38198 (TO)
 - measurement: 252965042
@@ -1135,6 +1138,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #172 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:13:41.775325+00:00
+- detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
 
 ## AS9249 (VU) -> AS45879 (WF)
 - measurement: 253610174
