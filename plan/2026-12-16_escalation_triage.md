@@ -26,7 +26,7 @@ through each one with the most probable fix to be tested").
 |---|-----|------|-------------------|------|--------|
 | 1 | P0 | #347 AS45935 -> AS45495 (VU), filed from a looping trace (2 entries) | Re-file on 253616122; an unrecognised loop must not file a finding from that probe. Re-file approved by the owner's "ok" to the question of 2026-12-16 | Regression test from 253612941; DB backup before the change | done |
 | 2 | P1 | Nauru hubs #171, #172, #174 now read Sydney | One routing change into AS152706: relabel all three to Sydney | Raw hops plus retests from each probe; rehearse with a control | needs ruling |
-| 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | todo |
+| 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | needs ruling |
 | 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | todo |
 | 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | todo |
 | 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | todo |
@@ -64,3 +64,18 @@ through each one with the most probable fix to be tested").
 - Untested, likely to flip on rotation: #170 (FM, Tokyo) and #173 (NU, Los Angeles).
 - Inference, not verified: RTT past Sydney is +9-13 ms from GU but about +200 ms from NC,
   so replies may return by another path.
+
+### 3. #31 TO -> AS9751 (needs ruling: add two routers, relabel to Portland)
+
+- Path in all 8 cached runs from probe 11691 (09-16 to 12-14): Suva -> AARNet Sydney ->
+  AARNet Seattle (`bdr1.seat.us`) -> Wave (AS11404) -> ASTCA. No San Jose hop in any.
+- Sydney was read because the Seattle and Wave `cr*-stack`/`cr*-fdcp` names match no
+  pattern, so the Sydney router was the last readable city.
+- `174.127.138.44` (cr2-fdcp) and `174.127.150.87` (cr1-fdcp) are already confirmed
+  Portland by ping (248206248, 248206260; under 1 ms).
+- Proposed: add both to `LOCATED_ROUTERS`, relabel #31 San Jose -> Portland.
+- Rehearsed on tree copies: current code reads Sydney; with the entries, runs that reach
+  the target read Portland and corroborate a Portland #31. The dark run stays inconclusive.
+- Effect on other detours' corroborating runs: #34 and #36 (both filed Portland) read
+  Portland where they read Los Angeles, Tokyo or nothing. No finding moves away from its
+  filed city. No Seattle pattern is needed for this.

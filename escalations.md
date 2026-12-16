@@ -1119,6 +1119,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #31 is filed via San Jose; this run left the region via Sydney (et-1-1-0.pe1.rsby.nsw.aarnet.net.au (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-14T15:08:41.088919+00:00
+- detail: 2026-12-16 triage: Sydney is a misread; the path continues Seattle -> Wave (ping-confirmed Portland) -> target. Proposed: two LOCATED_ROUTERS entries and #31 -> Portland; awaits the owner (plan/2026-12-16_escalation_triage.md).
 
 ## AS3605 (GU) -> AS152706 (NR)
 - measurement: 252963874
