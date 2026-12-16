@@ -28,7 +28,7 @@ through each one with the most probable fix to be tested").
 | 2 | P1 | Nauru hubs #171, #172, #174 now read Sydney | One routing change into AS152706: relabel all three to Sydney | Raw hops plus retests from each probe; rehearse with a control | needs ruling |
 | 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | needs ruling |
 | 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | needs ruling |
-| 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | todo |
+| 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | needs ruling |
 | 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | todo |
 | 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | todo |
 
@@ -88,3 +88,19 @@ through each one with the most probable fix to be tested").
 - Retests 253931109 (202.43.12.1) and 253932118 (202.43.14.1) both cross `core3.syd1` and
   reach the target.
 - No data or code change. A silent exit router can raise this flag again.
+
+### 5. Wallis #123, #126, #128, #129 (needs ruling: close, keep the filed cities)
+
+- Same readings as the runs behind the 2026-12-04 target pin (Sydney, or San Jose for #128):
+  every cached run to 27.125.192.1 from these probes reads that way.
+- The paths go on past the city read:
+  - #123 (NC, filed Los Angeles): Superloop Sydney -> Perth -> GTT `cr4-sin1` (Singapore) -> Orange.
+  - #126 (PG, filed Los Angeles): Vocus Sydney -> NTT -> Orange 193.251.150.119 (ping: likely Tokyo).
+  - #128 (TV, filed Los Angeles): HE San Jose -> Palo Alto -> Ashburn (216.66.41.150 ping-confirmed).
+  - #129 (VU, filed Tokyo): Telstra Sydney -> two Orange routers that don't answer ping.
+- The last hops before the target are unnamed Orange routers and the target takes 330-440 ms,
+  so no run shows the last city outside the region. There is no better label to move to.
+- Proposed: close the four entries, keep the filed cities. Those came from the old target
+  (103.235.110.1), which no longer answers, so they can't be retested.
+- Naming the unread routers (`cr4-sin1.ip4.gtt.net`, `ash1.he.net`) would change the city
+  flagged but not stop the flags. Not proposed.
