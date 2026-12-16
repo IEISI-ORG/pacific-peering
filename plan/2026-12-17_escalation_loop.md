@@ -65,4 +65,4 @@ Asked 2026-12-17 and not yet answered:
   254232007, 254232805) all have 14.1.90.1 (Starlink) as the probe's first public hop.
 - The classifier dropped it from all five (five warnings in `logs/cron.log`). The corroborations
   filed for #90, #101, #105, #120 and #163 have two rows each, from the two other FM probes.
-- Same flip as the six entries closed on 2026-10-21, 11-13 and 12-11.
+- Same flip as the five entries closed on 2026-10-21, 11-13 and 12-11.
