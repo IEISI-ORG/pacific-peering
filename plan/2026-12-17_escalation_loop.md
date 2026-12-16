@@ -31,7 +31,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 |---|------|---------------|--------|
 | 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | needs ruling |
 | 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | needs ruling |
-| 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | todo |
+| 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | todo |
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | todo |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | todo |
@@ -66,3 +66,18 @@ Asked 2026-12-17 and not yet answered:
 - The classifier dropped it from all five (five warnings in `logs/cron.log`). The corroborations
   filed for #90, #101, #105, #120 and #163 have two rows each, from the two other FM probes.
 - Same flip as the five entries closed on 2026-10-21, 11-13 and 12-11.
+
+### 3. Probe 11691 latency step (done: no finding affected)
+
+- Built-in traceroute 5001: the probe's traces stop at its own gateway from 2026-11-23 23:26 UTC
+  (one good 10 ms sample at 11-24 02:56) and get through again from 11-24 09:26 UTC, at about
+  90 ms where it had been 10 ms. Same router addresses before and after.
+- The delay sits on the first link, gateway 144.120.68.254 to 144.120.4.210. The only other
+  connected Tonga probe (1018023, AS38198) did not change. Cause unknown; no one contacted.
+- 39 runs from this probe corroborate 19 detour findings since 11-24; 38 carry the extra delay.
+  Latency-floor check rerun in memory as measured and with the delay removed: 39 pass both
+  ways. The 6 router-name city readings clear their floors by more than 100 ms without it.
+- No report module reads latency, and no escalation names probe 11691.
+- Going forward, the floor check on this probe can't reject a city whose floor from Tonga is
+  below the added delay (about 80 ms). Possible code change, not made: discount the delay to
+  the first provider hop before comparing.
