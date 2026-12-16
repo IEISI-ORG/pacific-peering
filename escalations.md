@@ -1192,6 +1192,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 14593 -> 139759; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 254226478)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-16T15:00:37.179203+00:00
+- detail: 2026-12-17 triage: all 5 corridor runs that included 62046 that night (254227017, 254229984, 254230462, 254232007, 254232805) and the egress trace left via Starlink 14.1.90.1; the classifier dropped it from all 5. No data or code change. Proposed: close; awaits the owner (plan/2026-12-17_escalation_loop.md).
 ## AS24390 (TO) -> AS45879 (WF)
 - measurement: 254232765
 - reason: detour hub differs from the filed finding

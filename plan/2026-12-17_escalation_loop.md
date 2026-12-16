@@ -30,7 +30,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | # | Item | What to check | Status |
 |---|------|---------------|--------|
 | 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | needs ruling |
-| 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | todo |
+| 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | needs ruling |
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | todo |
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | todo |
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | todo |
@@ -58,3 +58,11 @@ Asked 2026-12-17 and not yet answered:
 - None of those three runs shows Los Angeles, the filed city. No run shows the last city outside
   the region, so there is no better label to move to (same as #123 in the 12-16 triage).
 - Seen in the same run: hop 3 from this probe is 97.6 ms where it was about 10 ms (item 3).
+
+### 2. Probe 62046 (needs ruling: close, no change)
+
+- Egress trace 254226478 and the five corridor runs (254227017, 254229984, 254230462,
+  254232007, 254232805) all have 14.1.90.1 (Starlink) as the probe's first public hop.
+- The classifier dropped it from all five (five warnings in `logs/cron.log`). The corroborations
+  filed for #90, #101, #105, #120 and #163 have two rows each, from the two other FM probes.
+- Same flip as the six entries closed on 2026-10-21, 11-13 and 12-11.
