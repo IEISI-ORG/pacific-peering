@@ -30,7 +30,7 @@ through each one with the most probable fix to be tested").
 | 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | needs ruling |
 | 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | needs ruling |
 | 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | done (entry stays open) |
-| 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | todo |
+| 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | done (waiting on APNIC) |
 
 ## Results
 
@@ -114,3 +114,20 @@ through each one with the most probable fix to be tested").
   is not re-appended while one for this corridor and reason is open, up to 26 ms excess. A
   larger delay, or closing the entry, raises it again. No findings changed.
 - The entry stays open until a probe on AS4638 can measure the return path.
+
+### 7. AS152706 forged-origin path (waiting on APNIC, no code fix)
+
+- RIPEstat bgp-updates for 103.36.150.0/23, 2026-11-24 to 12-16 04:00 UTC: the only
+  neighbours next to the origin are AS6453 and AS14593. No `45904 152706`.
+- AS38008 appears 82 times as ordinary transit ahead of `3491 6453` or `137409 14593`.
+- AS14593 was first seen next to AS152706 at 2026-12-09 00:46 UTC (bears on item 2).
+- No APNIC reply in terry@ieisi.org since the 11-24 reminder. Entry stays open.
+
+## Rulings owed (loop finished 2026-12-16)
+
+1. Item 2: relabel #171, #172, #174 to Sydney.
+2. Item 3: add two Wave routers to `LOCATED_ROUTERS`, relabel #31 to Portland.
+3. Item 4: close, #92 keeps Sydney.
+4. Item 5: close, #123, #126, #128, #129 keep their filed cities.
+5. Item 1: #347's retest target (pin AS45495 to 103.72.90.1, or retry another address after
+   a loop).

@@ -357,6 +357,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: 2026-10-28 23:40Z Dave Phelan acknowledged ("I will have a dig and chat with the services team"); nothing since as of 2026-11-24. RIPEstat 2026-11-23: 103.21.248.0/22 still origin AS132462, 321/322 RIS peers, all 326 bgp-state paths end `38008 45904 132462`; 103.36.150.0/23 RIB paths all via AS6453 (forged path still not winning). Owner decisions on AS132462 exclusion and finding #15 don't depend on APNIC's answer.
 - detail: 2026-11-24 RIPEstat bgp-updates: no `38008 45904 152706` announcement since 2026-10-26 (zero 10-27..11-24); all 434 updates 11-17..11-24 via AS6453. Stays open until APNIC answers; reminder sent 2026-11-24T05:58Z (terry@ieisi.org thread 1a17bb8c4babafa5, message 1a20c227825fc1d9); awaiting reply.
 - detail: 2026-12-16: RIS now shows AS14593 as a second upstream of AS152706, but its ASPA still lists only AS6453, so the Starlink paths are ASPA-invalid.
+- detail: 2026-12-16 triage: no `45904 152706` in RIPEstat bgp-updates 11-24..12-16; neighbours next to the origin are only AS6453 and AS14593 (first seen 12-09T00:46Z). No APNIC reply in terry@ieisi.org since the 11-24 reminder.
 
 ## Finding #15 (PG AS38008 -> SB AS132462) -- AS38008 mislabelled as Telikom PNG
 - measurement: 212143004, 212158110, 213459523, 220513022
