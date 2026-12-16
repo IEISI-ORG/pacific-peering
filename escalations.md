@@ -1198,3 +1198,4 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #119 is filed via Los Angeles; this run left the region via Sydney (xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-16T15:19:40.424427+00:00
 
+- detail: 2026-12-17 triage: same path as the earlier runs from this probe (224429782, 233087056): AARNet Sydney -> NTT Singapore -> Orange, this time reaching 27.125.192.1. None of the three shows Los Angeles. Proposed: rule with the Wallis entries (close, keep the filed city); awaits the owner (plan/2026-12-17_escalation_loop.md).

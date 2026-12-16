@@ -1,0 +1,60 @@
+# Escalation loop (started 2026-12-17)
+
+Owner, 2026-12-17: "/loop hourly on each escalation, recheck daily and restart any hourly
+loops for escalations, review work with Fable once a day". Session-only jobs.
+
+## Jobs
+
+| Job | When (AEST) | Does |
+|-----|-------------|------|
+| Hourly | :17 | One `todo` item from the queue |
+| Daily recheck | 08:07 | Re-reads `escalations.md`, updates the queue, restarts the hourly job |
+| Daily Fable review | 17:43 | A Fable agent checks the day's work, read-only |
+
+## Rules for the hourly job
+
+1. Take the first item with status `todo`. Run `git pull --ff-only` and `git status` first.
+2. Read the raw hops and earlier rulings (`escalations.md`, `task_plan.md`,
+   `known_anomalies.py`) before accepting a proposed fix.
+3. Code fixes: failing test first, then `uv run pytest -q`, `ruff check .`, `mypy src/`.
+4. Retests: one-off traceroutes from the finding's own probes, at most 6 per item, and only
+   if the cached data can't answer. Record the measurement IDs.
+5. Changes to filed findings (relabel, retract, exclude, target pin) and closing an entry
+   that no ruling covers: rehearse on copies, then set `needs ruling`. Do not apply.
+6. No messages to third parties. No blocking questions: record the question here.
+7. Record the result under "Results", commit and push. One item per firing.
+8. When no `todo` is left, delete the hourly job and list the rulings owed.
+
+## Queue
+
+| # | Item | What to check | Status |
+|---|------|---------------|--------|
+| 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | needs ruling |
+| 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | todo |
+| 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | todo |
+| 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | todo |
+| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | todo |
+| 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | todo |
+| 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | todo |
+| 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | todo |
+| 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
+
+## Rulings owed
+
+Asked 2026-12-17 and not yet answered:
+
+1. Relabel #171, #172, #174 to Sydney.
+2. Add 174.127.138.44 and 174.127.150.87 as Portland, relabel #31 to Portland.
+3. Close #92, #119, #123, #126, #128, #129 and the 62046 entry, keeping the filed cities.
+4. Pin #347's retest target (AS45495) to 103.72.90.1.
+5. Record the Tonga latency change in `task_plan.md`.
+
+## Results
+
+### 1. #119 (needs ruling: close with the Wallis entries)
+
+- 254232765 (probe 11691 to 27.125.192.1) reaches the target via AARNet Sydney, NTT Singapore
+  and Orange. 224429782 and 233087056 (old target 103.235.110.1) took the same route.
+- None of those three runs shows Los Angeles, the filed city. No run shows the last city outside
+  the region, so there is no better label to move to (same as #123 in the 12-16 triage).
+- Seen in the same run: hop 3 from this probe is 97.6 ms where it was about 10 ms (item 3).
