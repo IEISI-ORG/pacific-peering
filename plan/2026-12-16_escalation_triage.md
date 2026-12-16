@@ -29,7 +29,7 @@ through each one with the most probable fix to be tested").
 | 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | needs ruling |
 | 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | needs ruling |
 | 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | needs ruling |
-| 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | todo |
+| 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | done (entry stays open) |
 | 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | todo |
 
 ## Results
@@ -104,3 +104,13 @@ through each one with the most probable fix to be tested").
   (103.235.110.1), which no longer answers, so they can't be retested.
 - Naming the unread routers (`cr4-sin1.ip4.gtt.net`, `ash1.he.net`) would change the city
   flagged but not stop the flags. Not proposed.
+
+### 6. NC -> AS4638 (FJ) latency (fix applied, entry stays open)
+
+- Delay unchanged: 23.0-24.3 ms over the hop before Fiji-IXP in all 11 readings (228735988,
+  235633070, 242767108, 249156442). No connected AS4638 probe, so the return path is still
+  unmeasured.
+- Fix: `known_anomalies.KNOWN_SLOW_CROSSINGS`. The check still flags the crossing; the entry
+  is not re-appended while one for this corridor and reason is open, up to 26 ms excess. A
+  larger delay, or closing the entry, raises it again. No findings changed.
+- The entry stays open until a probe on AS4638 can measure the return path.

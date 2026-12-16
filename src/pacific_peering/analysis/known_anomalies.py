@@ -226,6 +226,40 @@ KNOWN_LOOP_LOCATIONS: tuple[KnownLoopLocation, ...] = (
 )
 
 
+@dataclass(frozen=True)
+class KnownSlowCrossing:
+    """A local exchange crossing that is slow for an understood reason on one corridor."""
+
+    source_asn: int
+    target_asn: int
+    ixp_name: str
+    max_excess_ms: float  # a larger delay than this is news again
+    description: str
+
+
+KNOWN_SLOW_CROSSINGS: tuple[KnownSlowCrossing, ...] = (
+    KnownSlowCrossing(
+        45345, 4638, "Fiji-IXP", 26.0,
+        "OPT-NC to Telecom Fiji. The forward path is local (FINTEL cable hop, then "
+        "Fiji-IXP); TFL's reply is believed to return via Sydney (2026-11-19 review, "
+        "not measured: no connected AS4638 probe). 23.0-24.3ms over the hop before "
+        "in 228735988, 235633070, 242767108 and 249156442.",
+    ),
+)
+
+
+def known_slow_crossing(
+    source_asn: int, target_asn: int, ixp_name: str, excess_ms: float | None,
+) -> KnownSlowCrossing | None:
+    """The matching `KnownSlowCrossing`, if this delay is no larger than already seen."""
+    if excess_ms is None:
+        return None
+    for known in KNOWN_SLOW_CROSSINGS:
+        if (known.source_asn, known.target_asn, known.ixp_name) == (source_asn, target_asn, ixp_name):
+            return known if excess_ms <= known.max_excess_ms else None
+    return None
+
+
 def classify_loop_address(address: str) -> KnownLoopLocation | None:
     """Return the matching `KnownLoopLocation` for this address, if any.
 

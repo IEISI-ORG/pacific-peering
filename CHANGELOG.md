@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Fixed: the known slow Fiji-IXP crossing on NC AS45345 -> AS4638 is no longer re-appended to `escalations.md` while its entry is open and the delay is at most 26 ms over the hop before (2026-12-16). Each retest had added three duplicates.
 - Fixed: an unrecognised routing loop that never reaches the target no longer supplies a local-transit finding (2026-12-16). #347 (VU AS45935 -> AS45495) was filed from such a trace (253612941) and now rests on 253616122, from the same probe seven minutes later. Backup `data/analysis/findings.db.bak-20261216-pre-347-refile`.
 - Relabelled #32 (FM -> AS9751) San Jose -> Portland, #34 (MP -> AS9751) Honolulu -> Portland, #55 (PF -> AS17893) Los Angeles -> Tokyo, #266 (NC -> AS154100) Sydney -> Tokyo and #303 (TO -> AS140504) Sydney -> Los Angeles; #329 stays Sydney (owner, 2026-12-14: "yes, apply the relabels, close those entries, commit and push"). Closed 12 open escalations and one raised while applying; 3 stay open (AS152706 forged path, NC -> FJ latency, #174).
 - An Any2West crossing now counts as Los Angeles when choosing and checking a detour hub (owner, 2026-12-14). Its two-city registry name matched no hub, so retests of findings filed from it came back inconclusive or elsewhere; a replay of 107 cached runs shows #68, #70, #109, #112, #305 and #320 corroborating again. The registry and the detour-stops map keep both cities.

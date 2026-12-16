@@ -85,6 +85,7 @@ import argparse
 import contextlib
 import json
 import logging
+import re
 import math
 import sqlite3
 import subprocess
@@ -253,6 +254,9 @@ class _Escalation:
     measurement_id: int
     reason: str
     detail: str
+    # A repeat of something already understood (known_anomalies.KNOWN_SLOW_CROSSINGS): not
+    # appended to escalations.md while an entry for the same corridor and reason is open.
+    known_slow: bool = False
 
 
 @dataclass
@@ -1128,6 +1132,10 @@ def _classify_corridor(
                 candidate=candidate,
                 measurement_id=measurement_id,
                 reason="local IXP crossing with implausibly high latency",
+                known_slow=known_anomalies.known_slow_crossing(
+                    candidate.source_asn, candidate.target_asn,
+                    crossing.get("name", "?"), crossing["flag"].excess_ms,
+                ) is not None,
                 detail=(
                     f"probe {crossing['probe_id']}: hop {crossing['hop']} crosses "
                     f"{crossing.get('name', '?')} (in-fishbowl) at {crossing['min_rtt_ms']}ms, "
@@ -1342,6 +1350,19 @@ def _classify_corridor(
         return _finalize()
 
 
+def _open_entries(path: Path) -> set[tuple[str, str]]:
+    """(header, reason) of every entry in `path` that has no `- resolved:` line."""
+    if not path.exists():
+        return set()
+    entries: set[tuple[str, str]] = set()
+    for block in re.split(r"(?m)^(?=## )", path.read_text())[1:]:
+        lines = block.splitlines()
+        if any(line.startswith("- resolved:") for line in lines):
+            continue
+        entries.update((lines[0], line.removeprefix("- reason: ")) for line in lines if line.startswith("- reason: "))
+    return entries
+
+
 def _write_escalations(escalations: list[_Escalation], path: Path = DEFAULT_ESCALATIONS_PATH) -> None:
     now = datetime.now(timezone.utc).isoformat()
     lines = []
@@ -1358,17 +1379,27 @@ def _write_escalations(escalations: list[_Escalation], path: Path = DEFAULT_ESCA
             "`economy_coordinates.EXTERNAL_HUB_LATLON` and reprocessed."
         )
         lines.append("")
+    open_entries = _open_entries(path)
+    written = 0
     for esc in escalations:
         c = esc.candidate
-        lines.append(f"## AS{c.source_asn} ({c.source_cc}) -> AS{c.target_asn} ({c.target_cc})")
+        header = f"## AS{c.source_asn} ({c.source_cc}) -> AS{c.target_asn} ({c.target_cc})"
+        if esc.known_slow and (header, esc.reason) in open_entries:
+            logger.info("%s: known slow crossing, already open in %s; not appended", header[3:], path)
+            continue
+        open_entries.add((header, esc.reason))
+        written += 1
+        lines.append(header)
         lines.append(f"- measurement: {esc.measurement_id}")
         lines.append(f"- reason: {esc.reason}")
         lines.append(f"- detail: {esc.detail}")
         lines.append(f"- flagged: {now}")
         lines.append("")
+    if not written:
+        return
     with path.open("a") as f:
         f.write("\n".join(lines) + "\n")
-    logger.warning("Wrote %d escalation(s) to %s", len(escalations), path)
+    logger.warning("Wrote %d escalation(s) to %s", written, path)
 
 
 def _regenerate_artifacts() -> None:
