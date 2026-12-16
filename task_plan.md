@@ -4613,3 +4613,10 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - Replay of the 107 cached runs that cross it, old code against new: 64 classify differently. On the findings' own retest vantages every change is a repair (#68, #70, #109, #112, #305, #320 corroborate their filed Los Angeles) or follows from #303's relabel. No retest files a new detour. Nine corridor/economy pairs with no finding would file one if tested again (PF->AS9249, NC->AS3605, PF/CK/PG/TV/TO->AS38875, TO->AS152706, TO->AS132462).
 - AARNet/USP loop listed as known (two addresses: the review found run 245838728 names the USP side).
 - Open: AS152706 forged path, NC -> FJ latency (228735988), #174 (Sydney reading; last routers unnamed).
+
+## Escalation triage queue (2026-12-16)
+
+- Owner: "triage the escalation queue and loop hourly through each one with the most probable fix to be tested". 13 open entries made 7 items; all worked. Detail, evidence and rehearsals: `plan/2026-12-16_escalation_triage.md`.
+- Fixed and pushed: an unrecognised loop that never reaches the target no longer files local transit (`92dc604`, #347 re-filed on 253616122); the known Fiji-IXP delay is no longer re-appended while its entry is open (`05c6b8a`).
+- Found: Neotel (AS152706) added Starlink (AS14593) as an upstream, first seen 2026-12-09 00:46 UTC, and its ASPA still lists only AS6453. #31's Sydney reading is a misread (path continues Seattle -> Portland).
+- 11 entries open. Five rulings owed (end of the plan file): Nauru -> Sydney, #31 -> Portland, close #92, close Wallis, #347 retest target. Nothing applied to findings for those. The session loop is deleted.
