@@ -27,7 +27,7 @@ through each one with the most probable fix to be tested").
 | 1 | P0 | #347 AS45935 -> AS45495 (VU), filed from a looping trace (2 entries) | Re-file on 253616122; an unrecognised loop must not file a finding from that probe. Re-file approved by the owner's "ok" to the question of 2026-12-16 | Regression test from 253612941; DB backup before the change | done |
 | 2 | P1 | Nauru hubs #171, #172, #174 now read Sydney | One routing change into AS152706: relabel all three to Sydney | Raw hops plus retests from each probe; rehearse with a control | needs ruling |
 | 3 | P1 | #31 TO -> AS9751 read Sydney, filed San Jose | Hop-reading artefact: Sydney is an early hop, path continues to the US | Raw hops of 252961468; retest if the path stops at Sydney | needs ruling |
-| 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | todo |
+| 4 | P1 | #92 MP -> TO read San Jose, filed Sydney | Real HE path via San Jose this run; retest before relabelling | Raw hops of 252965042; 2 retests | needs ruling |
 | 5 | P2 | Wallis #123, #126, #128, #129 | Expected on each rotation (ruling 2026-12-11), but 3 read Sydney this time, so check before closing | Raw hops: does each path continue past the city read? | todo |
 | 6 | P2 | NC -> AS4638 (FJ) Fiji-IXP latency, open since 10-28 | Cause known (TFL returns via Sydney): stop re-escalating this known return path, or close | Cached runs 228735988, 235633070, 242767108 | todo |
 | 7 | P3 | AS152706 forged-origin path | Waiting on APNIC (reminder 2026-11-24): no code fix | Read-only RIPEstat check for recurrence | todo |
@@ -79,3 +79,12 @@ through each one with the most probable fix to be tested").
 - Effect on other detours' corroborating runs: #34 and #36 (both filed Portland) read
   Portland where they read Los Angeles, Tokyo or nothing. No finding moves away from its
   filed city. No Seattle pattern is needed for this.
+
+### 4. #92 MP -> TO (needs ruling: close, #92 keeps Sydney)
+
+- Silent hop, not a path change. 252965042 and 252966427 ran in the same batch from probe
+  65653 and match hop for hop, except that the HE Sydney router (`core3.syd1`, hop 15) did
+  not reply in 252965042, so `be7.core1.sjc1` was the last city read.
+- Retests 253931109 (202.43.12.1) and 253932118 (202.43.14.1) both cross `core3.syd1` and
+  reach the target.
+- No data or code change. A silent exit router can raise this flag again.

@@ -1133,6 +1133,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #92 is filed via Sydney; this run left the region via San Jose (be7.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:04:10.586471+00:00
+- detail: 2026-12-16 triage: the HE Sydney router was silent in this run; retests 253931109 and 253932118 both cross it and reach the target. Proposed: close, #92 keeps Sydney; awaits the owner (plan/2026-12-16_escalation_triage.md).
 
 ## AS45345 (NC) -> AS152706 (NR)
 - measurement: 253609847
