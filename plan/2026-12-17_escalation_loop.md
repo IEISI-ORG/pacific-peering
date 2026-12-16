@@ -32,7 +32,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | needs ruling |
 | 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | needs ruling |
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
-| 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | todo |
+| 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | needs ruling |
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | todo |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | todo |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | todo |
@@ -48,6 +48,7 @@ Asked 2026-12-17 and not yet answered:
 3. Close #92, #119, #123, #126, #128, #129 and the 62046 entry, keeping the filed cities.
 4. Pin #347's retest target (AS45495) to 103.72.90.1.
 5. Record the Tonga latency change in `task_plan.md`.
+6. Added 2026-12-17 (item 4): relabel #170 (FM -> NR, filed Tokyo) to Sydney.
 
 ## Results
 
@@ -81,3 +82,15 @@ Asked 2026-12-17 and not yet answered:
 - Going forward, the floor check on this probe can't reject a city whose floor from Tonga is
   below the added delay (about 80 ms). Possible code change, not made: discount the delay to
   the first provider hop before comparing.
+
+### 4. Nauru (needs ruling: #171, #172, #174 as before, plus #170 to Sydney; #173 stays)
+
+- RIS looking glass, 2026-12-17: 271 of 356 peers reach 103.36.150.0/23 through AS14593 and 85
+  through AS6453. No change in kind since the 12-16 rehearsal.
+- #170: 254416983, probe 7448 (FM) leaves via Sydney (Global Secure Layer) into Starlink and
+  reaches 103.36.151.1. Probe 62046 went via Starlink and was dropped; 50897 is disconnected.
+- #173: 254418372, probe 64391 (NU) still goes Los Angeles, then AS6453 via Piti. The 12-16
+  note that it was likely to flip is not borne out.
+- Rehearsed with `classify_corridor` on two tree copies: with Sydney, 254416983 corroborates #170;
+  with the filed Tokyo (control) it escalates. 254418372 corroborates #173 as Los Angeles in both.
+- #170 has no open entry yet; its next rotation will raise one unless it is relabelled first.
