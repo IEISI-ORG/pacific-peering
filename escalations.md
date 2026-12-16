@@ -1186,3 +1186,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - proposed correction: owner's call -- either retract #347 or re-file it on a trace that reaches AS45495 (for example 253616122 or a retest to a different AS45495 address, not 202.4.251.1), and decide whether an unrecognised loop should block filing from that probe.
 - flagged: 2026-12-15T21:45:00+00:00
 - resolved: 2026-12-16 -- #347 re-filed on 253616122 (owner: "ok" to the 2026-12-16 question), and an unrecognised loop that never reaches the target no longer supplies local transit (auto_classify.py).
+
+## Probe 62046 (FM, AS139759) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 14593 -> 139759; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 254226478)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-16T15:00:37.179203+00:00
+## AS24390 (TO) -> AS45879 (WF)
+- measurement: 254232765
+- reason: detour hub differs from the filed finding
+- detail: finding #119 is filed via Los Angeles; this run left the region via Sydney (xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-16T15:19:40.424427+00:00
+
