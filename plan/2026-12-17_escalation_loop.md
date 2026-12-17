@@ -36,7 +36,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | needs ruling |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | needs ruling |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | needs ruling |
-| 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | todo |
+| 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | done (entry stays open) |
 | 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
 
 ## Rulings owed
@@ -136,3 +136,14 @@ Asked 2026-12-17 and not yet answered:
 - Proposed: close #123, #126, #128 (as before). Relabel #129 to Los Angeles and add 81.52.200.98
   to `LOCATED_ROUTERS` (not ping-confirmed; placed by its gap before the target, as for #119).
   Rehearse on tree copies before applying; not done this firing.
+
+### 8. NC -> AS4638 (FJ) latency (done, entry stays open)
+
+- No connected probe on AS4638 (Atlas registry, 2026-12-17): 14450, 18627, 32841 and 64611
+  abandoned, 32810 disconnected since 2026-10-17. No IPv6 probe either.
+- Latest reading is 249156442 (12-06): 22.6-22.7 ms over the hop before the exchange, inside the
+  26 ms allowance in `KNOWN_SLOW_CROSSINGS`. The corridor reruns about every 13 days (10-28, 11-10,
+  11-23, 12-06), so the next reading is due around 12-19 or 12-20.
+- Unblock path is the existing one: the VM-anchor thread with Telecom Fiji and RIPE NCC, and
+  the Atlas hardware replacement for 32810 (task_plan.md, 2026-10-20 to 10-21). Nothing new to
+  send; no one contacted.
