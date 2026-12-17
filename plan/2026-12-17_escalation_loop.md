@@ -195,5 +195,5 @@ No conclusion was found wrong. Weaker than written, now corrected in `escalation
   and dates; the AS45495 pin finding; the database matches the notes (6 labels, 11 resolved, 2 open, 8 runs).
 - **Not verified by the reviewer:** the tree-copy rehearsals, the 878-test run (rerun here after the comment
   changes: 878 pass, ruff and mypy clean), Neotel's ASPA record, the APNIC thread.
-- No item reopened. Open question for Terry: keep #129 at Los Angeles, or revert it.
+- No item reopened. Decided (owner, 2026-12-17: "keep #129 at Los Angeles"): #129 stays Los Angeles. Los Angeles is probable, San Jose not excluded; revisit if a router on its path is ping-confirmed.
 
