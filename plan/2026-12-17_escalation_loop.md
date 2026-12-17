@@ -37,7 +37,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | applied |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | applied |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | done (entry stays open) |
-| 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
+| 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | done (waiting on APNIC) |
 
 ## Rulings owed
 
@@ -153,4 +153,15 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
 - Data: `findings.db` backup `findings.db.bak-20261217-pre-rulings`; six relabels; eight runs classified live (`_note_reverification_attempt`); artifacts regenerated; 11 entries resolved.
 - Rehearsal on tree copies before applying: #170, #171, #172, #174 and #31 corroborate under the new labels and escalate under the old ones; #173 unchanged; #92, #123, #126, #128 still escalate (closed as expected); #119 and #129 escalate as no_owner.
 - 103.72.90.0/24 is announced by AS132254 (RIPEstat), AS45495 announces only 202.4.251.0/24. A pin would also retarget #116 and #117 and AS45495's offshore check.
+
+### 9. AS152706 forged-origin path (done: waiting on APNIC)
+
+- RIPEstat bgp-updates for 103.36.150.0/23, 2026-12-16 04:00 UTC to 12-17 01:59 UTC: 457 announcements,
+  all originated by AS152706; AS14593 is next to the origin in 425 and AS6453 in 32. No path
+  with AS45904 and none with AS38008 directly before the origin. No recurrence.
+- Mailbox terry@ieisi.org: the newest message in the thread is the 2026-11-24 reminder to Dave
+  Phelan at APNIC; the last reply from APNIC is 2026-10-28 ("I will have a dig and chat with the
+  services team"). No reply since. Nothing sent.
+- Not rechecked this firing: Neotel's ASPA record (12-16: lists only AS6453, so paths through
+  AS14593 are ASPA-invalid).
 
