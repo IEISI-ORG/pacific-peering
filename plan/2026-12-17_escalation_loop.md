@@ -29,27 +29,26 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 
 | # | Item | What to check | Status |
 |---|------|---------------|--------|
-| 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | needs ruling |
-| 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | needs ruling |
+| 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | applied |
+| 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | applied |
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
-| 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | needs ruling |
-| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | needs ruling |
-| 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | needs ruling |
-| 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | needs ruling |
+| 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | applied |
+| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | applied |
+| 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | applied |
+| 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | applied |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | done (entry stays open) |
 | 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
 
 ## Rulings owed
 
-Asked 2026-12-17 and not yet answered:
+Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
 
-1. Relabel #171, #172, #174 to Sydney.
-2. Add 174.127.138.44 and 174.127.150.87 as Portland, relabel #31 to Portland.
-3. Close #92, #119, #123, #126, #128 and the 62046 entry, keeping the filed cities. (#129 moved to 7 on 2026-12-17.)
-4. Pin #347's retest target (AS45495) to 103.72.90.1.
-5. Record the Tonga latency change in `task_plan.md`.
-6. Added 2026-12-17 (item 4): relabel #170 (FM -> NR, filed Tokyo) to Sydney.
-7. Added 2026-12-17 (item 7): #129 (VU -> WF, filed Tokyo): relabel to Los Angeles instead of closing, and place 81.52.200.98 in `LOCATED_ROUTERS`.
+1. Relabelled #171, #172, #174 to Sydney, and #170 (item 6).
+2. Added the two Wave routers; #31 relabelled to Portland.
+3. Closed #92, #119, #123, #126, #128 and the 62046 entry, keeping the filed cities.
+4. **Not applied:** pin AS45495 to 103.72.90.1. The address is announced by AS132254 (see "After the rulings").
+5. Recorded the Tonga latency change in `task_plan.md`.
+7. #129 relabelled to Los Angeles; 81.52.200.98 added to `LOCATED_ROUTERS`.
 
 ## Results
 
@@ -147,3 +146,11 @@ Asked 2026-12-17 and not yet answered:
 - Unblock path is the existing one: the VM-anchor thread with Telecom Fiji and RIPE NCC, and
   the Atlas hardware replacement for 32810 (task_plan.md, 2026-10-20 to 10-21). Nothing new to
   send; no one contacted.
+
+## After the rulings (2026-12-17)
+
+- Code `badcd13`: three routers added, 878 tests pass, ruff and mypy clean, reviewed by a code-review agent. Its findings: the AS45495 pin points at AS132254 space (held back), a test fixture that didn't match the real cache (pin test removed with the pin), a header comment, a test gap and a note on 81.52.200.98's weaker evidence (all fixed).
+- Data: `findings.db` backup `findings.db.bak-20261217-pre-rulings`; six relabels; eight runs classified live (`_note_reverification_attempt`); artifacts regenerated; 11 entries resolved.
+- Rehearsal on tree copies before applying: #170, #171, #172, #174 and #31 corroborate under the new labels and escalate under the old ones; #173 unchanged; #92, #123, #126, #128 still escalate (closed as expected); #119 and #129 escalate as no_owner.
+- 103.72.90.0/24 is announced by AS132254 (RIPEstat), AS45495 announces only 202.4.251.0/24. A pin would also retarget #116 and #117 and AS45495's offshore check.
+

@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-16T15:28:38.203938+00:00                  
+                 Generated: 2026-12-17T03:28:53.975166+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -109,31 +109,31 @@ The mirror image of the regional hubs above: the real external cities where conf
 
 City           Entries  Share Carriers Subregions reached            
 ------------------------------------------------------------------------------
-Sydney             123    60%       23 Melanesia, Micronesia, Polynesia
+Sydney             127    62%       24 Melanesia, Micronesia, Polynesia
     Dependent economies: CK, FJ, KI, NC, NR, NU, PG, SB, TO, VU, WS
 Los Angeles         39    19%       10 Melanesia, Micronesia, Polynesia
     Dependent economies: FJ, FM, GU, KI, MH, NR, PF, WF
-Tokyo               22    11%        9 Melanesia, Micronesia, Polynesia
-    Dependent economies: GU, KI, MH, NR, PW, SB, WF
-Portland            18     9%        4 Polynesia
+Portland            19     9%        4 Polynesia
     Dependent economies: AS, TO
-San Jose             3     1%        2 Melanesia, Polynesia
-    Dependent economies: AS, FJ
+Tokyo               18     9%        8 Melanesia, Micronesia
+    Dependent economies: GU, KI, MH, NR, PW, SB
+San Jose             2     1%        1 Melanesia
+    Dependent economies: FJ
 Honolulu             1     0%        0 Micronesia
     Dependent economies: GU
 
-Just the top 3 cities above account for 89% of every confirmed detour this project has recorded -- almost the entire region's out-of-fishbowl traffic funnels through three physical places.
+Just the top 3 cities above account for 90% of every confirmed detour this project has recorded -- almost the entire region's out-of-fishbowl traffic funnels through three physical places.
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 189 current detours, 102 make two or more stops and 87 make one. Counted 16 December 2026. 17 of the 206 confirmed detours are not counted: 11 with no supporting test in the last 45 days, 5 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 189 current detours, 100 make two or more stops and 89 make one. Counted 17 December 2026. 17 of the 206 confirmed detours are not counted: 11 with no supporting test in the last 45 days, 5 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
 US west coast > Sydney                          51      20    23,400    2,800
-Sydney > US west coast                          20      13    23,200    2,400
+Sydney > US west coast                          19      13    23,400    2,600
 Tokyo > Sydney                                  12      10    15,200    3,500
-Sydney > Tokyo                                  10       6    15,000    2,700
+Sydney > Tokyo                                   9       5    15,100    2,700
 Tokyo > US west coast                            3       0    19,600    5,100
 US west coast > Tokyo                            3       2    19,500    7,800
 Hong Kong > Sydney                               1       1    16,800    2,300
@@ -159,7 +159,7 @@ ASN        Operator                       Subregions reached
 AS14593    SpaceX Starlink                Micronesia, Polynesia       
     RIS economies: KI, NR
     Traceroute-confirmed (served): KI, NR, TV
-    Tested from (vantage points): FM, GU, NC, NU, PG, TV
+    Tested from (vantage points): FM, GU, NC, NU, PG, TV, VU
 AS12684    SES ASTRA S.A.                 Micronesia                  
     RIS economies: (none)
     Traceroute-confirmed (served): NR
@@ -170,7 +170,7 @@ AS135409   Kacific Broadband Satellites   Melanesia, Polynesia
     Tested from (vantage points): FJ, FM, MP, NC, NU, PW, TV
 
 Per-operator evidence summary, computed fresh from the current finding dataclasses every regeneration -- "served" means the economy's own reachability was confirmed to depend on this operator; "vantage points" just means a traceroute was fired from there, which is a measure of testing breadth, not reach:
-- AS14593 (SpaceX Starlink) is traceroute-confirmed reaching Kiribati (KI), Nauru (NR), Tuvalu (TV), tested from 6 distinct vantage points (Micronesia, Federated States of (FM), Guam (GU), New Caledonia (NC), Niue (NU), Papua New Guinea (PG), Tuvalu (TV)).
+- AS14593 (SpaceX Starlink) is traceroute-confirmed reaching Kiribati (KI), Nauru (NR), Tuvalu (TV), tested from 7 distinct vantage points (Micronesia, Federated States of (FM), Guam (GU), New Caledonia (NC), Niue (NU), Papua New Guinea (PG), Tuvalu (TV), Vanuatu (VU)).
 - AS12684 (SES ASTRA S.A.) is traceroute-confirmed reaching Nauru (NR), tested from 4 distinct vantage points (Cook Islands (CK), Fiji (FJ), French Polynesia (PF), Tuvalu (TV)).
 - AS135409 (Kacific Broadband Satellites) is traceroute-confirmed reaching Niue (NU), Tonga (TO), tested from 7 distinct vantage points (Fiji (FJ), Micronesia, Federated States of (FM), Northern Mariana Islands (MP), New Caledonia (NC), Niue (NU), Palau (PW), Tuvalu (TV)). Still untested: Papua New Guinea (PG) -- a real RIS-observed relationship this project has never traceroute-confirmed.
 
@@ -197,7 +197,7 @@ WS   Samoa                       10       3            1       2
 
 ASPA PROGRESS (draft-ietf-sidrops-aspa-profile, upstream-authorization adoption)
 ==============================================================================
-23 of 163 in-scope ASNs now publish an ASPA record (4655 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
+23 of 163 in-scope ASNs now publish an ASPA record (4671 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
 CC   Name                      ASNs  w/ ASPA  Upstr in-FB  Upstr ext
 ------------------------------------------------------------------------------
 CK   Cook Islands                 2        1            0          3
@@ -255,7 +255,7 @@ Measurements: {'v4': [253631158, 253633874], 'v6': [253634989, 253636027]}. Deta
 
 IPV6 COVERAGE (adoption signal only -- no IPv6 testing yet)
 ==============================================================================
-45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 8 of 42 connected Atlas probes work over IPv6 (5 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
+45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 8 of 42 connected Atlas probes work over IPv6 (6 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
 CC   Name                      ASNs  w/ IPv6
 ------------------------------------------------------------------------------
 AS   American Samoa               2        1
@@ -504,8 +504,8 @@ PG -> VU (AS9249): detours via Telstra (AS1221 domestic + AS4637 Telstra Global)
 CK -> AS (AS9751): detours via be3.cr4-pdx.bb.as11404.net (router in Portland, no IXP crossing) (Portland)
     RIS observation count: 1055  [measurement 211719803]
     Cook Islands (AS10131) -> American Samoa (AS9751) -- a fresh CK<->AS pair, the first firing genuinely sourced from AS10131 to actually reach a target. Fourth confirmation for this specific target, via the same ultimate carrier (Cogent) as the GU and PF entries, but with a notable intermediate hop: `AS10131 -> AS9471 (ONATI, French Polynesia) -> AS174 -> AS9751` -- Cook Islands' traffic transits ONATI's own network before reaching Cogent, the same regional-hub role already established for ONATI elsewhere this session (Niue, various FSM/Kiribati corridors). Only 1 of 3 requested probes returned; checked `participant_count` directly (1, not 3) -- a genuine single-probe assignment, consistent with every other AS10131-sourced measurement this session. RIS agrees with the identical *exact* match (1,055) already on record for this adjacency. No IXP crossing; kept `detour_hub` as Tokyo, matching every prior entry for this target.
-FJ -> AS (AS9751): detours via AS11404 (Wave Broadband) -- international transit (San Jose)
-    AT LEAST 2 STOPS: Sydney > Portland (4 Nov 2026)
+FJ -> AS (AS9751): detours via AS11404 (Wave Broadband) -- international transit (Portland)
+    2 STOPS: Sydney > Portland (14 Dec 2026)
     RIS observation count: 267  [measurement 212091988]
     University of the South Pacific (AS24390, Fiji) -> American Samoa (AS9751) -- a fresh FJ<->AS pair, sourced via the same AS24390 vantage already used once before for a FJ->VU corridor (Emalus Campus). A fifth independent confirmation of the Wave-Broadband(AS11404)<->AS9751 adjacency (after MP, VU, PG, TV): `AS24390 -> AS7575 (AARNet) -> AS11404`, target actually reached directly at the end (`103.117.168.1` answered), RIS-agreeing with the identical exact match (267). No IXP crossing this time (`ixp_crossings` empty) -- checked AS11404's real PeeringDB facility list directly before keeping the hub: genuine presence at multiple San Jose facilities (Equinix SV1/SV5/SV10, CoreSite SV1), matching the majority (MP/VU/PG) of prior entries for this adjacency, so kept `detour_hub` as San Jose rather than guess from the one TV entry's different real Sydney crossing. `has_routing_loop` correctly returned `False`.
 FM -> AS (AS9751): detours via be2467.ccr51.pdx02.atlas.cogentco.com (router in Portland, no IXP crossing) (Portland)
@@ -935,7 +935,7 @@ TV -> WF (AS45879): detours via AS6939 (Hurricane Electric), then AS5511 (Opentr
     AT LEAST 2 STOPS: Sydney > San Francisco Bay Area (5 Nov 2026)
     RIS observation count: 1665  [measurement 212072564]
     Tuvalu (AS23917) -> Orange Wallis & Futuna (AS45879) -- a fresh TV<->WF pair, an eighth independent confirmation of the AS5511(Opentransit Orange)<->AS45879 adjacency (after GU, MP, VU, PF, CK, PG, PW): `AS23917 -> AS9241 (FINTEL) -> AS6939 (Hurricane Electric) -> AS5511`, target never resolved, RIS-agreeing with the identical exact match (1,665). Hurricane Electric's own hops show a real Palo Alto -> Ashburn transit (`pao1.he.net`, `ash1.he.net`) before handing off to Orange, which as usual has no PTR evidence at all for its own hops -- kept `detour_hub` as Los Angeles per the established convention for this adjacency, since the HE transit hops describe the path to Orange, not Orange's own touchpoint.
-VU -> WF (AS45879): detours via AS5511 (Opentransit Orange S.A.) -- international transit (Tokyo)
+VU -> WF (AS45879): detours via AS5511 (Opentransit Orange S.A.) -- international transit (Los Angeles)
     RIS observation count: 1665  [measurement 211633489]
     Telecom Vanuatu (AS9249) -> Orange Wallis & Futuna (AS45879) -- a fresh VU<->WF pair, a third independent confirmation of the AS5511(Opentransit Orange)<->AS45879 adjacency (after the GU entry and the MP entry). Both probes: AS9249 -> AS38442 (Vodafone Fiji) -> AS4637 (Telstra Global) -> AS5511 -- the target itself never resolved (ordinary ICMP filtering near the destination), so RIS is checked against the last reached ASN. RIS agrees with the identical *exact* match (1,665). No IXP crossing this time (`ixp_crossings` empty for both probes) -- kept `detour_hub` as Tokyo, already verified in the MP-sourced entry against AS5511's real PeeringDB facility list (four Equinix Tokyo DCs, no Sydney presence).
 CK -> SB (AS45891): detours via IX Australia Sydney (NSW-IX) (Sydney)
@@ -1167,21 +1167,19 @@ NR -> SB (AS150403): detours via IX Australia Sydney (NSW-IX) (Sydney)
 TO -> SB (AS150403): detours via MegaIX Sydney (Sydney)
     RIS observation count: 331  [measurement 213461948]
     measurement 213461948 (from TO); chain: AS24390 -> AS7575 -> AS139609 -> AS45891 -> AS150403; RIS count 331; RIS agrees. measurement 229805026 (from TO); chain: AS24390 -> AS7575 -> AS139609 -> AS45891 -> AS150403; RIS count 278; RIS agrees. measurement 237475899 (from TO); chain: AS24390 -> AS7575 -> AS139609 -> AS45891 -> AS150403; RIS count 327; RIS agrees. measurement 244761388 (from TO); chain: AS24390 -> AS7575 -> AS139609 -> AS45891 -> AS150403; RIS count 326; RIS agrees. measurement 250846947 (from TO); chain: AS24390 -> AS7575 -> AS139609 -> AS45891 -> AS150403; RIS count 328; RIS agrees.
-FM -> NR (AS152706): detours via AS4637 (Telstra Global), then AS6453 (Tata Communications) (Tokyo)
+FM -> NR (AS152706): detours via AS7578 (Global Secure Layer), then AS137409 (GSL Networks) and AS14593 (Starlink) -- international transit (Sydney)
     RIS observation count: 292  [measurement 212143020]
     Third confirmation of AS6453(Tata)<->AS152706 (after GU, VU). `AS139759 -> AS9246 -> AS4637 -> AS6453 -> AS152706`, RIS agrees exactly (292). `has_routing_loop` False. | Hub corrected Los Angeles -> Tokyo (owner, 2026-09-29): Telstra AS4637 hops geolocate to Tokyo (RIPE IPmap), Tata 209.58.61.40 rDNS tcore1.tv2-tokyo.as6453.net, then 180.87.180.33 pv4-piti (Guam) before NR at 116ms: FM -> Guam -> Tokyo -> Guam -> NR. Hop geolocation, not RTT, decides this.
-GU -> NR (AS152706): detours via AS6453 (Tata Communications), via AS2497 (IIJ, Japan) -- international transit (Tokyo)
+GU -> NR (AS152706): detours via AS7578 (Global Secure Layer), then AS137409 (GSL Networks) and AS14593 (Starlink) -- international transit (Sydney)
     RIS observation count: 292  [measurement 211520771]
     Guam Cablevision (AS3605) -> Neotel (AS152706, Nauru). Both probes fully contiguous to the literal target: AS3605 -> AS2497 (IIJ, Japan) -> AS6453 (Tata Communications) -> AS152706. RIS agrees with an *exact* match (292) -- checked against AS152706's full neighbor list: AS6453 is its dominant relationship (292 of roughly 333 total observations). This is the **second** distinct instance of Tata Communications filling AS3605's Tokyo-transit role this session (after AS24439/Marshall Islands) -- along with the two earlier Cogent instances (Palau, Fiji/FINTEL, American Samoa, Samoa) and Telstra's domestic+international pair, Tata is clearly a second real, recurring carrier in this Guam network's actual international transit mix, not a one-off.
-NC -> NR (AS152706): detours via if-ae-51-2.tcore1.tv2-tokyo.as6453.net (router in Tokyo, no IXP crossing) (Tokyo)
-    2 STOPS: Sydney > Tokyo (2 Dec 2026)
+NC -> NR (AS152706): detours via AS7578 (Global Secure Layer), then AS137409 (GSL Networks) and AS14593 (Starlink) -- international transit (Sydney)
     RIS observation count: 292  [measurement 212143032]
     Fourth and fifth confirmations of AS6453(Tata)<->AS152706 (measurements 212143032 and 212143041, NC/AS45345 and NC/AS56089, part of the bulk clear-out). Both: `AS18200 (OPT-NC) -> AS38195 (Superloop) -> AS174 (Cogent) -> AS6453 -> AS152706`, RIS agrees exactly (292) -- Cogent as a new intermediate carrier into Tata for this adjacency. `has_routing_loop` False on both.
 NU -> NR (AS152706): detours via AS3257 (GTT), then AS6453 (Tata Communications) (Los Angeles)
     RIS observation count: 292  [measurement 212158149]
     Sixth confirmation of AS6453(Tata)<->AS152706. `AS55885 -> AS9471 -> AS3257 -> AS6453 -> AS152706`, RIS agrees exactly (292). `has_routing_loop` False.
-VU -> NR (AS152706): detours via AS4637 (Telstra Global), then AS6453 (Tata Communications) -- international transit (Los Angeles)
-    2 STOPS: Sydney > San Francisco Bay Area/Los Angeles (30 Nov 2026)
+VU -> NR (AS152706): detours via MegaIX Sydney, then AS55850 (Mercury NZ) and AS14593 (Starlink) -- international transit (Sydney)
     RIS observation count: 292  [measurement 211657025]
     Telecom Vanuatu (AS9249) -> Neotel (AS152706, Nauru) -- a fresh VU<->NR pair, a second independent confirmation of the AS6453(Tata)<->AS152706 adjacency (after the GU entry via IIJ/Tokyo). Path: `AS9249 -> AS38442 (Vodafone Fiji) -> AS4637 (Telstra Global) -> AS6453`, upstream of the target, RIS-agreeing with the identical *exact* match (292). No IXP crossing this time (`ixp_crossings` empty for both probes); checked Tata's real PeeringDB facility list before keeping the hub -- genuine presence at both Equinix Tokyo and Sydney, so kept `detour_hub` as Tokyo, matching the original entry.
 FM -> WS (AS153053): detours via AS4637 (Telstra Global), then AS45177 and AS18400 (Sydney)

@@ -1108,6 +1108,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #174 is filed via Los Angeles; this run left the region via Sydney (MegaIX Sydney) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-13T15:10:30.686754+00:00
 - detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- #174 relabelled Los Angeles -> Sydney (owner, 2026-12-17: "yes, apply all the rulings"). Neotel (AS152706) added Starlink (AS14593) as an upstream between 2026-12-09 and 12-11 (RIS neighbours AS6453 only, then AS14593 and AS6453), so paths from these probes now leave via Sydney into Starlink. From VU the path is AS38442, then Mercury NZ (AS55850) at MegaIX Sydney, then Starlink. 252499531 and 253899842 corroborate under Sydney; the filed Los Angeles escalated them on tree copies. Backup data/analysis/findings.db.bak-20261217-pre-rulings.
 
 ## AS9471 (PF) -> AS17893 (PW)
 - measurement: 251620051
@@ -1122,6 +1123,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #31 is filed via San Jose; this run left the region via Sydney (et-1-1-0.pe1.rsby.nsw.aarnet.net.au (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-14T15:08:41.088919+00:00
 - detail: 2026-12-16 triage: Sydney is a misread; the path continues Seattle -> Wave (ping-confirmed Portland) -> target. Proposed: two LOCATED_ROUTERS entries and #31 -> Portland; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- #31 relabelled San Jose -> Portland (owner, 2026-12-17: "yes, apply all the rulings"). The path runs AARNet Sydney, AARNet Seattle, Wave Portland, ASTCA; the Sydney reading was the last router with a readable name. 174.127.138.44 and 174.127.150.87 added to LOCATED_ROUTERS (ping-confirmed Portland, 248206248 and 248206260; `badcd13`). 252961468 corroborates under Portland; San Jose escalated it on tree copies. Backup data/analysis/findings.db.bak-20261217-pre-rulings.
 
 ## AS3605 (GU) -> AS152706 (NR)
 - measurement: 252963874
@@ -1129,6 +1131,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #171 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-14T15:14:46.246749+00:00
 - detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- #171 relabelled Tokyo -> Sydney (owner, 2026-12-17: "yes, apply all the rulings"). Neotel (AS152706) added Starlink (AS14593) as an upstream between 2026-12-09 and 12-11 (RIS neighbours AS6453 only, then AS14593 and AS6453), so paths from these probes now leave via Sydney into Starlink. 252963874 and 253897420 corroborate under Sydney; the filed Tokyo escalated them on tree copies. Backup data/analysis/findings.db.bak-20261217-pre-rulings.
 
 ## AS7131 (MP) -> AS38198 (TO)
 - measurement: 252965042
@@ -1136,6 +1139,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #92 is filed via Sydney; this run left the region via San Jose (be7.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:04:10.586471+00:00
 - detail: 2026-12-16 triage: the HE Sydney router was silent in this run; retests 253931109 and 253932118 both cross it and reach the target. Proposed: close, #92 keeps Sydney; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- closed, #92 keeps Sydney (owner, 2026-12-17: "yes, apply all the rulings"). The HE Sydney router (`core3.syd1`) was silent in 252965042, so `be7.core1.sjc1` was the last city read; it replies in 252966427, 253931109 and 253932118. No data or code change. A silent exit router can raise this flag again.
 
 ## AS45345 (NC) -> AS152706 (NR)
 - measurement: 253609847
@@ -1143,6 +1147,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #172 is filed via Tokyo; this run left the region via Sydney (e30.syd-ndcs1-cr14.globalsecurelayer.com (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:13:41.775325+00:00
 - detail: 2026-12-16 triage: Neotel added Starlink (AS14593) as an upstream between 12-09 and 12-11; retests 253897420/253899321/253899842 leave via Sydney and rehearsal with Sydney corroborates. Relabel to Sydney awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- #172 relabelled Tokyo -> Sydney (owner, 2026-12-17: "yes, apply all the rulings"). Neotel (AS152706) added Starlink (AS14593) as an upstream between 2026-12-09 and 12-11 (RIS neighbours AS6453 only, then AS14593 and AS6453), so paths from these probes now leave via Sydney into Starlink. 253609847 and 253899321 corroborate under Sydney; the filed Tokyo escalated them on tree copies. Backup data/analysis/findings.db.bak-20261217-pre-rulings. #170 (FM, also filed Tokyo) was relabelled with them, on retest 254416983; #173 (NU) is unchanged, its retest 254418372 still goes Los Angeles and Tata.
 
 ## AS9249 (VU) -> AS45879 (WF)
 - measurement: 253610174
@@ -1150,6 +1155,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #129 is filed via Tokyo; this run left the region via Sydney (i-91.sydp-core04.telstraglobal.net (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:13:53.485973+00:00
 - detail: 2026-12-16 triage: same reading as at the 12-04 target pin; the path goes on past the city named, and its last hops are unnamed Orange routers. Proposed: close, keep the filed city; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- #129 relabelled Tokyo -> Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Its only corroboration under Tokyo dated from 2026-09-16 and rests on the AS chain; since 12-04 the record said Tokyo was doubtful. In 253610174 the path goes Telstra Bay Area (202.84.141.25), then Orange 81.52.200.98 (190 ms, 4 ms later), 81.52.186.132, Wallis. 81.52.200.98 added to LOCATED_ROUTERS as Los Angeles (placed by its RTT gap, not ping-confirmed; `badcd13`). It is not announced in BGP, so the network guard returns no_owner and this run still escalates, now with that reason: no run corroborates the new label yet. Backup data/analysis/findings.db.bak-20261217-pre-rulings.
 
 ## AS17828 (PG) -> AS45879 (WF)
 - measurement: 253610383
@@ -1157,6 +1163,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #126 is filed via Los Angeles; this run left the region via Sydney (be2.bdr02.syd11.nsw.vocus.network (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:13:58.811713+00:00
 - detail: 2026-12-16 triage: same reading as at the 12-04 target pin; the path goes on past the city named, and its last hops are unnamed Orange routers. Proposed: close, keep the filed city; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- closed, #126 keeps Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Same reading as at the 2026-12-04 target pin: the path goes on past the Vocus Sydney router through NTT to Orange 193.251.150.119 (Tokyo, by ping), then silent hops (+250 ms) to the target, so no run shows a better label. Expect it again at each rotation.
 
 ## AS45345 (NC) -> AS45879 (WF)
 - measurement: 253612164
@@ -1164,6 +1171,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #123 is filed via Los Angeles; this run left the region via Sydney (Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:16:54.015933+00:00
 - detail: 2026-12-16 triage: same reading as at the 12-04 target pin; the path goes on past the city named, and its last hops are unnamed Orange routers. Proposed: close, keep the filed city; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- closed, #123 keeps Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Same reading as at the 2026-12-04 target pin: the path goes on past the Sydney router through GTT and unnamed Orange routers. Expect it again at each rotation.
 
 ## AS23917 (TV) -> AS45879 (WF)
 - measurement: 253612933
@@ -1171,6 +1179,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-15T15:20:04.612318+00:00
 - detail: 2026-12-16 triage: same reading as at the 12-04 target pin; the path goes on past the city named, and its last hops are unnamed Orange routers. Proposed: close, keep the filed city; awaits the owner (plan/2026-12-16_escalation_triage.md).
+- resolved: 2026-12-17 -- closed, #128 keeps Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Same reading as at the 2026-12-04 target pin: the path goes on past HE San Jose to HE Ashburn (216.66.41.150, by ping), then silent hops (+134 ms) to the target. Expect it again at each rotation.
 
 ## AS45935 (VU) -> AS45495 (VU)
 - measurement: 253612941
@@ -1193,6 +1202,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-16T15:00:37.179203+00:00
 - detail: 2026-12-17 triage: all 5 corridor runs that included 62046 that night (254227017, 254229984, 254230462, 254232007, 254232805) and the egress trace left via Starlink 14.1.90.1; the classifier dropped it from all 5. No data or code change. Proposed: close; awaits the owner (plan/2026-12-17_escalation_loop.md).
+- resolved: 2026-12-17 -- closed, no change (owner, 2026-12-17: "yes, apply all the rulings"). 62046 flipped to Starlink again; all five corridor runs that included it (254227017, 254229984, 254230462, 254232007, 254232805) and the egress trace 254226478 left via 14.1.90.1, and the classifier dropped it from all five. Same as the five entries closed on 2026-10-21, 11-13 and 12-11.
 ## AS24390 (TO) -> AS45879 (WF)
 - measurement: 254232765
 - reason: detour hub differs from the filed finding
@@ -1200,3 +1210,4 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-16T15:19:40.424427+00:00
 
 - detail: 2026-12-17 triage: same path as the earlier runs from this probe (224429782, 233087056): AARNet Sydney -> NTT Singapore -> Orange, this time reaching 27.125.192.1. All three pass Orange's Los Angeles router: 81.52.166.62 (ping-confirmed, in 224429782 and 233087056) or 81.52.200.98 (probable, in 254232765). So the filed Los Angeles is right, as found on 2026-12-04 (task_plan.md); the check reads Sydney because Orange's routers have no names. Expected false alarm. Proposed: close, keep Los Angeles; awaits the owner (plan/2026-12-17_escalation_loop.md).
+- resolved: 2026-12-17 -- closed, #119 keeps Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Los Angeles is right, as found on 2026-12-04: all of its Tonga runs (224429782, 233087056, 254232765) pass Orange's Los Angeles router, 81.52.166.62 (ping-confirmed) or 81.52.200.98 (probable). The check still escalates it each rotation, now as no_owner (81.52.200.98 is not announced in BGP).
