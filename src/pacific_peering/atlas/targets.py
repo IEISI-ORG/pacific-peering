@@ -131,6 +131,16 @@ PINNED_TARGET_IPS: dict[int, tuple[str, ...]] = {
     # announced in BGP, so the network guard can't clear it. No alternate:
     # 117.20.32.9 answers too, but 117.20.32.0/24 is a known loop (known_anomalies.py).
     45879: ("27.125.192.1",),
+    # AS45495 Interchange (VU): owner, 2026-12-17, "pin AS45495 to an address in its
+    # own space", for #347, #116 and #117. The cached first pick 202.4.251.1 loops from
+    # probe 1069 (AS45935, #347's vantage): two AS45935 routers alternate for 31 hops
+    # (253612941), and the target never replies. So do 202.4.251.173, .169 and .165
+    # (254566596, 254567360, 254568069), also inside AS45935; probes 64391 (NU) and 7588 (TV)
+    # reach all of them. 202.4.251.157, the AS45495 router next to AS45935, is reached
+    # from all three probes (254568021, 254568770). Not 103.72.90.1 (253616122): that
+    # prefix is AS132254's, so it would retarget #116 and #117 and AS45495's offshore
+    # check. No alternate: every other AS45495 address tried loops from 1069.
+    45495: ("202.4.251.157",),
 }
 
 

@@ -268,3 +268,22 @@ def test_as45879_retests_trace_the_answering_address_only(tmp_path):
     cache = _cache(tmp_path, 45879, AS45879_CACHE)
     assert targets.list_target_ips(45879, cache) == ["27.125.192.1"]
     assert targets.pick_target_ip(45879, cache) == "27.125.192.1"
+
+
+# AS45495 (VU): the cached first pick 202.4.251.1 loops from probe 1069 (AS45935), #347's own
+# vantage: two AS45935 routers alternate for 31 hops (253612941). So do .173, .169 and .165
+# (254566596, 254567360, 254568069). 202.4.251.157 is reached from all three probes behind
+# the AS45495 findings (1069, 64391, 7588; 254568021, 254568770). Owner, 2026-12-17: "pin
+# AS45495 to an address in its own space".
+def test_as45495_retests_trace_the_reachable_address_only(tmp_path):
+    cache = _cache(tmp_path, 45495, ["202.4.251.0/24"])
+    assert targets.pick_target_ip(45495, cache) == "202.4.251.157"
+    assert targets.list_target_ips(45495, cache) == ["202.4.251.157"]
+
+
+def test_as45495_pin_lies_in_its_own_announced_space():
+    import ipaddress
+
+    own = ipaddress.ip_network("202.4.251.0/24")  # the only prefix AS45495 announces
+    for ip in targets.PINNED_TARGET_IPS[45495]:
+        assert ipaddress.ip_address(ip) in own, ip
