@@ -29,11 +29,11 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 
 | # | Item | What to check | Status |
 |---|------|---------------|--------|
-| 1 | #119 TO -> AS45879 (new 12-17) | Path against earlier runs; fold into the Wallis ruling | applied |
+| 1 | #119 FJ -> AS45879 (Tonga probe, new 12-17) | Path against earlier runs; fold into the Wallis ruling | applied |
 | 2 | Probe 62046 (new 12-17) | Starlink egress again; did the classifier drop it from every run? | applied |
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | applied |
-| 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | applied |
+| 5 | #31 FJ -> AS9751 (Tonga probe) | Any run since triage that contradicts Portland | applied |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | applied |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | applied |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | done (entry stays open) |
@@ -43,7 +43,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 
 Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
 
-1. Relabelled #171, #172, #174 to Sydney, and #170 (item 6).
+1. Relabelled #171, #172, #174 to Sydney, and #170 (Results item 4).
 2. Added the two Wave routers; #31 relabelled to Portland.
 3. Closed #92, #119, #123, #126, #128 and the 62046 entry, keeping the filed cities.
 4. **Not applied:** pin AS45495 to 103.72.90.1. The address is announced by AS132254 (see "After the rulings").
@@ -67,7 +67,7 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
 - Egress trace 254226478 and the five corridor runs (254227017, 254229984, 254230462,
   254232007, 254232805) all have 14.1.90.1 (Starlink) as the probe's first public hop.
 - The classifier dropped it from all five (five warnings in `logs/cron.log`). The corroborations
-  filed for #90, #101, #105, #120 and #163 have two rows each, from the two other FM probes.
+  filed for #90, #101, #105, #120, #163 and #249 have two rows each, from the two other FM probes.
 - Same flip as the five entries closed on 2026-10-21, 11-13 and 12-11.
 
 ### 3. Probe 11691 latency step (done: no finding affected)
@@ -77,10 +77,10 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
   90 ms where it had been 10 ms. Same router addresses before and after.
 - The delay sits on the first link, gateway 144.120.68.254 to 144.120.4.210. The only other
   connected Tonga probe (1018023, AS38198) did not change. Cause unknown; no one contacted.
-- 39 runs from this probe corroborate 19 detour findings since 11-24; 38 carry the extra delay.
+- 39 runs from this probe corroborated 19 detour findings since 11-24 when checked (40 runs and 20 findings once #31's run was filed); 38 of the 39 carry the extra delay, 63-96 ms (the review's range over the 40).
   Latency-floor check rerun in memory as measured and with the delay removed: 39 pass both
   ways. The 6 router-name city readings clear their floors by more than 100 ms without it.
-- No report module reads latency, and no escalation names probe 11691.
+- No report module under `reports/` reads latency, and no escalation names probe 11691. Correction from the review: `analysis/detour_stops.py:181` applies the same fibre floor to the scenic-routing stops, so it has the same blind spot for this probe.
 - Going forward, the floor check on this probe can't reject a city whose floor from Tonga is
   below the added delay (about 80 ms). Possible code change, not made: discount the delay to
   the first provider hop before comparing.
@@ -164,4 +164,36 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
   services team"). No reply since. Nothing sent.
 - Not rechecked this firing: Neotel's ASPA record (12-16: lists only AS6453, so paths through
   AS14593 are ASPA-invalid).
+
+### Daily review, 2026-12-17 (Fable, read-only; each point checked by hand)
+
+No conclusion was found wrong. Weaker than written, now corrected in `escalations.md`, `CHANGELOG.md`,
+`task_plan.md`, the code comments (`af2b899`) and this file:
+
+- **#174 "leaves via Sydney into Starlink" (confirmed weak).** In 252499531 and 253899842 MegaIX Sydney
+  answers at about 50 ms; the next Mercury NZ routers answer at 73 ms (+23 ms, Auckland distance) and the
+  code can't place them. Sydney is the last city placed, not a confirmed last city. The relabel stands under
+  the project's last-city rule.
+- **81.52.200.98 = Los Angeles, and #129's relabel (confirmed weak).** The "4 ms after Telstra's Bay Area
+  router" is not support: 185.96 to 190.07 ms (4.1 ms), and a Bay Area probe pings the confirmed Los Angeles
+  router 81.52.166.62 at 9.4 ms. The support is the 139-141 ms gap to 81.52.186.132 (same as from the
+  confirmed Los Angeles router 193.251.249.81). Tokyo is not supported; Los Angeles is probable and San Jose
+  is not excluded. The Singapore point in the evidence note was not a contradiction: 81.52.166.62 sits +84 and
+  +121 ms after the same Singapore router in 224429782 and 233087056. Code comment corrected. Terry's yes rested
+  on the weaker reasoning, so #129 is raised with them (not reopened as a `todo`: no measurement settles it).
+- **#170 and #171 "Tokyo -> Sydney" (omission).** Both paths also touch GTA's Tokyo-link router before GSL
+  Guam and Sydney. Sydney is right under the last-city rule; the notes now say so. #172 is clean.
+- **Tonga probe 11691 (corrections).** 40 runs and 20 findings, not 39 and 19 (#31's run was filed after the
+  count). The delay is 63-96 ms and one run had none. `detour_stops.py:181` has the same blind spot.
+- **Nits fixed:** the slow-crossing range now uses the check's own measure (22.5-23.3 ms); "#126 Tokyo" is
+  "likely"; 253931109 ends at 202.43.12.5, only 253932118 reaches its target; "#170 (item 6)" pointed at the
+  wrong item; 254227017 also filed two rows for #249; Neotel's Starlink upstream is dated to its first
+  announcement, 2026-12-09 00:46 UTC; #31 and #119 are filed FJ, from a Tonga probe, not TO.
+- **Sound (re-derived by the reviewer):** RIS and RIPEstat figures for Neotel; #173; #31's path and both pings;
+  the #119 paths; #123, #126 and #128 hop descriptions; #92; probe 62046; the Tonga step dates and probe 1018023
+  staying flat; all 40 runs passing the floor check as measured and with the delay removed; NC -> AS4638 readings
+  and dates; the AS45495 pin finding; the database matches the notes (6 labels, 11 resolved, 2 open, 8 runs).
+- **Not verified by the reviewer:** the tree-copy rehearsals, the 878-test run (rerun here after the comment
+  changes: 878 pass, ruff and mypy clean), Neotel's ASPA record, the APNIC thread.
+- No item reopened. Open question for Terry: keep #129 at Los Angeles, or revert it.
 
