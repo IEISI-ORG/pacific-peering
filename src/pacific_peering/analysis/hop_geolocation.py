@@ -452,11 +452,13 @@ LOCATED_ROUTERS: dict[str, HopLocation] = {
         matched_pattern="81.52.200.98",
         evidence_note=(
             "Orange (AS5511) router on the paths to 27.125.192.1, the one before 81.52.186.132 and Wallis. Not confirmed by "
-            "ping (it doesn't answer). Placed by its gap: about 140 ms before 81.52.186.132 in 248215709 and 248215718, the "
-            "same as from the confirmed Los Angeles router 193.251.249.81 in 248205321, and 4 ms after Telstra's Bay Area "
-            "router 202.84.141.25 in 253610174. Weaker point: in 248215718 the Orange router before it, "
-            "81.52.170.107, is confirmed in Singapore by ping, and +113 ms from there is under a simple Singapore to Los "
-            "Angeles fibre floor (return paths can differ). Owner, 2026-12-17, for #119 and #129."
+            "ping (it never answers) and not announced in BGP. Placed by its gap: 139-141 ms before 81.52.186.132 in five "
+            "runs (248215709, 248215718, 253610174, 254232007, 254232765), the same as from the confirmed Los Angeles "
+            "router 193.251.249.81 in 248205321. Los Angeles rather than the Bay Area is not settled by measurement: the "
+            "4 ms step after Telstra's Bay Area router 202.84.141.25 in 253610174 does not separate them (a Bay Area "
+            "probe pings the confirmed Los Angeles router 81.52.166.62 at 9.4 ms), and the Singapore router 81.52.170.107 "
+            "before it is no counter-evidence (81.52.166.62 sits +84 and +121 ms after it in 224429782 and 233087056). "
+            "Owner, 2026-12-17, for #119 and #129; weak points found by the daily review the same day."
         ),
     ),
     "174.127.138.44": HopLocation(

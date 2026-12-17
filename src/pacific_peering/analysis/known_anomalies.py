@@ -242,8 +242,9 @@ KNOWN_SLOW_CROSSINGS: tuple[KnownSlowCrossing, ...] = (
         45345, 4638, "Fiji-IXP", 26.0,
         "OPT-NC to Telecom Fiji. The forward path is local (FINTEL cable hop, then "
         "Fiji-IXP); TFL's reply is believed to return via Sydney (2026-11-19 review, "
-        "not measured: no connected AS4638 probe). 23.0-24.3ms over the hop before "
-        "in 228735988, 235633070, 242767108 and 249156442.",
+        "not measured: no connected AS4638 probe). 22.5-23.3ms more than the hop before "
+        "it, by the check's own measure (lowest RTT over the exchange hop and later "
+        "hops), in 228735988, 235633070, 242767108 and 249156442.",
     ),
 )
 
