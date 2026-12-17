@@ -35,7 +35,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | needs ruling |
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | needs ruling |
 | 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | needs ruling |
-| 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | todo |
+| 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | needs ruling |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | todo |
 | 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
 
@@ -45,10 +45,11 @@ Asked 2026-12-17 and not yet answered:
 
 1. Relabel #171, #172, #174 to Sydney.
 2. Add 174.127.138.44 and 174.127.150.87 as Portland, relabel #31 to Portland.
-3. Close #92, #119, #123, #126, #128, #129 and the 62046 entry, keeping the filed cities.
+3. Close #92, #119, #123, #126, #128 and the 62046 entry, keeping the filed cities. (#129 moved to 7 on 2026-12-17.)
 4. Pin #347's retest target (AS45495) to 103.72.90.1.
 5. Record the Tonga latency change in `task_plan.md`.
 6. Added 2026-12-17 (item 4): relabel #170 (FM -> NR, filed Tokyo) to Sydney.
+7. Added 2026-12-17 (item 7): #129 (VU -> WF, filed Tokyo): relabel to Los Angeles instead of closing, and place 81.52.200.98 in `LOCATED_ROUTERS`.
 
 ## Results
 
@@ -56,8 +57,10 @@ Asked 2026-12-17 and not yet answered:
 
 - 254232765 (probe 11691 to 27.125.192.1) reaches the target via AARNet Sydney, NTT Singapore
   and Orange. 224429782 and 233087056 (old target 103.235.110.1) took the same route.
-- None of those three runs shows Los Angeles, the filed city. No run shows the last city outside
-  the region, so there is no better label to move to (same as #123 in the 12-16 triage).
+- Corrected 2026-12-17 (item 7): all three runs pass Orange's Los Angeles router, 81.52.166.62
+  (ping-confirmed, in 224429782 and 233087056) or 81.52.200.98 (probable, in 254232765). The filed
+  Los Angeles is right, as already found on 2026-12-04. The first version of this note said no run
+  showed Los Angeles; that was wrong.
 - Seen in the same run: hop 3 from this probe is 97.6 ms where it was about 10 ms (item 3).
 
 ### 2. Probe 62046 (needs ruling: close, no change)
@@ -111,3 +114,25 @@ Asked 2026-12-17 and not yet answered:
   252965042, where `be7.core1.sjc1` was therefore the last city read.
 - Correction to the 12-16 note: 252965042 and 252966427 do not match hop for hop. The HNL and
   LAX routers were also silent in 252965042. Where both replied, the routers are the same.
+
+### 7. Wallis #123, #126, #128, #129 (needs ruling: close #123, #126, #128; relabel #129)
+
+- Runs to 27.125.192.1 since the triage: 254227016 (#127, PW, inconclusive), 254232007 (#120, FM,
+  corroborates Los Angeles via Cogent lax05), 254232765 (#119, item 1). None for #123, #126, #128
+  or #129, so those four have no new run.
+- Their 12-15 runs, with located routers from `router_locations_export.jsonl`:
+  - #123 (NC): GTT, then Orange 193.251.143.27 (116 ms) to the target at 411 ms. Nothing located.
+  - #126 (PG): last located router is Orange 193.251.150.119, Tokyo, 189 ms; target at 439 ms. Not
+    in `LOCATED_ROUTERS`. Los Angeles is not contradicted: nothing is located after Tokyo.
+  - #128 (TV): last located router is HE Ashburn 216.66.41.150, 265 ms; target at 399 ms. The 12-04
+    record shows other HE paths carry on through Orange Ashburn and Los Angeles.
+  - #129 (VU): Telstra Bay Area router 202.84.141.25 (186 ms), then Orange 81.52.200.98 (190 ms),
+    81.52.186.132, target. 81.52.200.98 is the router the 12-04 record and #119 treat as probable
+    Los Angeles.
+- Triage correction: the 12-16 note says the last hops are unnamed Orange routers, so no label is
+  better. That is right for #123, #126 and #128. For #129 the evidence points to Los Angeles, and
+  Tokyo rests only on a 16 September corroboration with no hub check. The 12-04 record already
+  called Tokyo "doubtful, Los Angeles more likely".
+- Proposed: close #123, #126, #128 (as before). Relabel #129 to Los Angeles and add 81.52.200.98
+  to `LOCATED_ROUTERS` (not ping-confirmed; placed by its gap before the target, as for #119).
+  Rehearse on tree copies before applying; not done this firing.
