@@ -1212,3 +1212,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 
 - detail: 2026-12-17 triage: same path as the earlier runs from this probe (224429782, 233087056): AARNet Sydney -> NTT Singapore -> Orange, this time reaching 27.125.192.1. All three pass Orange's Los Angeles router: 81.52.166.62 (ping-confirmed, in 224429782 and 233087056) or 81.52.200.98 (probable, in 254232765). So the filed Los Angeles is right, as found on 2026-12-04 (task_plan.md); the check reads Sydney because Orange's routers have no names. Expected false alarm. Proposed: close, keep Los Angeles; awaits the owner (plan/2026-12-17_escalation_loop.md).
 - resolved: 2026-12-17 -- closed, #119 keeps Los Angeles (owner, 2026-12-17: "yes, apply all the rulings"). Los Angeles is right, as found on 2026-12-04: all of its Tonga runs (224429782, 233087056, 254232765) pass Orange's Los Angeles router, 81.52.166.62 (ping-confirmed) or 81.52.200.98 (probable). The check still escalates it each rotation, now as no_owner (81.52.200.98 is not announced in BGP).
+
+## Probe 62046 (FM, AS14593) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 139759 -> 14593; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 254637209)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-17T15:00:54.968602+00:00
