@@ -34,7 +34,7 @@ loops for escalations, review work with Fable once a day". Session-only jobs.
 | 3 | Probe 11691 latency step (found 12-17, not an entry) | Date the step to the hour; which hops and findings it touches | done (no finding affected) |
 | 4 | Nauru #171, #172, #174 | Any change since the 12-16 rehearsal; #170 and #173 | needs ruling |
 | 5 | #31 TO -> AS9751 | Any run since triage that contradicts Portland | needs ruling |
-| 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | todo |
+| 6 | #92 MP -> TO | Any run since triage with the HE Sydney router | needs ruling |
 | 7 | Wallis #123, #126, #128, #129 | Any new run that shows a last city outside the region | todo |
 | 8 | NC -> AS4638 (FJ) latency | Is a probe on AS4638 connected yet? Latest reading | todo |
 | 9 | AS152706 forged-origin path | RIPEstat recurrence; APNIC reply in terry@ieisi.org | todo |
@@ -103,3 +103,11 @@ Asked 2026-12-17 and not yet answered:
   1.4 ms from three Portland probes and about 4.6 ms from a Seattle probe.
 - 216.243.25.207, after those two, is about 92 ms further on. The 12-03 note (248206268) puts it
   at the American Samoa end of Wave's link, so Portland is the last city outside the region.
+
+### 6. #92 (needs ruling: unchanged, close and keep Sydney)
+
+- No run since the triage.
+- `core3.syd1` (184.104.194.234) replies in 252966427, 253931109 and 253932118, and not in
+  252965042, where `be7.core1.sjc1` was therefore the last city read.
+- Correction to the 12-16 note: 252965042 and 252966427 do not match hop for hop. The HNL and
+  LAX routers were also silent in 252965042. Where both replied, the routers are the same.
