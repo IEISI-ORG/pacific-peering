@@ -46,7 +46,7 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
 1. Relabelled #171, #172, #174 to Sydney, and #170 (Results item 4).
 2. Added the two Wave routers; #31 relabelled to Portland.
 3. Closed #92, #119, #123, #126, #128 and the 62046 entry, keeping the filed cities.
-4. **Not applied:** pin AS45495 to 103.72.90.1. The address is announced by AS132254 (see "After the rulings").
+4. **Not applied as ruled:** pin AS45495 to 103.72.90.1 (AS132254's prefix). Replaced by the owner's choice of an address in AS45495's own space: 202.4.251.157, applied (see "AS45495 pin").
 5. Recorded the Tonga latency change in `task_plan.md`.
 7. #129 relabelled to Los Angeles; 81.52.200.98 added to `LOCATED_ROUTERS`.
 
@@ -196,4 +196,11 @@ No conclusion was found wrong. Weaker than written, now corrected in `escalation
 - **Not verified by the reviewer:** the tree-copy rehearsals, the 878-test run (rerun here after the comment
   changes: 878 pass, ruff and mypy clean), Neotel's ASPA record, the APNIC thread.
 - No item reopened. Decided (owner, 2026-12-17: "keep #129 at Los Angeles"): #129 stays Los Angeles. Los Angeles is probable, San Jose not excluded; revisit if a router on its path is ping-confirmed.
+
+## AS45495 pin (2026-12-17, owner: "pin AS45495 to an address in its own space")
+
+- Candidates traced from probes 1069 (VU, #347), 64391 (NU, #116) and 7588 (TV, #117): 254566596 (.173), 254567360 (.169), 254568069 (.165), 254568021 (.157 from 1069), 254568770 (.157 from 64391 and 7588).
+- 1069 loops inside AS45935 on .1, .173, .169 and .165; NU and TV reach all of them. Only .157 is reached from all three (1069 in three hops: 180.222.210.129, 180.222.211.2, 202.4.251.157). The loop is not specific to .1 as the 12-15 entry said; it covers every routed AS45495 address tried, from one vantage.
+- Pinned `45495: ("202.4.251.157",)` (`db004e2`), no alternate (the others loop from 1069). 880 tests pass; reviewed by a code-review agent, whose points are fixed or noted. Rehearsed on a tree copy with each finding's own probe: #116 and #117 corroborate Sydney, #347 local transit, no escalation. Recorded live, backup `findings.db.bak-20261217-pre-45495-pin`.
+- Side effect: AS45495's offshore check now tests .157 only (a domestic interconnect router). Adding .173 as a retry alternate would give it two addresses; not added (it loops from 1069).
 

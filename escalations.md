@@ -1195,6 +1195,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - proposed correction: owner's call -- either retract #347 or re-file it on a trace that reaches AS45495 (for example 253616122 or a retest to a different AS45495 address, not 202.4.251.1), and decide whether an unrecognised loop should block filing from that probe.
 - flagged: 2026-12-15T21:45:00+00:00
 - resolved: 2026-12-16 -- #347 re-filed on 253616122 (owner: "ok" to the 2026-12-16 question), and an unrecognised loop that never reaches the target no longer supplies local transit (auto_classify.py).
+- note: 2026-12-17 -- AS45495 pinned to 202.4.251.157 (owner: "pin AS45495 to an address in its own space"; `db004e2`). The loop is not specific to 202.4.251.1: from probe 1069 every AS45495 address tried loops inside AS45935 (.1 in 253612941, .173 in 254566596, .169 in 254567360, .165 in 254568069) except .157, the AS45495 router next to AS45935, reached in three hops (254568021). This corrects the first assessment above. #347's nightly retests now reach .157 and stay clear of the loop; they still support the AS45935 -> AS45495 link. One vantage only: from 1069 no routed AS45495 address other than .157 was reachable. #116 and #117 corroborate their filed Sydney from their own probes to .157 (254568770). Backup findings.db.bak-20261217-pre-45495-pin.
 
 ## Probe 62046 (FM, AS139759) -- metadata changed
 - reason: probe watch (atlas/probe_watch.py)
