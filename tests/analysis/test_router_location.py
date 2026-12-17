@@ -215,3 +215,52 @@ def test_oranges_los_angeles_router_is_the_hub_for_wallis():
     names = {"113.197.15.212": "xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au", "116.51.31.253": "ce-1-1-1.a01.sngpsi08.sg.bb.gin.ntt.net"}
     hub = rl.find_router_hub(FJ_WF_TRACE, "FJ", _resolver(names))
     assert (hub.hop, hub.address, hub.city, hub.verdict) == (14, "81.52.166.62", "Los Angeles", rl.HUB_OK)
+
+
+# 252961468 probe 11691 (Tonga), finding #31: AARNet Sydney, AARNet Seattle and Wave's Portland routers (names that
+# give no city), then Wave's American Samoa end. Wave's two Portland routers were placed by ping (248206248, 248206260).
+TO_AS_TRACE = {
+    "probe_id": 11691,
+    "target": "103.117.168.1",
+    "hops": [
+        {"hop": 6, "addresses": ["113.197.15.212"], "min_rtt_ms": 129.8},
+        {"hop": 8, "addresses": ["113.197.15.12"], "min_rtt_ms": 129.5},
+        {"hop": 9, "addresses": ["113.197.15.63"], "min_rtt_ms": 265.7},
+        {"hop": 13, "addresses": ["174.127.138.44"], "min_rtt_ms": 269.6},
+        {"hop": 14, "addresses": ["174.127.150.87"], "min_rtt_ms": 269.6},
+        {"hop": 15, "addresses": ["216.243.25.207"], "min_rtt_ms": 361.5},
+        {"hop": 17, "addresses": ["103.117.168.1"], "min_rtt_ms": 345.7},
+    ],
+}
+TO_AS_NAMES = {"113.197.15.212": "xe-0-0-2.pe1.bkvl.nsw.aarnet.net.au", "113.197.15.12": "et-1-1-0.pe1.rsby.nsw.aarnet.net.au"}
+
+
+def test_wave_portland_routers_make_portland_the_hub_for_astca():
+    hub = rl.find_router_hub(TO_AS_TRACE, "TO", _resolver(TO_AS_NAMES))
+    assert (hub.hop, hub.address, hub.city, hub.verdict) == (14, "174.127.150.87", "Portland", rl.HUB_OK)
+
+
+# 253610174 probe 64783 (Vanuatu), finding #129: Telstra Sydney and Bay Area, then Orange's Los Angeles router
+# (no name, 81.52.200.98, probable by its gap before Wallis), a second Orange router, Wallis.
+VU_WF_TRACE = {
+    "probe_id": 64783,
+    "target": "27.125.192.1",
+    "hops": [
+        {"hop": 6, "addresses": ["134.159.92.29"], "min_rtt_ms": 51.0},
+        {"hop": 8, "addresses": ["202.84.141.25"], "min_rtt_ms": 186.0},
+        {"hop": 9, "addresses": ["81.52.200.98"], "min_rtt_ms": 190.0},
+        {"hop": 10, "addresses": ["81.52.186.132"], "min_rtt_ms": 329.0},
+        {"hop": 11, "addresses": ["27.125.192.1"], "min_rtt_ms": 330.0},
+    ],
+}
+
+
+def test_oranges_second_los_angeles_router_is_the_hub_for_wallis():
+    hub = rl.find_router_hub(VU_WF_TRACE, "VU", _resolver({}))
+    assert (hub.hop, hub.address, hub.city, hub.verdict) == (9, "81.52.200.98", "Los Angeles", rl.HUB_OK)
+
+
+def test_both_wave_portland_routers_are_listed():
+    from pacific_peering.analysis.hop_geolocation import LOCATED_ROUTERS
+
+    assert LOCATED_ROUTERS["174.127.138.44"].city == LOCATED_ROUTERS["174.127.150.87"].city == "Portland"

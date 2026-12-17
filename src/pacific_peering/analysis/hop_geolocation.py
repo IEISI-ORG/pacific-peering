@@ -421,7 +421,8 @@ def resolve_hostname(hostname: str) -> HopLocation | None:
     return None
 
 
-# Routers with no name, placed by ping and added one at a time by the owner.
+# Routers whose name, if any, gives no city. Placed by ping or, where the entry says
+# so, by an RTT gap, and added one at a time by the owner.
 # Not filled from `router_locations`: an entry changes which city the nightly
 # check gives a run, and hub labels are the owner's call.
 LOCATED_ROUTERS: dict[str, HopLocation] = {
@@ -443,6 +444,37 @@ LOCATED_ROUTERS: dict[str, HopLocation] = {
             "Angeles by ping (router_locations_export.jsonl; 1.1 ms from AS3491 and 1.2 ms from AS22611 in 248286784). "
             "Owner, 2026-12-04, for the detours to AS45879. It changes no nightly result: the nightly target is 27.125.192.1 "
             "(PINNED_TARGET_IPS), and Orange uses other routers on the way there."
+        ),
+    ),
+    "81.52.200.98": HopLocation(
+        city="Los Angeles",
+        economy_cc=None,
+        matched_pattern="81.52.200.98",
+        evidence_note=(
+            "Orange (AS5511) router on the paths to 27.125.192.1, the one before 81.52.186.132 and Wallis. Not confirmed by "
+            "ping (it doesn't answer). Placed by its gap: about 140 ms before 81.52.186.132 in 248215709 and 248215718, the "
+            "same as from the confirmed Los Angeles router 193.251.249.81 in 248205321, and 4 ms after Telstra's Bay Area "
+            "router 202.84.141.25 in 253610174. Weaker point: in 248215718 the Orange router before it, "
+            "81.52.170.107, is confirmed in Singapore by ping, and +113 ms from there is under a simple Singapore to Los "
+            "Angeles fibre floor (return paths can differ). Owner, 2026-12-17, for #119 and #129."
+        ),
+    ),
+    "174.127.138.44": HopLocation(
+        city="Portland",
+        economy_cc=None,
+        matched_pattern="174.127.138.44",
+        evidence_note=(
+            "Wave (AS11404) cr2-fdcp router on the way to ASTCA, confirmed in Portland by ping (248206248: 0.77 ms from "
+            "Portland-area probes, 4.6 ms from Seattle). Owner, 2026-12-17, for #31."
+        ),
+    ),
+    "174.127.150.87": HopLocation(
+        city="Portland",
+        economy_cc=None,
+        matched_pattern="174.127.150.87",
+        evidence_note=(
+            "Wave (AS11404) cr1-fdcp router, the last before Wave's American Samoa end (216.243.25.207), confirmed in "
+            "Portland by ping (248206260: 0.85 ms from Portland-area probes). Owner, 2026-12-17, for #31."
         ),
     ),
 }
