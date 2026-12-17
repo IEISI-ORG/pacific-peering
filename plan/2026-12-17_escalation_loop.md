@@ -77,7 +77,7 @@ Applied 2026-12-17 ("yes, apply all the rulings"), except the AS45495 pin:
   90 ms where it had been 10 ms. Same router addresses before and after.
 - The delay sits on the first link, gateway 144.120.68.254 to 144.120.4.210. The only other
   connected Tonga probe (1018023, AS38198) did not change. Cause unknown; no one contacted.
-- 39 runs from this probe corroborated 19 detour findings since 11-24 when checked (40 runs and 20 findings once #31's run was filed); 38 of the 39 carry the extra delay, 63-96 ms (the review's range over the 40).
+- 39 runs from this probe corroborated 19 detour findings since 11-24 when checked (40 runs and 20 findings once #31's run was filed); 38 of the 39 carry the extra delay; over the 40 it is 63-93 ms (first-hop RTT minus 10.4 ms), and 250846947 has none.
   Latency-floor check rerun in memory as measured and with the delay removed: 39 pass both
   ways. The 6 router-name city readings clear their floors by more than 100 ms without it.
 - No report module under `reports/` reads latency, and no escalation names probe 11691. Correction from the review: `analysis/detour_stops.py:181` applies the same fibre floor to the scenic-routing stops, so it has the same blind spot for this probe.
@@ -184,7 +184,7 @@ No conclusion was found wrong. Weaker than written, now corrected in `escalation
 - **#170 and #171 "Tokyo -> Sydney" (omission).** Both paths also touch GTA's Tokyo-link router before GSL
   Guam and Sydney. Sydney is right under the last-city rule; the notes now say so. #172 is clean.
 - **Tonga probe 11691 (corrections).** 40 runs and 20 findings, not 39 and 19 (#31's run was filed after the
-  count). The delay is 63-96 ms and one run had none. `detour_stops.py:181` has the same blind spot.
+  count). The delay is 63-93 ms (first-hop RTT minus 10.4 ms; the reviewer got 96 with another measure) and run 250846947 had none. `detour_stops.py:181` has the same blind spot.
 - **Nits fixed:** the slow-crossing range now uses the check's own measure (22.5-23.3 ms); "#126 Tokyo" is
   "likely"; 253931109 ends at 202.43.12.5, only 253932118 reaches its target; "#170 (item 6)" pointed at the
   wrong item; 254227017 also filed two rows for #249; Neotel's Starlink upstream is dated to its first
