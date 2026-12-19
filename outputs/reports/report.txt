@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-18T15:36:14.475507+00:00                  
+                 Generated: 2026-12-19T15:05:20.767706+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -18,7 +18,7 @@ PATHWAYS (every corridor with a filed finding, of any kind):
 
 Economies in scope:            20
 ASNs in scope:                  163
-ASNs with >=1 RIS neighbor:     120
+ASNs with >=1 RIS neighbor:     119
 ASNs with >=1 IXP membership:   38
 ASNs with >=1 facility presence:22
 IXP LAN registry: 10 in-fishbowl, 13 out-of-fishbowl, 0 unconfirmed
@@ -29,7 +29,7 @@ CC   Name                             Subregion     ASNs   Nbr   IXP   Fac
 ------------------------------------------------------------------------------
 AS   American Samoa                   Polynesia        2     2     1     0
 CK   Cook Islands                     Polynesia        2     1     1     0
-FJ   Fiji                             Melanesia       21    16     3     1
+FJ   Fiji                             Melanesia       21    15     3     1
 FM   Micronesia, Federated States of  Micronesia       6     5     1     1
 GU   Guam                             Micronesia      11     8     6     6
 KI   Kiribati                         Micronesia       6     3     0     0
@@ -126,7 +126,7 @@ Just the top 3 cities above account for 90% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 186 current detours, 98 make two or more stops and 88 make one. Counted 18 December 2026. 20 of the 206 confirmed detours are not counted: 16 with no supporting test in the last 45 days, 3 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 184 current detours, 98 make two or more stops and 86 make one. Counted 19 December 2026. 22 of the 206 confirmed detours are not counted: 18 with no supporting test in the last 45 days, 3 not seen by a newer test, which stayed in the region, 1 with no router outside the region that could be placed.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
@@ -448,14 +448,13 @@ AS132831 (TO) 103.36.146.0/24  [reviewed]
     registered_abroad: RIR record country AU, not TO
     Verdict: WanTok cloud block at Vultr Sydney (TCP/443 230614528); in atlas.targets.EXCLUDED_TARGET_PREFIXES (owner, 2026-11-02)
 
-APPENDIX: PROBES NOT PLACED OPTIMALLY FOR REGIONAL TESTING (8)
+APPENDIX: PROBES NOT PLACED OPTIMALLY FOR REGIONAL TESTING (7)
 ==============================================================================
 Connected (or recently disconnected) in-scope Atlas probes whose network or location makes them a poor stand-in for local-carrier routing, and why. Built from what the pipeline already acts on: the corridor-candidacy exclusions, the proxy list and the probe geo-audit.
 CC      Probe ASN       Status        Why
 ------------------------------------------------------------------------------
 FM      62046 AS14593   Connected     dual uplink: Atlas labels it Starlink from its control-plane address (14.1.90.35). Its traceroutes left via AS139759 FSM Telecom at <2ms through 2026-10-02, but since 2026-10-20 they leave via Starlink (14.1.90.1, ~54ms). Kept as an AS139759 source (asn_probes.PROBE_ASN_OVERRIDES); corridor results whose first hop is Starlink are dropped, so it adds nothing to FM corridors until the site switches back
 GU      60689 AS7131    Connected     ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP
-GU      62689 AS7131    Disconnected  ASN registered Northern Mariana Islands but probe physically in Guam (geo-audit): counts as a GU vantage point, not MP
 GU      65337 AS14593   Connected     Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy
 KI    1008228 AS14593   Connected     Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy
 KI    1008229 AS14593   Connected     Starlink (AS14593): satellite egress via Starlink PoPs, not a local carrier; excluded from corridor candidacy
