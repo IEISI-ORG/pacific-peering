@@ -1218,3 +1218,11 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 139759 -> 14593; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 254637209)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-17T15:00:54.968602+00:00
+
+## Finding #331 AS45345 (NC) -> AS136402 (NC) -- same-network pair filed again (as deleted #221)
+- measurement: 244754321, 250837906, 256158942
+- reason: unattended daily check -- candidate_peering between two Nautile ASNs that the owner ruled one network (2026-10-31)
+- detail: #221 (this exact pair) was deleted and AS45345/AS136402 added to corridor_backlog.SAME_NETWORK_ASN_GROUPS. In 256158942 the Nautile probes reach 45.114.232.1 in 0.45ms (probe 7018, from 103.2.186.195, 2 hops) and 0.49ms (probe 33674, via 103.2.187.254, 4 hops), RIS disagrees: internal routing, not peering. #331 is listed in outputs/reports/report.txt.
+- detail: likely cause, from a code search only: `_same_network` is called when corridors are enumerated (corridor_backlog.py:430) and on retests (auto_classify.py:1711), not where a finding is filed, so a Nautile probe in a run aimed at AS136402 (e.g. for #269, AS141197 -> AS136402) can file the sibling pair.
+- proposed correction: delete #331 as #221 was, and skip same-network pairs when filing as well
+- flagged: 2026-12-22T21:35:00+00:00
