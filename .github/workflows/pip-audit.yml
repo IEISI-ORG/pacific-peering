@@ -30,4 +30,10 @@ jobs:
       - name: Export locked requirements
         run: uv export --frozen --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/requirements.txt"
       - name: Audit
-        run: uvx pip-audit==2.10.1 --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+        # Ignored: GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (Pillow ImageMath
+        # division crash, published 2026-12-22, no fixed release yet). Pillow
+        # comes in through matplotlib and nothing here calls ImageMath. Remove
+        # the flag once uv.lock can take a fixed Pillow (owner, 2026-12-24).
+        run: >-
+          uvx pip-audit==2.10.1 --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
