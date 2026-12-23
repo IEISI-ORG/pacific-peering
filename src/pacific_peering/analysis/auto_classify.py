@@ -458,14 +458,18 @@ def _is_decisive(probe: dict, target_asn: int) -> bool:
     out-of-fishbowl IXP crossing. Anything else is a dead end -- including one
     inside the probe's own AS (findings #270/#271, 2026-10-02), which the old
     "any resolved upstream" test treated as signal and never retried.
+
+    A trace entering the target from its sibling ASN is never filed (#331), so
+    reaching the target or agreeing with RIS doesn't count for it.
     """
-    as_sequence = probe.get("as_sequence", [])
     if _probe_egress_asn(probe) in NON_LOCAL_FIRST_HOP_ASNS:
         return True
-    if target_asn in {e["asn"] for e in as_sequence}:
-        return True
-    if probe.get("traceroute_upstream_asn") is not None and probe.get("ris_agrees"):
-        return True
+    upstream_asn = probe.get("traceroute_upstream_asn")
+    if upstream_asn is None or not _same_network(upstream_asn, target_asn):
+        if target_asn in {e["asn"] for e in probe.get("as_sequence", [])}:
+            return True
+        if upstream_asn is not None and probe.get("ris_agrees"):
+            return True
     return any(c.get("in_fishbowl") is False for c in probe.get("ixp_crossings", []))
 
 
@@ -988,7 +992,9 @@ def _classify_corridor(
                     high_latency_local_crossings.append({**crossing, "probe_id": probe["probe_id"], "flag": flag})
 
         upstream_asn = probe.get("traceroute_upstream_asn")
-        if upstream_asn is None:
+        # A step into the target from its sibling ASN is one operator's internal
+        # routing, whichever corridor the run was aimed at (#331).
+        if upstream_asn is None or _same_network(upstream_asn, candidate.target_asn):
             continue
         if probe.get("ris_agrees") and probe.get("contiguous", True):
             if upstream_asn in asn_to_cc and probe["probe_id"] not in looped_short:

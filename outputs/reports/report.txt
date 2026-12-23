@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2026-12-23T15:21:38.071416+00:00                  
+                 Generated: 2026-12-23T22:50:34.452627+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -11,8 +11,8 @@ SUMMARY
 HEADLINE: 57% of the real peering points this region's own networks use sit OUTSIDE the fish bowl (13 of 23)
 
 PATHWAYS (every corridor with a filed finding, of any kind):
-  Total pathways found:                    307
-  Internal (never leave the fish bowl):    101
+  Total pathways found:                    306
+  Internal (never leave the fish bowl):    100
   External / Leaves the region:            206
   (full corridor-by-corridor detail -- every confirmed detour, confirmed local transit, and candidate peering entry -- is in the appendix at the end of this report, not repeated here)
 
@@ -197,7 +197,7 @@ WS   Samoa                       10       3            1       2
 
 ASPA PROGRESS (draft-ietf-sidrops-aspa-profile, upstream-authorization adoption)
 ==============================================================================
-23 of 163 in-scope ASNs now publish an ASPA record (4718 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
+23 of 163 in-scope ASNs now publish an ASPA record (4736 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
 CC   Name                      ASNs  w/ ASPA  Upstr in-FB  Upstr ext
 ------------------------------------------------------------------------------
 CK   Cook Islands                 2        1            0          3
@@ -460,7 +460,7 @@ KI    1008229 AS14593   Connected     Starlink (AS14593): satellite egress via S
 PF      23002 AS2200    Connected     Renater (AS2200): backhauls straight to metropolitan France (~500ms), never touches Pacific transit
 TO      11691 AS24390   Connected     ASN registered Fiji but probe physically in Tonga (geo-audit): counts as a TO vantage point, not FJ; USP (AS24390, registered FJ): regional academic network via AARNet (Australia), not a local commercial carrier; valid source, path unverified
 
-APPENDIX: FULL CORRIDOR DETAIL (307 pathways -- see the PATHWAYS summary at the top of this report for the plain counts)
+APPENDIX: FULL CORRIDOR DETAIL (306 pathways -- see the PATHWAYS summary at the top of this report for the plain counts)
 ==============================================================================
 
 Confirmed sub-optimal routes (RIS + Atlas both agree)
@@ -1513,9 +1513,6 @@ AS132228 (Vanuatu Government, VU) -> AS133383 (Vanuatu Government, VU)
 AS141197 (Pacific Community, NC) -> AS136402 (Nautile SARL, NC)
     Traceroute agreement: 1/1 probes  [measurement 217928879, vantage: NC]
     measurement 217928879 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 230524795 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 230527642 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 237476543 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 237482164 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 244754321 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 250837904 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 250837906 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 256158705 (from NC); chain: AS141197 -> AS136402; RIS disagrees. measurement 256158942 (from NC); chain: AS141197 -> AS136402; RIS disagrees.
-AS45345 (Nautile, NC) -> AS136402 (Nautile SARL, NC)
-    Traceroute agreement: 1/3 probes  [measurement 244754321, vantage: NC]
-    measurement 244754321 (from NC); chain: AS45345 -> AS136402; RIS disagrees. measurement 250837906 (from NC); chain: AS45345 -> AS136402; RIS disagrees. measurement 256158942 (from NC); chain: AS45345 -> AS136402; RIS disagrees.
 AS45349 (Telecom Fiji Limited, FJ) -> AS137890 (Walesi Ltd, FJ)
     Traceroute agreement: 1/1 probes  [measurement 219076626, vantage: FJ]
     measurement 219076626 (from FJ); chain: AS141695 -> AS4638 -> AS45349 -> AS137890; RIS disagrees. measurement 231081411 (from FJ); chain: AS141695 -> AS4638 -> AS45349 -> AS137890; RIS disagrees. measurement 238221510 (from FJ); chain: AS141695 -> AS4638 -> AS45349 -> AS137890; RIS disagrees.
