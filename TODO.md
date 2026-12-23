@@ -286,6 +286,12 @@ Not project bounces: a personal newsletter reply (10-08) and an ASX forward
   possible.
 - [ ] **Corroboration rows count every clean probe**, including probes whose
   own router hub was rejected (the IXP path does the same).
+- [ ] **A sibling-ASN probe can still vote for a detour** (review,
+  2026-12-24). The same-network check covers peering and local transit only;
+  the detour steps use every clean probe, so a Nautile probe leaving the
+  region on a run from AS141197 would file `AS141197 -> AS136402` with no
+  AS141197 evidence. Not seen: Nautile's probes stay inside Noumea. Owner's
+  call whether the one-network rule covers detours.
 - [ ] **A router-hub pick suppresses that night's TBA-exchange escalation**
   (the IXP pick does the same).
 - [ ] **Tests open the real findings DB at import.** `corridor_backlog.py:60-62`

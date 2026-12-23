@@ -1218,6 +1218,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: asn_v4 139759 -> 14593; egress trace: AS14593 (Starlink (satellite egress)) -- non-local egress (measurement 254637209)
 - action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
 - flagged: 2026-12-17T15:00:54.968602+00:00
+- resolved: 2026-12-24 -- closed, no change (owner, 2026-12-24: "yes to all four"). All 8 traces from 62046 between 12-18 and 12-23 left via 14.1.90.1 (Starlink). No data or code change.
 
 ## Finding #331 AS45345 (NC) -> AS136402 (NC) -- same-network pair filed again (as deleted #221)
 - measurement: 244754321, 250837906, 256158942
@@ -1226,3 +1227,4 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: likely cause, from a code search only: `_same_network` is called when corridors are enumerated (corridor_backlog.py:430) and on retests (auto_classify.py:1711), not where a finding is filed, so a Nautile probe in a run aimed at AS136402 (e.g. for #269, AS141197 -> AS136402) can file the sibling pair.
 - proposed correction: delete #331 as #221 was, and skip same-network pairs when filing as well
 - flagged: 2026-12-22T21:35:00+00:00
+- resolved: 2026-12-24 -- #331 deleted and filing now skips same-network pairs, for peering and local transit (owner, 2026-12-24: "yes to all four"). The likely cause above is confirmed: the filing step in auto_classify.py never called `_same_network`. #269 (AS141197 -> AS136402), filed from the same runs, is unaffected. Backup findings.db.bak-20261224-pre-331-delete.
