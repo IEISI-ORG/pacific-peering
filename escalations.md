@@ -1228,3 +1228,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - proposed correction: delete #331 as #221 was, and skip same-network pairs when filing as well
 - flagged: 2026-12-22T21:35:00+00:00
 - resolved: 2026-12-24 -- #331 deleted and filing now skips same-network pairs, for peering and local transit (owner, 2026-12-24: "yes to all four"). The likely cause above is confirmed: the filing step in auto_classify.py never called `_same_network`. #269 (AS141197 -> AS136402), filed from the same runs, is unaffected. Backup findings.db.bak-20261224-pre-331-delete.
+## AS7131 (GU) -> AS24390 (FJ)
+- measurement: 257177178
+- reason: detour hub differs from the filed finding
+- detail: finding #69 is filed via Sydney; this run left the region via Los Angeles (Any2West) -- not corroborated; relabel, keep, or retest is the owner's call
+- flagged: 2026-12-24T15:16:35.260612+00:00
+
