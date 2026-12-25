@@ -1023,17 +1023,26 @@ def _classify_corridor(
     # be placed (too fast, unmapped, failed network guard) leaves the city unknown: that
     # probe is escalated below with Rule 2's reasons and doesn't vote (Fable review,
     # 2026-11-24). Probes that disagree escalate, as Rule 2's do (owner, 2026-10-21).
+    # A probe that stops short of the target but shows a located router in another city after its
+    # crossing doesn't vote at all: the IX city wasn't its last, and a trace that never reached
+    # the target is no evidence for the later one (owner, 2026-12-26, #52).
     ixp_votes: list[tuple[int, tuple[dict, str, str]]] = []
     for probe in clean_probes:
         hit = ixp_hits.get(probe["probe_id"])
         if hit is None:
             continue
         crossing, ix_name, ix_city = hit
-        if (
-            crossing.get("hop") is not None
-            and candidate.target_asn in {e["asn"] for e in probe.get("as_sequence", [])}
-            and not probe.get("override_step_unconfirmed")
-        ):
+        reached = candidate.target_asn in {e["asn"] for e in probe.get("as_sequence", [])}
+        if crossing.get("hop") is not None and not reached:
+            hub, _ = _guarded_router_hub(probe, after_hop=crossing["hop"])
+            if hub is not None and hub.verdict == HUB_OK and hub.city != ix_city:
+                logger.info(
+                    "AS%d -> AS%d: probe %d left out of the %s vote, it went on to %s but stopped short of the target",
+                    candidate.source_asn, candidate.target_asn, probe["probe_id"], ix_city, hub.city,
+                )
+                del ixp_hits[probe["probe_id"]]  # no vote, so it mustn't switch Rule 2 off either
+                continue
+        if crossing.get("hop") is not None and reached and not probe.get("override_step_unconfirmed"):
             hub, fishbowl = _guarded_router_hub(probe, after_hop=crossing["hop"])
             if hub is not None and hub.verdict != HUB_OK:
                 router_hubs[probe["probe_id"]] = hub

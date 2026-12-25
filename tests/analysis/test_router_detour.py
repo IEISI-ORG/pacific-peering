@@ -268,14 +268,57 @@ def test_router_before_the_ixp_crossing_leaves_the_ixp_hub(env):
     assert _rows(env, "SELECT detour_hub FROM findings") == [("Sydney",)]
 
 
-def test_router_after_the_ixp_on_a_trace_short_of_the_target_leaves_the_ixp_hub(env):
-    # Owner, 2026-11-16 (#51): a router on a trace that goes dark before the target is no hop data.
-    _sydney_ixp(env)
+def _stop_short_of_the_target(env):
     env["triangulation"]["probes"][0]["as_sequence"] = [
         e for e in env["triangulation"]["probes"][0]["as_sequence"] if e["asn"] != 38198]
+
+
+def test_probe_short_of_the_target_does_not_vote_for_an_ixp_city_it_went_beyond(env):
+    # Owner, 2026-12-26 (#52): the trace shows Tata LA after the Sydney exchange, so Sydney isn't
+    # its last city; it stops short of the target (#51, 2026-11-16), so LA isn't evidence either.
+    _sydney_ixp(env)
+    _stop_short_of_the_target(env)
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert _detours(env) == []
+    # The last AS reached (45355, in region, RIS agrees) still supplies local transit, as it does
+    # for any dead end without an exchange.
+    assert (result.outcome, result.escalations) == ("confirmed_local_transit", [])
+
+
+def test_abstaining_probe_leaves_the_router_rule_to_the_others(env):
+    # Code review, 2026-12-26: the abstainer's crossing must not switch off the router-name rule
+    # for a probe that crossed no exchange and did reach the target.
+    _two_probe_measurement(env, HOPS, HOPS)
+    short = env["triangulation"]["probes"][0]
+    short["as_sequence"] = [e for e in short["as_sequence"] if e["asn"] != 38198]
+    env["registry"] = {94: IxpLanEntry(ix_id=94, name="Equinix Sydney", city="Sydney", country="AU",
+                                       in_fishbowl=False, prefixes=("45.127.172.0/22",))}
+    short["ixp_crossings"] = [{"ix_id": 94, "name": "Equinix Sydney", "in_fishbowl": False,
+                               "hop": 6, "min_rtt_ms": 60.0}]
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+    assert _detours(env) == [("Los Angeles", f"{TATA_LA} (router in Los Angeles, no IXP crossing)")]
+
+
+def test_probe_short_of_the_target_with_a_router_in_the_ixp_city_still_votes(env):
+    _any2west_crossing(env)
+    _stop_short_of_the_target(env)
     env["ptr"] = {"64.86.252.73": TATA_LA}
     auto_classify.classify_corridor(_candidate(), regenerate=False)
-    assert _rows(env, "SELECT detour_hub FROM findings WHERE kind = 'confirmed_detour'") == [("Sydney",)]
+    assert _detours(env) == [("Los Angeles", "Any2West")]
+
+
+def test_probe_short_of_the_target_ignores_a_later_router_the_network_guard_rejects(env):
+    # A name that can't be checked against its network is no reason to drop the exchange vote.
+    _sydney_ixp(env)
+    _stop_short_of_the_target(env)
+    env["resolved"] = {8: ()}
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert _detours(env) == [("Sydney", "Equinix Sydney")]
+    assert result.escalations == []
 
 
 def _detours(env):
@@ -788,3 +831,58 @@ def test_feasibility_check_sees_any2west_as_los_angeles(env, monkeypatch):
                         lambda candidate, mid, probes, hub_city, ix_city, hops=None: seen.update(ix_city))
     auto_classify.classify_corridor(_candidate(), regenerate=False)
     assert seen == {142: "Los Angeles"}
+
+
+# --- 2026-12-26 owner decision (#52) ------------------------------------------------------------
+# Frozen real trace: 257828903 (PF AS9471 -> PG AS17828 103.20.76.1, 2026-12-25). All three probes
+# go Any2West LA -> HE Palo Alto / San Jose -> HE Sydney -> PNG DataCo's port on HE. Only 53098
+# answers from AS17828; 30712 and 52614 used to vote Los Angeles and escalate "several cities".
+PF_PG_MSM = 257828903
+_PF_HEAD = [(102.281, "206.72.210.122"), (249.981, "184.104.195.167")]
+PF_PG_PATHS = {
+    30712: [(4, *_PF_HEAD[0]), (5, *_PF_HEAD[1]), (6, 250.177, "72.52.92.132"),
+            (7, 250.232, "184.104.194.234"), (8, 286.117, "64.71.131.29")],
+    52614: [(6, *_PF_HEAD[0]), (7, *_PF_HEAD[1]), (8, 250.353, "72.52.92.132"),
+            (9, 250.158, "184.104.194.234"), (10, 285.683, "64.71.131.29")],
+    53098: [(4, *_PF_HEAD[0]), (5, *_PF_HEAD[1]), (6, 250.651, "184.104.195.113"),
+            (7, 250.947, "184.104.194.234"), (8, 285.389, "64.71.151.201"), (9, 289.279, "202.165.205.105")],
+}
+PF_PG_PTR = {
+    "184.104.195.167": "be1.core1.pao1.he.net",
+    "72.52.92.132": "be7.core1.sjc1.he.net",
+    "184.104.195.113": "be45.core1.sjc1.he.net",
+    "184.104.194.234": "100ge0-0-0-4.core3.syd1.he.net",
+    "64.71.131.29": "png-dataco-limited.e0-7.switch1.syd1.he.net",
+    "64.71.151.201": "png-dataco-limited.e0-11.switch1.syd1.he.net",
+}
+
+
+def test_finding_52_real_trace_corroborates_sydney(env, monkeypatch):
+    monkeypatch.setattr(auto_classify, "_load_asn_to_cc", lambda path=None: {9471: "PF", 17828: "PG"})
+    monkeypatch.setattr(auto_classify, "_fire_measurement", lambda c, ip: PF_PG_MSM)
+    (env["parsed_dir"] / f"{PF_PG_MSM}.json").write_text(json.dumps([
+        {"measurement_id": PF_PG_MSM, "probe_id": pid, "target": "103.20.76.1",
+         "hops": [{"hop": h, "addresses": [a], "min_rtt_ms": rtt} for h, rtt, a in path]}
+        for pid, path in PF_PG_PATHS.items()]))
+    env["registry"] = {142: ANY2WEST}
+    env["triangulation"] = {"measurement_id": PF_PG_MSM, "target_asn": 17828, "probes": [{
+        "probe_id": pid,
+        "as_sequence": [{"asn": a, "resolution_source": "bgp", "contiguous_with_previous": True}
+                        for a in ((6939, 17828) if pid == 53098 else (6939,))],
+        "ixp_crossings": [{"hop": path[0][0], "member_asns": [6939], "min_rtt_ms": path[0][1], "ix_id": 142,
+                           "name": "Any2West", "in_fishbowl": False}],
+        "traceroute_upstream_asn": 6939, "ris_agrees": True, "contiguous": True,
+        "ris_observation_count": 1223} for pid, path in PF_PG_PATHS.items()]}
+    env["resolved"] = {hop: (6939,) for hop in range(5, 11)}
+    env["ptr"] = PF_PG_PTR
+    conn = env["db"]()
+    fid = store.create_finding(conn, kind=store.KIND_CONFIRMED_DETOUR, source_cc="PF", source_asn=9471,
+                               target_cc="PG", target_asn=17828, detour_hub="Sydney",
+                               detour_ix_name="AS6939 (Hurricane Electric) -- international transit")
+    conn.close()
+    candidate = CorridorCandidate(source_asn=9471, source_cc="PF", source_name="ONATi", target_asn=17828,
+                                  target_cc="PG", target_name="DataCo", rationale="test", reverify_finding_id=fid)
+
+    result = auto_classify.classify_corridor(candidate, regenerate=False)
+
+    assert (result.outcome, result.finding_id, result.escalations) == ("confirmed_detour", fid, [])

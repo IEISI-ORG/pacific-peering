@@ -1233,10 +1233,12 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - reason: detour hub differs from the filed finding
 - detail: finding #69 is filed via Sydney; this run left the region via Los Angeles (Any2West) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-24T15:16:35.260612+00:00
+- resolved: 2026-12-26 -- closed, #69 keeps Sydney, no data change (owner, 2026-12-26: "yes, do all of that, commit and push"). The Los Angeles reading is one reply among two addresses at hop 11: AARNet's Any2West port (206.72.210.64) beside USP's 202.158.204.194, after the path had reached AARNet's Suva router. Not only a loop effect: 258048483, to an address that answers without looping (144.120.146.2), shows the same hop and reaches the target at 115 ms, under the 170 ms of the Los Angeles reply. Exchange detection counts a crossing from any one address at a hop (traceroute_topology.py). The planned target pin was not applied, so this can recur.
 
 ## AS9471 (PF) -> AS17828 (PG)
 - measurement: 257828903
 - reason: detour hubs in several cities
 - detail: probe 30712: Any2West -> Los Angeles; probe 52614: Any2West -> Los Angeles; probe 53098: Any2West, then png-dataco-limited.e0-11.switch1.syd1.he.net (router in Sydney) -> Sydney -- probes leave the region through different last cities; needs a human read, not a detour
 - flagged: 2026-12-25T15:06:54.082491+00:00
+- resolved: 2026-12-26 -- closed, #52 keeps Sydney (owner, 2026-12-26: "yes, do all of that, commit and push"). All three probes go Any2West, HE Palo Alto and San Jose, then HE Sydney; 30712 and 52614 stop at PNG DataCo's port on HE and were counted as Los Angeles. A probe that stops short of the target but shows another city after the exchange no longer votes; 257828903 now classifies as confirmed_detour via Sydney (tree copy, not recorded live).
 
