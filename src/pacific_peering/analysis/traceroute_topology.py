@@ -15,17 +15,20 @@ from __future__ import annotations
 import ipaddress
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from pacific_peering.analysis.fishbowl import DEFAULT_SUMMARY_PATH
+from pacific_peering.analysis.hop_geolocation import LOCATED_ROUTERS, resolve_hostname
 from pacific_peering.analysis.ip_resolution_cache import DEFAULT_CACHE_PATH, IpResolutionCache
 from pacific_peering.analysis.ixp_lan_registry import (
     DEFAULT_REGISTRY_PATH,
     IxpLanEntry,
     classify_ixp_fabric,
+    hub_city_of,
     load_ixp_lan_registry,
 )
+from pacific_peering.analysis.ptr_lookup import reverse_dns
 from pacific_peering.discovery.ixp_overrides import ROUTE_SERVER, find_port_override, in_override_lan
 from pacific_peering.discovery.peeringdb import resolve_ip_via_netixlan
 from pacific_peering.discovery.prefix_asn_overrides import find_prefix_override
@@ -450,20 +453,57 @@ def check_neighbor_agreement(
     return result
 
 
+def _ambiguous_off_region_crossing(hop: HopResolution, registry: dict[int, IxpLanEntry]) -> bool:
+    """True when a hop answered from an off-region exchange and from somewhere not shown to be in its city.
+
+    One reply from an exchange address used to count as a crossing (#69: AARNet's Any2West port
+    beside USP's router in Suva). Every other address at the hop now has to be named in the
+    exchange's city (owner, 2026-12-26). In-region crossings are left as they are.
+    """
+    context = hop.ixp_context
+    if context is None or context["in_fishbowl"] is not False or len(hop.addresses) < 2:
+        return False
+    entry = registry.get(context["ix_id"])
+    city = None if entry is None else hub_city_of(entry)
+    for address in hop.addresses:
+        fabric = classify_ixp_fabric(address, registry)
+        if fabric is not None and fabric.ix_id == context["ix_id"]:
+            continue
+        name = reverse_dns(address)
+        location = LOCATED_ROUTERS.get(address) or (resolve_hostname(name) if name else None)
+        if location is None or location.city != city:
+            return True
+    return False
+
+
+def counted_hops(resolved_hops: list[HopResolution], registry: dict[int, IxpLanEntry]) -> list[HopResolution]:
+    """`resolved_hops` without the exchange context of crossings that don't count.
+
+    Anything that reads a crossing off a hop uses this, so the detour vote and the fibre-floor
+    check can't disagree about where a trace went.
+    """
+    return [
+        replace(h, ixp_context=None) if _ambiguous_off_region_crossing(h, registry) else h
+        for h in resolved_hops
+    ]
+
+
 def analyze_measurement(
     measurement_id: int,
     target_asn: int,
     atlas_parsed_dir: Path = DEFAULT_ATLAS_PARSED_DIR,
     fishbowl_path: Path = DEFAULT_SUMMARY_PATH,
     output_dir: Path = DEFAULT_TRIANGULATION_DIR,
+    ixp_registry_path: Path = DEFAULT_REGISTRY_PATH,
 ) -> dict:
     """Run the RIS/Atlas agreement check for every probe in one measurement and persist it."""
     parsed_path = atlas_parsed_dir / f"{measurement_id}.json"
     traceroutes = json.loads(parsed_path.read_text())
+    ixp_registry = load_ixp_lan_registry(ixp_registry_path) if ixp_registry_path.exists() else {}
 
     per_probe = []
     for traceroute in traceroutes:
-        resolved_hops = resolve_traceroute_hops(traceroute["hops"])
+        resolved_hops = resolve_traceroute_hops(traceroute["hops"], ixp_registry_path=ixp_registry_path)
         as_sequence = extract_as_sequence(resolved_hops)
         agreement = check_neighbor_agreement(as_sequence, target_asn, fishbowl_path)
         as_sequence_json = [
@@ -475,6 +515,13 @@ def analyze_measurement(
             for entry in as_sequence
         ]
         rtt_by_hop = {h["hop"]: h.get("min_rtt_ms") for h in traceroute["hops"]}
+        counted = counted_hops(resolved_hops, ixp_registry)
+        for hop, kept in zip(resolved_hops, counted):
+            if hop.ixp_context is not None and kept.ixp_context is None:
+                logger.info(
+                    "Measurement %d probe %s hop %d: %s not counted, other addresses not shown in its city (%s)",
+                    measurement_id, traceroute["probe_id"], hop.hop, hop.ixp_context["name"], ", ".join(hop.addresses),
+                )
         ixp_crossings = [
             {
                 "hop": h.hop,
@@ -482,13 +529,13 @@ def analyze_measurement(
                 "min_rtt_ms": rtt_by_hop.get(h.hop),
                 **h.ixp_context,
             }
-            for h in resolved_hops
+            for h in counted
             if h.ixp_context is not None
         ]
         per_probe.append(
             {
                 "probe_id": traceroute["probe_id"],
-                "source_lan_asn": source_lan_asn(traceroute),
+                "source_lan_asn": source_lan_asn(traceroute, ixp_registry_path=ixp_registry_path),
                 "as_sequence": as_sequence_json,
                 "ixp_crossings": ixp_crossings,
                 **agreement,

@@ -135,6 +135,7 @@ from pacific_peering.analysis.router_location import (
 from pacific_peering.analysis.traceroute_topology import (
     DEFAULT_ATLAS_PARSED_DIR,
     analyze_measurement,
+    counted_hops,
     resolve_traceroute_hops,
 )
 from pacific_peering.atlas.asn_probes import (
@@ -611,9 +612,11 @@ def _detour_feasibility(
         logger.warning("Feasibility check skipped for measurement %d (%s)", measurement_id, e)
         return None
     try:
+        registry = load_ixp_lan_registry(IXP_REGISTRY_PATH)
         checks = claim_probes([
             check_detour_trace(
-                t, resolve_traceroute_hops(t["hops"], persist=False), ECONOMY_LATLON[candidate.source_cc],
+                t, counted_hops(resolve_traceroute_hops(t["hops"], persist=False), registry),
+                ECONOMY_LATLON[candidate.source_cc],
                 EXTERNAL_HUB_LATLON[hub_city], hub_city, ECONOMY_LATLON[candidate.target_cc], ix_city,
                 ECONOMY_SPREAD_KM.get(candidate.source_cc, 0.0), ECONOMY_SPREAD_KM.get(candidate.target_cc, 0.0),
                 router_hub_hop=(router_hub_hops or {}).get(t["probe_id"]),

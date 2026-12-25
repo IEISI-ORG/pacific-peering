@@ -38,6 +38,7 @@ from pacific_peering.analysis.feasibility import (
 )
 from pacific_peering.analysis.ixp_lan_registry import DEFAULT_REGISTRY_PATH, hub_city_of, load_ixp_lan_registry
 from pacific_peering.analysis.traceroute_topology import (
+    counted_hops,
     extract_as_sequence,
     resolve_traceroute_hops,
     source_lan_asn,
@@ -66,7 +67,8 @@ def finding_verdict(probe_results: list[dict]) -> str:
 def sweep(parsed_dir: Path = DEFAULT_ATLAS_PARSED_DIR) -> list[dict]:
     listing = load_probe_listing()
     probe_cc = {p["id"]: cc for cc, probes in listing.items() for p in probes}
-    ix_city = {ix_id: hub_city_of(e) for ix_id, e in load_ixp_lan_registry(DEFAULT_REGISTRY_PATH).items()}
+    registry = load_ixp_lan_registry(DEFAULT_REGISTRY_PATH)
+    ix_city = {ix_id: hub_city_of(e) for ix_id, e in registry.items()}
     conn = _store.connect()
     results = []
     try:
@@ -95,7 +97,7 @@ def sweep(parsed_dir: Path = DEFAULT_ATLAS_PARSED_DIR) -> list[dict]:
                     if cc not in ECONOMY_LATLON or _non_local_egress(trace, sequence):
                         continue  # same guard as classification: Starlink/proxy egress isn't the economy's path
                     check = check_detour_trace(
-                        trace, resolved, ECONOMY_LATLON[cc],
+                        trace, counted_hops(resolved, registry), ECONOMY_LATLON[cc],
                         EXTERNAL_HUB_LATLON[finding.detour_hub], finding.detour_hub,
                         ECONOMY_LATLON[finding.target_cc], ix_city,
                         ECONOMY_SPREAD_KM.get(cc, 0.0), ECONOMY_SPREAD_KM.get(finding.target_cc, 0.0),

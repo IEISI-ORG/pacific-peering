@@ -1234,6 +1234,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #69 is filed via Sydney; this run left the region via Los Angeles (Any2West) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-24T15:16:35.260612+00:00
 - resolved: 2026-12-26 -- closed, #69 keeps Sydney, no data change (owner, 2026-12-26: "yes, do all of that, commit and push"). The Los Angeles reading is one reply among two addresses at hop 11: AARNet's Any2West port (206.72.210.64) beside USP's 202.158.204.194, after the path had reached AARNet's Suva router. Not only a loop effect: 258048483, to an address that answers without looping (144.120.146.2), shows the same hop and reaches the target at 115 ms, under the 170 ms of the Los Angeles reply. Exchange detection counts a crossing from any one address at a hop (traceroute_topology.py). The planned target pin was not applied, so this can recur.
+- note: 2026-12-26 -- exchange detection fixed (owner: "yes, apply the city-matching rule, replay again, commit and push"). 257177178 now reads inconclusive and 258048483 corroborates Sydney on a tree copy; neither recorded live.
 
 ## AS9471 (PF) -> AS17828 (PG)
 - measurement: 257828903

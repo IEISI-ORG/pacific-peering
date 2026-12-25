@@ -4642,3 +4642,12 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - **AS24390 pin to 144.120.146.2: not applied.** One trace per finding, 258048483-258048487 and 258049913-258049914. #68, #70, #71, #296 and #297 corroborate; #69 and #72 escalate as Los Angeles.
 - **#72 (PW -> FJ, filed Sydney), seen in 258048485:** Cogent and Arelion Los Angeles, silent hops, then AARNet Suva 185 ms later. Probably via Sydney unseen (inference). Last corroborated 2026-11-04.
 - **Open question:** exchange detection takes a crossing from any one address at a multi-address hop; the router-name rule skips such hops. 12 of 1035 cached probe traces with an off-region crossing have one on such a hop, 6 rest only on it. Not changed.
+
+## Mixed-address exchange hops (owner, 2026-12-26: "yes, apply the city-matching rule, replay again, commit and push")
+
+- **Rule:** in `analyze_measurement`, an out-of-region crossing on a multi-address hop counts only if every address off the exchange is placed (PTR or `LOCATED_ROUTERS`) in the exchange's city. In-region and TBA crossings are unchanged.
+- **Why not drop every multi-address hop:** replayed; it also lost #43's 249642930, where the other address is HE's Sydney router beside Equinix Sydney.
+- **Replay on the real code:** 29 cached runs (rebuilt from parsed traces), 3 change: 257177178 (#69, escalated -> inconclusive), 258048483 (#69, escalated -> Sydney), 237478718 (#134, Sydney -> inconclusive; SISCC's router has no city). Run by run the same as the rehearsal.
+- **Code review:** the fibre-floor check re-resolved hops and still saw dropped crossings (a false "mixed", or a later impossible hop missed); `counted_hops` is now the one filter for the vote, the check and the sweep. Replayed again after the fix: same 3 runs.
+- **Known limit:** a failed PTR lookup reads as "not in the city", so a resolver outage during a batch drops valid mixed-hop crossings (logged per measurement and hop).
+- **Still open:** #69's nightly target 144.120.0.1 loops, so those runs now go quiet without corroborating. The 144.120.146.2 pin is still blocked by #72 reading Los Angeles.
