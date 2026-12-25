@@ -1234,3 +1234,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: finding #69 is filed via Sydney; this run left the region via Los Angeles (Any2West) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-24T15:16:35.260612+00:00
 
+## AS9471 (PF) -> AS17828 (PG)
+- measurement: 257828903
+- reason: detour hubs in several cities
+- detail: probe 30712: Any2West -> Los Angeles; probe 52614: Any2West -> Los Angeles; probe 53098: Any2West, then png-dataco-limited.e0-11.switch1.syd1.he.net (router in Sydney) -> Sydney -- probes leave the region through different last cities; needs a human read, not a detour
+- flagged: 2026-12-25T15:06:54.082491+00:00
+
