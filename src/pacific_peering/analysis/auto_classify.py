@@ -255,9 +255,9 @@ class _Escalation:
     measurement_id: int
     reason: str
     detail: str
-    # A repeat of something already understood (known_anomalies.KNOWN_SLOW_CROSSINGS): not
+    # A repeat of something already on file (a known slow crossing, an unplaced router): not
     # appended to escalations.md while an entry for the same corridor and reason is open.
-    known_slow: bool = False
+    once_while_open: bool = False
 
 
 @dataclass
@@ -471,6 +471,8 @@ def _is_decisive(probe: dict, target_asn: int) -> bool:
             return True
         if upstream_asn is not None and probe.get("ris_agrees"):
             return True
+    if any(c.get("city") in EXTERNAL_HUB_LATLON for c in probe.get("unplaced_crossings", [])):
+        return True  # flagged for a human: another target address wouldn't place the router
     return any(c.get("in_fishbowl") is False for c in probe.get("ixp_crossings", []))
 
 
@@ -965,6 +967,70 @@ def _classify_corridor(
             return replace(hub, verdict=HUB_NO_OWNER), []
         return hub, []
 
+    # A probe whose last city may rest on an exchange crossing DNS can't place is held: it files
+    # and corroborates nothing, and is flagged for a human (owner, 2026-12-26). Only when counting
+    # that crossing would change the answer: not if later evidence on the trace sets the last city,
+    # or earlier evidence already names the same one (218707446).
+    def _settled_without(probe: dict) -> tuple[int, str] | None:
+        """(hop, city) of the probe's last city from evidence that doesn't need an unplaced crossing:
+        a counted exchange crossing, or a named router on a trace that reaches the target."""
+        settled: tuple[int, str] | None = None
+        for crossing in probe.get("ixp_crossings", []):
+            entry = ixp_registry.get(crossing.get("ix_id"))
+            if crossing.get("in_fishbowl") is False and entry and hub_city_of(entry) in EXTERNAL_HUB_LATLON:
+                settled = (crossing.get("hop", 0), hub_city_of(entry))
+        if (candidate.target_asn in {e["asn"] for e in probe.get("as_sequence", [])}
+                and not probe.get("override_step_unconfirmed")):
+            hub, _ = _guarded_router_hub(probe)
+            if hub is not None and hub.verdict == HUB_OK and (settled is None or hub.hop > settled[0]):
+                settled = (hub.hop, hub.city)
+        return settled
+
+    def _abstains_either_way(probe: dict, crossing: dict) -> bool:
+        """Short of the target, with a router in another city after the crossing: no detour vote
+        whether it counts (#52) or not (Rule 2 skips the probe), so there's nothing to hold."""
+        if candidate.target_asn in {e["asn"] for e in probe.get("as_sequence", [])}:
+            return False
+        hub, _ = _guarded_router_hub(probe, after_hop=crossing["hop"])
+        return hub is not None and hub.verdict == HUB_OK and hub.city != crossing["city"]
+
+    held: set[int] = set()
+    # Held probes that left the region whichever way the flag goes -> the cities they may have ended in.
+    held_left: dict[int, set[str]] = {}
+    for probe in clean_probes:
+        unplaced = [c for c in probe.get("unplaced_crossings", []) if c.get("city") in EXTERNAL_HUB_LATLON]
+        if not unplaced:
+            continue
+        pid = probe["probe_id"]
+        settled = _settled_without(probe)
+        for crossing in unplaced:
+            if settled is not None and (crossing["hop"] < settled[0] or crossing["city"] == settled[1]):
+                continue
+            if _abstains_either_way(probe, crossing):
+                continue
+            held.add(pid)
+            if settled is not None:
+                held_left.setdefault(pid, {settled[1]}).add(crossing["city"])
+            for router in crossing["routers"]:  # one entry each, so a flag's key doesn't vary with load balancing
+                advice = (
+                    "The lookup failed: retest once DNS answers"
+                    if router["cause"] == "lookup failed"
+                    else "Place the router in hop_geolocation.LOCATED_ROUTERS and the rule decides by itself "
+                    "at the next run of this corridor"
+                )
+                escalations.append(_Escalation(
+                    candidate=candidate,
+                    measurement_id=measurement_id,
+                    reason=f"exchange crossing beside an unplaced router ({crossing['name']}, {router['address']})",
+                    detail=(
+                        f"probe {pid} hop {crossing['hop']}: {crossing['name']} ({crossing['city']}) answered beside "
+                        f"{router['address']} {router['name'] or ''} [{router['cause']}] -- the crossing may not be "
+                        f"real, so this probe files and corroborates nothing. {advice}"
+                    ),
+                    once_while_open=True,
+                ))
+    clean_probes = [p for p in clean_probes if p["probe_id"] not in held]
+
     detour_pick: tuple[dict | None, str, str] | None = None  # (crossing, ix_name, hub_city)
     # probe -> its last out-of-fishbowl crossing in a hub city, as (crossing, ix_name, hub_city)
     ixp_hits: dict[int, tuple[dict, str, str]] = {}
@@ -1133,6 +1199,22 @@ def _classify_corridor(
             candidate=candidate, measurement_id=measurement_id, reason=reason, detail=detail,
         ))
 
+    # A held probe that left the region either way still bears on the rest of the run: the others
+    # can't file a detour via a city it can't have ended in, or fall through to in-region evidence.
+    if held_left:
+        if detour_pick is not None and any(detour_pick[2] not in cities for cities in held_left.values()):
+            escalations.append(_Escalation(
+                candidate=candidate,
+                measurement_id=measurement_id,
+                reason="detour hubs in several cities",
+                detail=f"other probes: {detour_pick[1]} -> {detour_pick[2]}; "
+                + "; ".join(f"probe {pid} (held): {' or '.join(sorted(c))}" for pid, c in held_left.items())
+                + " -- needs a human read, not a detour",
+            ))
+            detour_pick = None
+        if detour_pick is None:
+            local_transit_pick, candidate_picks = None, []
+
     if tba_ixp_hit and detour_pick is None:
         escalations.append(
             _Escalation(
@@ -1150,7 +1232,7 @@ def _classify_corridor(
                 candidate=candidate,
                 measurement_id=measurement_id,
                 reason="local IXP crossing with implausibly high latency",
-                known_slow=known_anomalies.known_slow_crossing(
+                once_while_open=known_anomalies.known_slow_crossing(
                     candidate.source_asn, candidate.target_asn,
                     crossing.get("name", "?"), crossing["flag"].excess_ms,
                 ) is not None,
@@ -1402,8 +1484,8 @@ def _write_escalations(escalations: list[_Escalation], path: Path = DEFAULT_ESCA
     for esc in escalations:
         c = esc.candidate
         header = f"## AS{c.source_asn} ({c.source_cc}) -> AS{c.target_asn} ({c.target_cc})"
-        if esc.known_slow and (header, esc.reason) in open_entries:
-            logger.info("%s: known slow crossing, already open in %s; not appended", header[3:], path)
+        if esc.once_while_open and (header, esc.reason) in open_entries:
+            logger.info("%s: %s, already open in %s; not appended", header[3:], esc.reason, path)
             continue
         open_entries.add((header, esc.reason))
         written += 1

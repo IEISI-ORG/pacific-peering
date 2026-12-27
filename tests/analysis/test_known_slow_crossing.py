@@ -27,7 +27,7 @@ def _esc(known: bool, target_asn: int = 4638) -> auto_classify._Escalation:
         target_asn=target_asn, target_cc="FJ", target_name="x", rationale="test fixture",
     )
     return auto_classify._Escalation(
-        candidate=candidate, measurement_id=900000078, reason=_REASON, detail="slow", known_slow=known,
+        candidate=candidate, measurement_id=900000078, reason=_REASON, detail="slow", once_while_open=known,
     )
 
 
@@ -86,4 +86,4 @@ def test_classify_marks_the_real_tfl_crossing_as_known(monkeypatch, tmp_path):
     monkeypatch.setattr(auto_classify, "_Escalation", _record)
 
     assert len(_latency_details(monkeypatch, tmp_path, _HOPS_7018)) == 1
-    assert [e.known_slow for e in seen if e.reason == _REASON] == [True]
+    assert [e.once_while_open for e in seen if e.reason == _REASON] == [True]

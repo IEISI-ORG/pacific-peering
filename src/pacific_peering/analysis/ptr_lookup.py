@@ -118,15 +118,28 @@ def _cached_ptr(address: str) -> str | None:
     return _shared_lookup()(address)
 
 
+def reverse_dns_checked(address: str) -> str | None:
+    """PTR name for one address, None for no PTR; `PtrLookupFailed` after two failed tries (logged, not cached).
+
+    For callers that must not read "our DNS failed" as "this router has no name".
+    """
+    try:
+        return _cached_ptr(address)
+    except PtrLookupFailed:
+        pass
+    try:
+        return _cached_ptr(address)
+    except PtrLookupFailed:
+        logger.warning("PTR lookup for %s failed twice; treating as unknown for now", address)
+        raise
+
+
 def reverse_dns(address: str) -> str | None:
-    """PTR name for one address, None for no PTR or after two failed tries (logged, not cached)."""
-    for _ in (1, 2):
-        try:
-            return _cached_ptr(address)
-        except PtrLookupFailed:
-            continue
-    logger.warning("PTR lookup for %s failed twice; treating as unknown for now", address)
-    return None
+    """As `reverse_dns_checked`, but a failure reads as unknown (None)."""
+    try:
+        return reverse_dns_checked(address)
+    except PtrLookupFailed:
+        return None
 
 
 reverse_dns.cache_clear = _cached_ptr.cache_clear  # type: ignore[attr-defined]

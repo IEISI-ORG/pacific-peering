@@ -4647,7 +4647,16 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 
 - **Rule:** in `analyze_measurement`, an out-of-region crossing on a multi-address hop counts only if every address off the exchange is placed (PTR or `LOCATED_ROUTERS`) in the exchange's city. In-region and TBA crossings are unchanged.
 - **Why not drop every multi-address hop:** replayed; it also lost #43's 249642930, where the other address is HE's Sydney router beside Equinix Sydney.
-- **Replay on the real code:** 29 cached runs (rebuilt from parsed traces), 3 change: 257177178 (#69, escalated -> inconclusive), 258048483 (#69, escalated -> Sydney), 237478718 (#134, Sydney -> inconclusive; SISCC's router has no city). Run by run the same as the rehearsal.
+- **Replay on the real code:** 15 cached corridor runs (first reported as 29: the parsed directory also holds fleet and test traces, which the script replayed as a made-up corridor), 3 change: 257177178 (#69, escalated -> inconclusive), 258048483 (#69, escalated -> Sydney), 237478718 (#134, Sydney -> inconclusive; SISCC's router has no city). Run by run the same as the rehearsal.
 - **Code review:** the fibre-floor check re-resolved hops and still saw dropped crossings (a false "mixed", or a later impossible hop missed); `counted_hops` is now the one filter for the vote, the check and the sweep. Replayed again after the fix: same 3 runs.
 - **Known limit:** a failed PTR lookup reads as "not in the city", so a resolver outage during a batch drops valid mixed-hop crossings (logged per measurement and hop).
 - **Still open:** #69's nightly target 144.120.0.1 loops, so those runs now go quiet without corroborating. The 144.120.146.2 pin is still blocked by #72 reading Los Angeles.
+
+## Flag crossings reverse DNS can't place (owner, 2026-12-26: "yes, build A with per-probe hold, add Suva, then the follow-up")
+
+- **Built** as in `plan/2026-12-26_ambiguous_crossing_flags.md`, with three corrections found on the way:
+  - hold a probe only when the unplaced crossing would change its last city (the first version held #51's 218707446, which crossed Equinix Sydney cleanly one hop earlier);
+  - a held probe that left the region either way still bears on the run: no detour via a third city, no fall-through to local transit or candidate peering (code review: the first version filed both);
+  - one entry per unplaced router, with different advice for a failed lookup.
+- **Replay (15 corridor runs):** only 237478718 changes (inconclusive -> flagged). With the resolver stubbed to fail, 249642930 is flagged once over two runs.
+- **Not done:** SISCC's 103.142.98.129 is not placed; #134's flag waits for that (needs a ping check).

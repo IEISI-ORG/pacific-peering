@@ -886,3 +886,180 @@ def test_finding_52_real_trace_corroborates_sydney(env, monkeypatch):
     result = auto_classify.classify_corridor(candidate, regenerate=False)
 
     assert (result.outcome, result.finding_id, result.escalations) == ("confirmed_detour", fid, [])
+
+
+# --- 2026-12-26 owner decision: a probe with a crossing DNS can't place is held and flagged -------
+
+SISCC_REASON = "exchange crossing beside an unplaced router (Equinix Sydney, 103.142.98.129)"
+
+
+def _unplaced(hop=6, city="Sydney"):
+    return [{"hop": hop, "ix_id": 94, "name": "Equinix Sydney", "city": city,
+             "routers": [{"address": "103.142.98.129", "name": "as45891.siscc.com.sb", "cause": "no city in name"}]}]
+
+
+def test_probe_with_an_unplaced_crossing_files_nothing_and_is_flagged(env):
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=12)  # past the Tata LA router
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == "escalated"
+    (esc,) = result.escalations
+    assert (esc.reason, esc.once_while_open) == (SISCC_REASON, True)
+    assert "probe 65653 hop 12" in esc.detail and "no city in name" in esc.detail
+    assert _rows(env, "SELECT id FROM findings") == []
+
+
+def test_a_clean_probe_still_counts_beside_a_held_one(env):
+    _two_probe_measurement(env, HOPS, HOPS)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=12)
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == "confirmed_detour"
+    assert [e.reason for e in result.escalations] == [SISCC_REASON]
+    assert len(_rows(env, "SELECT id FROM corroborations")) == 1
+
+
+@pytest.mark.parametrize("unplaced", [_unplaced(hop=6), _unplaced(city="Somewhere")],
+                         ids=["a_later_crossing_counts", "not_a_hub_city"])
+def test_probe_is_not_held_when_nothing_rests_on_the_unplaced_crossing(env, unplaced):
+    _sydney_ixp(env, hop=10, rtt=130.0)  # a counted crossing after hop 6 sets the last city anyway
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = unplaced
+    if unplaced[0]["city"] == "Somewhere":
+        unplaced[0]["hop"] = 12
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+
+
+def test_unplaced_crossing_is_not_a_dead_end_worth_retrying():
+    probe = {"probe_id": 1, "as_sequence": [], "ixp_crossings": [], "unplaced_crossings": _unplaced()}
+    assert auto_classify._is_decisive(probe, 38198) is True
+
+
+def test_the_same_flag_is_not_appended_while_its_entry_is_open(tmp_path):
+    path = tmp_path / "escalations.md"
+    flag = auto_classify._Escalation(
+        candidate=_candidate(), measurement_id=MSM, reason=SISCC_REASON, detail="x", once_while_open=True)
+    auto_classify._write_escalations([flag], path)
+    auto_classify._write_escalations([flag], path)
+    assert path.read_text().count(SISCC_REASON) == 1
+    path.write_text(path.read_text().replace("- flagged:", "- resolved: done\n- flagged:"))
+    auto_classify._write_escalations([flag], path)
+    assert path.read_text().count(SISCC_REASON) == 2
+
+
+def test_a_later_crossing_without_a_hub_city_does_not_release_the_hold(env):
+    # It sets no city, so the unplaced crossing before it is still what the run would rest on.
+    env["registry"] = {7: IxpLanEntry(ix_id=7, name="Elsewhere IX", city="Nowhere", country="XX",
+                                      in_fishbowl=False, prefixes=("198.51.100.0/24",))}
+    env["triangulation"] = _triangulation([{"ix_id": 7, "name": "Elsewhere IX", "in_fishbowl": False,
+                                            "hop": 10, "min_rtt_ms": 130.0}])
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=6)
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert [e.reason for e in result.escalations] == [SISCC_REASON]
+    assert _rows(env, "SELECT id FROM findings") == []
+
+
+# A probe is held only when counting the unplaced crossing would change its last city. 218707446 (#51)
+# crossed Equinix Sydney cleanly at hop 14, then answered beside an unnamed router at hop 15.
+
+def test_an_earlier_counted_crossing_in_the_same_city_leaves_nothing_to_hold(env):
+    _sydney_ixp(env, hop=6)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=7)
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+
+
+def test_an_earlier_counted_crossing_in_another_city_is_held(env):
+    _sydney_ixp(env, hop=6)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = [{**_unplaced(hop=7)[0], "city": "Tokyo"}]
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert [e.reason for e in result.escalations] == [SISCC_REASON]
+    assert _rows(env, "SELECT id FROM findings") == []
+
+
+@pytest.mark.parametrize("city, held", [("Los Angeles", False), ("Sydney", True)])
+def test_a_named_router_on_a_trace_that_reaches_the_target_can_settle_it(env, city, held):
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = [{**_unplaced(hop=12)[0], "city": city}]
+    env["ptr"] = {"64.86.252.73": TATA_LA}  # hop 8, Los Angeles
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome == "escalated") is held
+    assert [e.reason for e in result.escalations] == ([SISCC_REASON] if held else [])
+
+
+# --- code review, 2026-12-26: a held probe still says the path left the region -------------------
+
+def _held_left_and(env, hops_b, *, b_asns=None):
+    """Probe 65653 is held: Tata LA at hop 8, then an unplaced Tokyo crossing. Probe 50000 runs `hops_b`."""
+    _two_probe_measurement(env, HOPS, hops_b)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = [{**_unplaced(hop=12)[0], "city": "Tokyo"}]
+    env["ptr"] = {"64.86.252.73": TATA_LA, "154.54.89.1": COGENT_SYD}
+
+
+def test_clean_probe_via_a_third_city_is_a_disagreement_not_a_detour(env):
+    _held_left_and(env, SYD_SLOW)
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == "escalated"
+    assert "detour hubs in several cities" in [e.reason for e in result.escalations]
+    assert _rows(env, "SELECT id FROM findings") == []
+
+
+def test_clean_probe_without_off_region_evidence_files_no_local_transit(env):
+    _held_left_and(env, [h for h in HOPS if h["hop"] != 8])
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == "escalated"
+    assert _rows(env, "SELECT id FROM findings") == []
+
+
+def test_clean_probe_agreeing_with_a_possible_city_still_files(env):
+    _held_left_and(env, HOPS)
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == "confirmed_detour"
+    assert [hub for hub, _ in _detours(env)] == ["Los Angeles"]
+
+
+@pytest.mark.parametrize("router_city_differs, outcome", [(True, "confirmed_local_transit"), (False, "escalated")])
+def test_short_probe_is_held_only_if_the_crossing_could_have_voted(env, router_city_differs, outcome):
+    # Short of the target, a later router elsewhere makes it abstain either way (#52).
+    _stop_short_of_the_target(env)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=6)
+    env["ptr"] = {"64.86.252.73": TATA_LA if router_city_differs else COGENT_SYD}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert result.outcome == outcome
+
+
+def test_an_unplaced_crossing_in_a_city_without_coordinates_is_a_dead_end():
+    probe = {"probe_id": 1, "as_sequence": [], "ixp_crossings": [], "unplaced_crossings": _unplaced(city="Nowhere")}
+    assert auto_classify._is_decisive(probe, 38198) is False
+
+
+def test_each_unplaced_router_has_its_own_flag(env):
+    crossing = _unplaced(hop=12)[0]
+    crossing["routers"] = crossing["routers"] + [{"address": "198.51.100.9", "name": None, "cause": "lookup failed"}]
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = [crossing]
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    first, second = result.escalations
+    assert first.reason == SISCC_REASON and "LOCATED_ROUTERS" in first.detail
+    assert "198.51.100.9" in second.reason and "once DNS answers" in second.detail
+
+
+def test_a_later_counted_crossing_in_another_city_decides(env):
+    _sydney_ixp(env, hop=10, rtt=130.0)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = [{**_unplaced(hop=6)[0], "city": "Tokyo"}]
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+
+
+def test_an_earlier_named_router_does_not_override_a_later_counted_crossing(env):
+    _sydney_ixp(env, hop=10, rtt=130.0)
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=12)  # Sydney, like hop 10
+    env["ptr"] = {"64.86.252.73": TATA_LA}  # hop 8
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+
+
+def test_a_named_router_does_not_settle_an_override_bridged_probe(env):
+    env["triangulation"]["probes"][0]["override_step_unconfirmed"] = True
+    env["triangulation"]["probes"][0]["unplaced_crossings"] = _unplaced(hop=6)
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    result = auto_classify.classify_corridor(_candidate(), regenerate=False)
+    assert [e.reason for e in result.escalations] == [SISCC_REASON]

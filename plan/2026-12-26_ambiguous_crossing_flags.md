@@ -1,7 +1,7 @@
 # Flag exchange crossings that reverse DNS cannot place
 
 Owner, 2026-12-26: "let's stop revdns pulling out valid results and flag them, use a Fable agent to
-plan a mod for that". **Status: plan only, nothing implemented. Awaiting the decisions below.**
+plan a mod for that". **Status: built 2026-12-27 (owner, 2026-12-26: "yes, build A with per-probe hold, add Suva, then the follow-up"). What changed from this plan is in `task_plan.md`.**
 
 Planned by a Fable agent, read-only, against `8194c05`. Checked afterwards in session: the lookup
 warning counts (corrected below) and the existing per-probe precedent.

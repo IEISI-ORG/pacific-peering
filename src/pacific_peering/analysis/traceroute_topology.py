@@ -15,7 +15,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import logging
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 from pacific_peering.analysis.fishbowl import DEFAULT_SUMMARY_PATH
@@ -28,7 +28,7 @@ from pacific_peering.analysis.ixp_lan_registry import (
     hub_city_of,
     load_ixp_lan_registry,
 )
-from pacific_peering.analysis.ptr_lookup import reverse_dns
+from pacific_peering.analysis.ptr_lookup import PtrLookupFailed, reverse_dns_checked
 from pacific_peering.discovery.ixp_overrides import ROUTE_SERVER, find_port_override, in_override_lan
 from pacific_peering.discovery.peeringdb import resolve_ip_via_netixlan
 from pacific_peering.discovery.prefix_asn_overrides import find_prefix_override
@@ -453,27 +453,55 @@ def check_neighbor_agreement(
     return result
 
 
-def _ambiguous_off_region_crossing(hop: HopResolution, registry: dict[int, IxpLanEntry]) -> bool:
-    """True when a hop answered from an off-region exchange and from somewhere not shown to be in its city.
+CROSSING_COUNTS = "counts"
+CROSSING_ELSEWHERE = "elsewhere"  # another address at the hop is named in a different city
+CROSSING_UNPLACED = "unplaced"  # DNS can't say where another address at the hop is
+
+
+@dataclass(frozen=True)
+class UnplacedRouter:
+    """An address beside an exchange port that nothing places, and why."""
+
+    address: str
+    name: str | None
+    cause: str  # "no name" | "no city in name" | "lookup failed"
+
+
+def _judge_off_region_crossing(
+    hop: HopResolution, registry: dict[int, IxpLanEntry]
+) -> tuple[str, tuple[UnplacedRouter, ...]]:
+    """Whether a hop's off-region exchange crossing counts: the verdict and any unplaced routers.
 
     One reply from an exchange address used to count as a crossing (#69: AARNet's Any2West port
-    beside USP's router in Suva). Every other address at the hop now has to be named in the
-    exchange's city (owner, 2026-12-26). In-region crossings are left as they are.
+    beside USP's router in Suva). Every other address at the hop now has to be placed in the
+    exchange's city. One placed elsewhere settles it against; one DNS can't place leaves it open,
+    to be flagged for a human (owner, 2026-12-26). In-region crossings are left as they are.
     """
     context = hop.ixp_context
     if context is None or context["in_fishbowl"] is not False or len(hop.addresses) < 2:
-        return False
+        return CROSSING_COUNTS, ()
     entry = registry.get(context["ix_id"])
     city = None if entry is None else hub_city_of(entry)
+    unplaced: list[UnplacedRouter] = []
     for address in hop.addresses:
         fabric = classify_ixp_fabric(address, registry)
         if fabric is not None and fabric.ix_id == context["ix_id"]:
             continue
-        name = reverse_dns(address)
-        location = LOCATED_ROUTERS.get(address) or (resolve_hostname(name) if name else None)
-        if location is None or location.city != city:
-            return True
-    return False
+        location = LOCATED_ROUTERS.get(address)
+        name, cause = None, None
+        if location is None:
+            try:
+                name = reverse_dns_checked(address)
+            except PtrLookupFailed:
+                cause = "lookup failed"
+            location = resolve_hostname(name) if name else None
+        if location is None:
+            unplaced.append(UnplacedRouter(address, name, cause or ("no city in name" if name else "no name")))
+        elif location.city != city:
+            return CROSSING_ELSEWHERE, ()
+    if unplaced:
+        return CROSSING_UNPLACED, tuple(unplaced)
+    return CROSSING_COUNTS, ()
 
 
 def counted_hops(resolved_hops: list[HopResolution], registry: dict[int, IxpLanEntry]) -> list[HopResolution]:
@@ -483,7 +511,7 @@ def counted_hops(resolved_hops: list[HopResolution], registry: dict[int, IxpLanE
     check can't disagree about where a trace went.
     """
     return [
-        replace(h, ixp_context=None) if _ambiguous_off_region_crossing(h, registry) else h
+        h if _judge_off_region_crossing(h, registry)[0] == CROSSING_COUNTS else replace(h, ixp_context=None)
         for h in resolved_hops
     ]
 
@@ -515,29 +543,40 @@ def analyze_measurement(
             for entry in as_sequence
         ]
         rtt_by_hop = {h["hop"]: h.get("min_rtt_ms") for h in traceroute["hops"]}
-        counted = counted_hops(resolved_hops, ixp_registry)
-        for hop, kept in zip(resolved_hops, counted):
-            if hop.ixp_context is not None and kept.ixp_context is None:
-                logger.info(
-                    "Measurement %d probe %s hop %d: %s not counted, other addresses not shown in its city (%s)",
-                    measurement_id, traceroute["probe_id"], hop.hop, hop.ixp_context["name"], ", ".join(hop.addresses),
+        ixp_crossings: list[dict] = []
+        unplaced_crossings: list[dict] = []
+        for h in resolved_hops:
+            if h.ixp_context is None:
+                continue
+            verdict, unplaced = _judge_off_region_crossing(h, ixp_registry)
+            if verdict == CROSSING_COUNTS:
+                ixp_crossings.append(
+                    {"hop": h.hop, "member_asns": list(h.asns), "min_rtt_ms": rtt_by_hop.get(h.hop), **h.ixp_context}
                 )
-        ixp_crossings = [
-            {
-                "hop": h.hop,
-                "member_asns": list(h.asns),
-                "min_rtt_ms": rtt_by_hop.get(h.hop),
-                **h.ixp_context,
-            }
-            for h in counted
-            if h.ixp_context is not None
-        ]
+                continue
+            logger.log(
+                logging.WARNING if unplaced else logging.INFO,
+                "Measurement %d probe %s hop %d: %s not counted, %s (%s)",
+                measurement_id, traceroute["probe_id"], h.hop, h.ixp_context["name"],
+                "an address can't be placed" if unplaced else "an address is in another city",
+                ", ".join(h.addresses),
+            )
+            if unplaced:
+                entry = ixp_registry.get(h.ixp_context["ix_id"])
+                unplaced_crossings.append({
+                    "hop": h.hop,
+                    "ix_id": h.ixp_context["ix_id"],
+                    "name": h.ixp_context["name"],
+                    "city": None if entry is None else hub_city_of(entry),
+                    "routers": [asdict(r) for r in unplaced],
+                })
         per_probe.append(
             {
                 "probe_id": traceroute["probe_id"],
                 "source_lan_asn": source_lan_asn(traceroute, ixp_registry_path=ixp_registry_path),
                 "as_sequence": as_sequence_json,
                 "ixp_crossings": ixp_crossings,
+                "unplaced_crossings": unplaced_crossings,
                 **agreement,
             }
         )

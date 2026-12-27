@@ -426,6 +426,17 @@ def resolve_hostname(hostname: str) -> HopLocation | None:
 # Not filled from `router_locations`: an entry changes which city the nightly
 # check gives a run, and hub labels are the owner's call.
 LOCATED_ROUTERS: dict[str, HopLocation] = {
+    "202.158.204.194": HopLocation(
+        city="Suva",
+        economy_cc="FJ",
+        matched_pattern="202.158.204.194",
+        evidence_note=(
+            "USP's border router (fastethernet0-0.aarnie.usp.ac.fj), the far end of AARNet's Suva PE: AARNet "
+            "(NOC-150312, 2026-11-05) routes 144.120.0.0/16 from fij-suva-pe1 straight to it. Not confirmed by ping: "
+            "no ping city is near, fastest 36.4 ms from Sydney (248924947), which fits Suva. Owner, 2026-12-26, "
+            "for #69: AARNet's Any2West port answers beside it."
+        ),
+    ),
     "202.167.227.222": HopLocation(
         city="Sydney",
         economy_cc=None,

@@ -221,3 +221,18 @@ def test_router_location_and_hop_geolocation_use_the_shared_lookup(shared):
     answers["64.86.252.73"] = "ix-xe-2-1-4-0.tcore2.lvw-losangeles.as6453.net"
     loc = hop_geolocation.geolocate_hop("64.86.252.73")
     assert loc is not None and loc.city == "Los Angeles"
+
+
+def test_checked_lookup_tells_a_failure_apart_from_no_record(monkeypatch):
+    # The crossing rule flags a failed lookup; "no PTR" is a fact about the router.
+    def failing(address):
+        raise pl.PtrLookupFailed(address)
+
+    pl.reverse_dns.cache_clear()
+    monkeypatch.setattr(pl, "_shared_lookup", lambda: failing)
+    with pytest.raises(pl.PtrLookupFailed):
+        pl.reverse_dns_checked("9.9.9.9")
+    assert pl.reverse_dns("9.9.9.9") is None
+    monkeypatch.setattr(pl, "_shared_lookup", lambda: lambda address: None)
+    assert pl.reverse_dns_checked("9.9.9.9") is None
+    pl.reverse_dns.cache_clear()
