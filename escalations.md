@@ -1243,3 +1243,15 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-25T15:06:54.082491+00:00
 - resolved: 2026-12-26 -- closed, #52 keeps Sydney (owner, 2026-12-26: "yes, do all of that, commit and push"). All three probes go Any2West, HE Palo Alto and San Jose, then HE Sydney; 30712 and 52614 stop at PNG DataCo's port on HE and were counted as Los Angeles. A probe that stops short of the target but shows another city after the exchange no longer votes; 257828903 now classifies as confirmed_detour via Sydney (tree copy, not recorded live).
 
+
+## Probe 64783 (VU, AS14593) -- metadata changed
+- reason: probe watch (atlas/probe_watch.py)
+- detail: asn_v4 9249 -> 14593; egress trace: AS9249 (measurement 259106481)
+- action: owner review -- check the path before trusting this probe's next results, or changing any exclusion
+- flagged: 2026-12-27T15:00:37.036115+00:00
+
+## AS58932 (PW) -- possible offshore-hosted address space
+- reason: offshore-hosting check (atlas/offshore_check.py)
+- detail: 103.30.251.1: probe 1012350 3.59ms < 27.4ms minimum (measurement 259121900)
+- action: owner review; if confirmed, add to discovery/excluded_asns.py (offshore_hosted)
+- flagged: 2026-12-27T15:23:23.380706+00:00
