@@ -17,6 +17,7 @@ from pacific_peering.analysis import auto_classify, store, traceroute_topology
 from pacific_peering.analysis.corridor_backlog import CorridorCandidate
 from pacific_peering.analysis.ip_resolution_cache import IpResolutionCache
 from pacific_peering.analysis.ixp_lan_registry import IxpLanEntry
+from pacific_peering.analysis.ptr_lookup import PtrLookupFailed
 from pacific_peering.analysis.traceroute_topology import HopResolution
 from pacific_peering.discovery.economy_coordinates import EXTERNAL_HUB_LATLON
 
@@ -71,14 +72,18 @@ def env(monkeypatch, tmp_path):
     # Per-hop ASNs for the hops in state["resolved"] ({hop: (asn, ...)}); an empty tuple for the rest.
     monkeypatch.setattr(auto_classify, "resolve_traceroute_hops", lambda hops, persist=False: [
         HopResolution(hop=h["hop"], addresses=tuple(h.get("addresses", [])), asns=state["resolved"].get(h["hop"], ()),
-                      resolution_source="bgp" if h["hop"] in state["resolved"] else None)
+                      resolution_source="bgp" if h["hop"] in state["resolved"] else None,
+                      ixp_context=state.get("ixp", {}).get(h["hop"]))
         for h in hops])
 
     def _ptr(address):
         state["ptr_calls"].append(address)
+        if address in state["ptr_fails"]:
+            raise PtrLookupFailed(address)
         return state["ptr"].get(address)
 
-    monkeypatch.setattr(auto_classify, "reverse_dns", _ptr)
+    state["ptr_fails"] = set()
+    monkeypatch.setattr(auto_classify, "reverse_dns_checked", _ptr)
     db = tmp_path / "findings.db"
     monkeypatch.setattr(auto_classify._store, "connect", lambda db_path=None: _open(db))
     state["db"] = lambda: _open(db)
@@ -1063,3 +1068,80 @@ def test_a_named_router_does_not_settle_an_override_bridged_probe(env):
     env["ptr"] = {"64.86.252.73": TATA_LA}
     result = auto_classify.classify_corridor(_candidate(), regenerate=False)
     assert [e.reason for e in result.escalations] == [SISCC_REASON]
+
+
+# --- owner, 2026-12-26: a failed lookup in the router-name rule is flagged; results don't change -----
+# 134.159.92.30 (Telstra, ping-confirmed Sydney) never answers reverse DNS; it sits after the named hub
+# in many runs, so the run may have gone further than the city read.
+
+LATE = "134.159.92.30"
+LATE_HOPS = [*HOPS[:-1], {"hop": 17, "addresses": [LATE], "min_rtt_ms": 210.0}, HOPS[-1]]
+UNREAD = f"reverse DNS lookup failed on a router that could be the hub ({LATE})"
+
+
+def _written(env, monkeypatch, hops, fails):
+    """classify_corridor over `hops`; the result and every escalation written."""
+    monkeypatch.delitem(auto_classify.LOCATED_ROUTERS, LATE, raising=False)  # placed since; these need it unplaced
+    (env["parsed_dir"] / f"{MSM}.json").write_text(json.dumps(
+        [{"measurement_id": MSM, "probe_id": 65653, "target": "202.43.12.1", "hops": hops}]))
+    env["ptr"] = {"64.86.252.73": TATA_LA}
+    env["ptr_fails"] = set(fails)
+    written = []
+    monkeypatch.setattr(auto_classify, "_write_escalations", written.extend)
+    return auto_classify.classify_corridor(_candidate(), regenerate=False), written
+
+
+def test_failed_lookup_after_the_hub_is_flagged_and_the_result_stands(env, monkeypatch):
+    env["resolved"][17] = (4637,)
+    result, written = _written(env, monkeypatch, LATE_HOPS, {LATE})
+    assert (result.outcome, result.escalations) == ("confirmed_detour", [])
+    (flag,) = written
+    assert (flag.reason, flag.once_while_open, flag.any_corridor) == (UNREAD, True, True)
+    assert "probe 65653 hop 17" in flag.detail
+
+
+@pytest.mark.parametrize("fails, owner", [
+    ({"103.57.234.108"}, ()),  # hop 4, before the Tata LA hub at hop 8
+    ({LATE}, (45355,)),  # an in-region network's router couldn't be an outside hub
+], ids=["before_the_hub", "in_region_owner"])
+def test_failed_lookup_that_could_not_change_the_hub_is_not_flagged(env, monkeypatch, fails, owner):
+    env["resolved"][17] = owner
+    result, written = _written(env, monkeypatch, LATE_HOPS, fails)
+    assert (result.outcome, written) == ("confirmed_detour", [])
+
+
+def test_failed_lookup_leaves_the_outcome_of_a_run_with_no_hub(env, monkeypatch):
+    env["resolved"][17] = (4637,)
+    result, written = _written(env, monkeypatch, [h for h in LATE_HOPS if h["hop"] != 8], {LATE})
+    assert result.outcome == "confirmed_local_transit"  # as without the failure
+    assert [f.reason for f in written] == [UNREAD]
+
+
+@pytest.mark.parametrize("address, ixp", [
+    ("202.158.204.194", None),  # already in LOCATED_ROUTERS (Suva): the name is never read for it
+    ("103.25.228.12", {"ix_id": 1, "name": "VIX.VU", "in_fishbowl": True}),  # in-region exchange LAN, no ASN
+], ids=["already_placed", "in_region_exchange_lan"])
+def test_failed_lookup_on_an_address_already_known_is_not_flagged(env, monkeypatch, address, ixp):
+    env["ixp"] = {17: ixp}
+    hops = [*HOPS[:-1], {"hop": 17, "addresses": [address], "min_rtt_ms": 210.0}, HOPS[-1]]
+    result, written = _written(env, monkeypatch, hops, {address})
+    assert (result.outcome, written) == ("confirmed_detour", [])
+
+
+def test_widespread_lookup_failures_raise_one_flag(env, monkeypatch):
+    hops = [HOPS[0], *({"hop": n, "addresses": [f"8.8.8.{n}"], "min_rtt_ms": 200.0} for n in range(2, 10))]
+    env["resolved"] = {n: (64500,) for n in range(2, 10)}
+    _, written = _written(env, monkeypatch, hops, {f"8.8.8.{n}" for n in range(2, 10)})
+    (flag,) = written
+    assert flag.reason == "reverse DNS lookups failing widely" and "8 addresses" in flag.detail
+
+
+def test_an_address_flag_is_one_entry_across_corridors(tmp_path):
+    path = tmp_path / "escalations.md"
+    other = CorridorCandidate(source_asn=9471, source_cc="PF", source_name="ONATi", target_asn=17828,
+                              target_cc="PG", target_name="DataCo", rationale="test")
+    for candidate in (_candidate(), other):
+        auto_classify._write_escalations([auto_classify._Escalation(
+            candidate=candidate, measurement_id=MSM, reason=UNREAD, detail="x",
+            once_while_open=True, any_corridor=True)], path)
+    assert path.read_text().count(UNREAD) == 1

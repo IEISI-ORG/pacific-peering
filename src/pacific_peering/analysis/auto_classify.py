@@ -100,6 +100,7 @@ import requests
 
 from pacific_peering.analysis import known_anomalies, pending_measurements
 from pacific_peering.analysis.hidden_hops import hidden_hops_reason
+from pacific_peering.analysis.hop_geolocation import LOCATED_ROUTERS
 from pacific_peering.analysis import store as _store
 from pacific_peering.analysis.corridor_backlog import (
     CorridorCandidate,
@@ -123,6 +124,7 @@ from pacific_peering.analysis.ixp_lan_registry import (
     hub_city_of,
     load_ixp_lan_registry,
 )
+from pacific_peering.analysis.ptr_lookup import PtrLookupFailed, reverse_dns_checked
 from pacific_peering.analysis.router_location import (
     HUB_IN_REGION,
     HUB_NO_OWNER,
@@ -130,7 +132,6 @@ from pacific_peering.analysis.router_location import (
     HUB_TOO_FAST,
     RouterHub,
     find_router_hub,
-    reverse_dns,
 )
 from pacific_peering.analysis.traceroute_topology import (
     DEFAULT_ATLAS_PARSED_DIR,
@@ -258,6 +259,7 @@ class _Escalation:
     # A repeat of something already on file (a known slow crossing, an unplaced router): not
     # appended to escalations.md while an entry for the same corridor and reason is open.
     once_while_open: bool = False
+    any_corridor: bool = False  # the reason names one address, so one open entry covers every corridor
 
 
 @dataclass
@@ -938,6 +940,8 @@ def _classify_corridor(
         target_hop = next((h.hop for h in resolved if h.asns == (target_asn,)), None)
         return None if target_hop is None else hidden_hops_reason(raw, target_hop)
 
+    unread: dict[str, tuple[int, int]] = {}  # address whose PTR lookup failed -> (probe, hop) it could matter at
+
     def _guarded_router_hub(probe: dict, after_hop: int | None = None) -> tuple[RouterHub | None, list[int]]:
         """`find_router_hub` on this probe's trace (only hops after `after_hop`, if
         given), with the network guard applied.
@@ -954,7 +958,23 @@ def _classify_corridor(
         if after_hop is not None:
             hops = [h for h in hops if h.get("hop", 0) > after_hop]
         trace = {"probe_id": probe["probe_id"], "hops": hops}
-        hub = find_router_hub(trace, candidate.source_cc, resolver=reverse_dns)
+        failed: set[str] = set()
+
+        def _ptr(address: str) -> str | None:
+            try:
+                return reverse_dns_checked(address)
+            except PtrLookupFailed:
+                failed.add(address)
+                return None
+
+        hub = find_router_hub(trace, candidate.source_cc, resolver=_ptr)
+        # A router we couldn't look up, past the one read as the hub, might have been a later city.
+        for h in hops:
+            addresses = h.get("addresses", [])
+            if (len(addresses) == 1 and addresses[0] in failed
+                    and addresses[0] not in LOCATED_ROUTERS  # placed by hand: its name is never read
+                    and (hub is None or h["hop"] > hub.hop)):
+                unread.setdefault(addresses[0], (probe["probe_id"], h["hop"]))
         if hub is None or hub.verdict != HUB_OK:
             return hub, []
         owners = next(
@@ -1313,7 +1333,11 @@ def _classify_corridor(
                 if p.get("traceroute_upstream_asn") == upstream_asn and p["probe_id"] not in looped_short
             ])
 
+    notices = _unread_router_notices(candidate, measurement_id, unread, hops_by_probe, asn_to_cc)
+
     def _finalize() -> ClassifyResult:
+        if notices:  # flags only: they never change the outcome below
+            _write_escalations(notices)
         conn = _store.connect()
         try:
             if detour_pick is not None:
@@ -1463,6 +1487,57 @@ def _open_entries(path: Path) -> set[tuple[str, str]]:
     return entries
 
 
+# Above this many in one run it's our resolver, not the routers: one flag instead of one each.
+_MAX_UNREAD_ROUTERS = 5
+
+
+def _unread_router_notices(
+    candidate: CorridorCandidate,
+    measurement_id: int,
+    unread: dict[str, tuple[int, int]],
+    hops_by_probe: dict[int, list[dict]],
+    asn_to_cc: dict[int, str],
+) -> list[_Escalation]:
+    """Flags for routers whose PTR lookup failed where a name could have changed the hub.
+
+    The run is classified as before (owner, 2026-12-26: stop reverse DNS taking out valid
+    results and flag them). An address of an in-region network or exchange LAN is left out:
+    no name on it could make it an outside hub. A name could still have blocked a detour
+    (off-region name in a fishbowl network, or too fast for its city); that isn't flagged.
+    """
+    outside: dict[str, tuple[int, int]] = {}
+    for address, (probe_id, hop) in sorted(unread.items()):
+        resolved = resolve_traceroute_hops(
+            [h for h in hops_by_probe.get(probe_id, []) if h.get("hop") == hop], persist=False)
+        if not any(
+            any(asn in asn_to_cc for asn in h.asns) or (h.ixp_context or {}).get("in_fishbowl") is True
+            for h in resolved
+        ):
+            outside[address] = (probe_id, hop)
+
+    def _notice(reason: str, detail: str) -> _Escalation:
+        return _Escalation(
+            candidate=candidate, measurement_id=measurement_id, reason=reason, detail=detail,
+            once_while_open=True, any_corridor=True,
+        )
+
+    if len(outside) > _MAX_UNREAD_ROUTERS:
+        return [_notice(
+            "reverse DNS lookups failing widely",
+            f"{len(outside)} addresses in this run couldn't be looked up ({', '.join(outside)}) -- check the "
+            "resolver; runs made meanwhile may read an earlier city than the true last one",
+        )]
+    return [
+        _notice(
+            f"reverse DNS lookup failed on a router that could be the hub ({address})",
+            f"probe {probe_id} hop {hop}: the lookup failed, so the run was classified without this router's "
+            "name. The result stands; if the address keeps failing, place it in "
+            "hop_geolocation.LOCATED_ROUTERS",
+        )
+        for address, (probe_id, hop) in outside.items()
+    ]
+
+
 def _write_escalations(escalations: list[_Escalation], path: Path = DEFAULT_ESCALATIONS_PATH) -> None:
     now = datetime.now(timezone.utc).isoformat()
     lines = []
@@ -1484,7 +1559,9 @@ def _write_escalations(escalations: list[_Escalation], path: Path = DEFAULT_ESCA
     for esc in escalations:
         c = esc.candidate
         header = f"## AS{c.source_asn} ({c.source_cc}) -> AS{c.target_asn} ({c.target_cc})"
-        if esc.once_while_open and (header, esc.reason) in open_entries:
+        already = (header, esc.reason) in open_entries or (
+            esc.any_corridor and any(reason == esc.reason for _, reason in open_entries))
+        if esc.once_while_open and already:
             logger.info("%s: %s, already open in %s; not appended", header[3:], esc.reason, path)
             continue
         open_entries.add((header, esc.reason))
