@@ -1255,45 +1255,53 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: 103.30.251.1: probe 1012350 3.59ms < 27.4ms minimum (measurement 259121900)
 - action: owner review; if confirmed, add to discovery/excluded_asns.py (offshore_hosted)
 - flagged: 2026-12-27T15:23:23.380706+00:00
+- checked: 2026-12-29 -- APNIC: 103.30.248.0/22 is allocated to Palau Mobile Communications, no leasing marker. AS58932 originates 103.30.251.0/24 itself, and the operator's geofeed puts it in Koror. The measurement still says near Hong Kong. Not excluded; owner decision.
 ## AS45345 (NC) -> AS45879 (WF)
 - measurement: 259753558
 - reason: detour hub differs from the filed finding
 - detail: finding #123 is filed via Los Angeles; this run left the region via Sydney (Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd.au.as38195.net (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-28T15:10:34.718699+00:00
+- resolved: 2026-12-29 -- #123 keeps Los Angeles. All three probes cross Sydney at about 24 ms, then routers at about 115 ms (GTT, then an unnamed Orange router), so Sydney is not the last city. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS45935 (VU) -> AS45879 (WF)
 - measurement: 259753554
 - reason: detour hub differs from the filed finding
 - detail: finding #129 is filed via Los Angeles; this run left the region via Sydney (be2.bdr02.syd11.nsw.vocus.network (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-28T15:10:47.765266+00:00
+- resolved: 2026-12-29 -- #129 keeps Los Angeles. The path goes on past Vocus Sydney (about 52 ms) to 61.213.146.170 and Orange 193.251.150.119 at 182-232 ms. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS17828 (PG) -> AS45879 (WF)
 - measurement: 259753749
 - reason: detour hub differs from the filed finding
 - detail: finding #126 is filed via Los Angeles; this run left the region via Sydney (be2.bdr02.syd11.nsw.vocus.network (router in Sydney, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-28T15:11:01.886847+00:00
+- resolved: 2026-12-29 -- #126 keeps Los Angeles. Both probes go on past Sydney to 61.213.146.170 and Orange 193.251.150.119 at 137-189 ms. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS139759 (FM) -> AS17993 (WS)
 - measurement: 259754645
 - reason: reverse DNS lookup failed on a router that could be the hub (134.159.124.222)
 - detail: probe 50897 hop 14: the lookup failed, so the run was classified without this router's name. The result stands; if the address keeps failing, place it in hop_geolocation.LOCATED_ROUTERS
 - flagged: 2026-12-28T15:13:44.737982+00:00
+- resolved: 2026-12-29 -- 134.159.124.222 answers three Sydney networks in 0.88-1.58 ms (247808029). Added to `LOCATED_ROUTERS` as Sydney (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS45345 (NC) -> AS23657 (AS)
 - measurement: 259754765
 - reason: router hubs in several cities
 - detail: probe 33674: router hub: hop 5 125.63.12.157 Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd.au.as38195.net -> Sydney, 24.594ms (floor 15.22ms, ok); probe 63050: router hub: hop 13 154.54.164.22 be2378.ccr51.pdx02.atlas.cogentco.com -> Portland, 193.0ms (floor 99.33ms, ok); probe 7018: router hub: hop 13 154.54.164.22 be2378.ccr51.pdx02.atlas.cogentco.com -> Portland, 192.117ms (floor 99.33ms, ok) -- probes leave the region through different cities; needs a human read, not a detour
 - flagged: 2026-12-28T15:14:05.095251+00:00
+- resolved: 2026-12-29 -- Probe 33674 gets no replies from hop 6 and reaches the target at 283 ms, the same as probes 63050 and 7018, which go on from Sydney to Cogent Portland. Its Sydney reading comes from the silent hops. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS17828 (PG) -> AS9249 (VU)
 - measurement: 259754875
 - reason: reverse DNS lookup failed on a router that could be the hub (134.159.92.30)
 - detail: probe 1087 hop 12: the lookup failed, so the run was classified without this router's name. The result stands; if the address keeps failing, place it in hop_geolocation.LOCATED_ROUTERS
 - flagged: 2026-12-28T15:14:08.813662+00:00
+- resolved: 2026-12-29 -- 134.159.92.30 answers three Sydney networks in 1.02-1.56 ms (247802424). Added to `LOCATED_ROUTERS` as Sydney (owner, 2026-12-29: "yes, do all of that, commit and push").
 
 ## AS23917 (TV) -> AS45879 (WF)
 - measurement: 259755672
 - reason: detour hub differs from the filed finding
 - detail: finding #128 is filed via Los Angeles; this run left the region via San Jose (100ge0-0-0-9.core1.sjc1.he.net (router in San Jose, no IXP crossing)) -- not corroborated; relabel, keep, or retest is the owner's call
 - flagged: 2026-12-28T15:16:44.627773+00:00
+- resolved: 2026-12-29 -- #128 keeps Los Angeles. After San Jose the path reaches HE Ashburn (216.66.41.150) at 265 ms. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 

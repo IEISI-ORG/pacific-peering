@@ -4660,3 +4660,10 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
   - one entry per unplaced router, with different advice for a failed lookup.
 - **Replay (15 corridor runs):** only 237478718 changes (inconclusive -> flagged). With the resolver stubbed to fail, 249642930 is flagged once over two runs.
 - **Not done:** SISCC's 103.142.98.129 is not placed; #134's flag waits for that (needs a ping check).
+
+## Lookup flags committed, Telstra routers placed (owner, 2026-12-29: "yes, do all of that, commit and push")
+
+- The failed-lookup flag (follow-up to the 2026-12-26 crossing flags) was built 12-27 but never committed, and ran in two nightly batches from the working tree. Review found no change to results and two false flags, fixed test first: an address already in `LOCATED_ROUTERS`, and one on an in-region exchange LAN. Two lower points are in TODO.md.
+- `LOCATED_ROUTERS`: 134.159.92.30 and 134.159.124.222, Sydney. Replayed old against new on tree copies: 61 corridor runs, one result changes (212239624 -> #29 via Sydney).
+- Seven escalations closed; no findings changed by hand.
+- AS58932 103.30.251.0/24: WHOIS and the operator's geofeed say Palau, the ping says near Hong Kong. Not excluded; owner decision.

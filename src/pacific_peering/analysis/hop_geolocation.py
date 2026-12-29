@@ -426,6 +426,26 @@ def resolve_hostname(hostname: str) -> HopLocation | None:
 # Not filled from `router_locations`: an entry changes which city the nightly
 # check gives a run, and hub labels are the owner's call.
 LOCATED_ROUTERS: dict[str, HopLocation] = {
+    "134.159.92.30": HopLocation(
+        city="Sydney",
+        economy_cc=None,
+        matched_pattern="134.159.92.30",
+        evidence_note=(
+            "Telstra (AS4637) router with no reverse DNS, confirmed in Sydney by ping from three networks "
+            "(1.02-1.56 ms, 247802424). Seen after the named hub on runs to Vanuatu. "
+            "Owner, 2026-12-29."
+        ),
+    ),
+    "134.159.124.222": HopLocation(
+        city="Sydney",
+        economy_cc=None,
+        matched_pattern="134.159.124.222",
+        evidence_note=(
+            "Telstra (AS4637) router with no reverse DNS, confirmed in Sydney by ping from three networks "
+            "(0.88-1.58 ms, 247808029). Seen on runs to American Samoa space and Samoa. "
+            "Owner, 2026-12-29."
+        ),
+    ),
     "202.158.204.194": HopLocation(
         city="Suva",
         economy_cc="FJ",

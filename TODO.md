@@ -83,6 +83,19 @@ All four are in `auto_classify.py`, with 7 new tests in `test_router_detour.py`;
   AS3356 missing in #89), with the old chain and cause in `note_extra`. See
   `docs/traceroute_late_edst_and_guessed_probe_locations.md`.
 
+## DNS-lookup flag review (2026-12-29, owner decision)
+
+- [ ] **A failed lookup can hide a name that would have blocked a detour.** A
+  router in a fishbowl network after the hub with an off-region name, or one
+  before the hub too fast for its city, would escalate if named. With the
+  lookup failed, the detour is filed with no flag. Flagging every such failure
+  would be noisy. Narrower option: flag in-region owners only when a detour is
+  filed, and earlier hops only when the RTT is below every hub-city floor. Not
+  seen on a live run.
+- [ ] **A long resolver outage can still add many entries.** The "failing widely"
+  flag is per run, so runs with five or fewer failures each add single entries.
+  Option: skip single-address flags while a "widely" entry is open.
+
 ## Parked by the owner (2026-10-22)
 
 - [ ] **Anchor stitching** (ixp-country-jedi's `viaanchor`: direct min RTT
