@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- 103.30.251.0/24 (AS58932 Palau) is no longer a traceroute target: 103.30.251.1 answers in under 4 ms from Hong Kong, against a 27.4 ms Palau minimum (measurement 259121900). The ASN stays in scope and its target, 103.30.248.1, is unchanged (owner, 2026-12-29).
 - A failed reverse DNS lookup on a router that could be the hub is flagged in `escalations.md`; results don't change (owner, 2026-12-26). More than five such addresses in one run raise a single resolver flag. Addresses already in `LOCATED_ROUTERS`, or on an in-region network or exchange LAN, aren't flagged. Live in the working tree since 2026-12-27, committed 2026-12-29 after review.
 - `LOCATED_ROUTERS` gains Telstra's 134.159.92.30 and 134.159.124.222 (Sydney, ping-confirmed, no reverse DNS; owner, 2026-12-29). Replay of the 61 cached corridor runs that cross them: one result changes (212239624, "hubs in several cities" -> #29 detour via Sydney) and 53 lose the lookup flag.
 - Closed seven escalations (owner, 2026-12-29): Wallis #123, #126, #128, #129 (Los Angeles kept), NC -> AS23657 (silent hops on one probe) and the two Telstra lookup flags.

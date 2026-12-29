@@ -4667,3 +4667,4 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - `LOCATED_ROUTERS`: 134.159.92.30 and 134.159.124.222, Sydney. Replayed old against new on tree copies: 61 corridor runs, one result changes (212239624 -> #29 via Sydney).
 - Seven escalations closed; no findings changed by hand.
 - AS58932 103.30.251.0/24: WHOIS and the operator's geofeed say Palau, the ping says near Hong Kong. Not excluded; owner decision.
+- AS58932: 103.30.251.0/24 excluded as a target later the same day (owner: "yes, exclude that /24, commit and push"). The nightly target 103.30.248.1 and #183 are unaffected.

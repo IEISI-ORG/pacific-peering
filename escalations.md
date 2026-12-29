@@ -1256,6 +1256,7 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - action: owner review; if confirmed, add to discovery/excluded_asns.py (offshore_hosted)
 - flagged: 2026-12-27T15:23:23.380706+00:00
 - checked: 2026-12-29 -- APNIC: 103.30.248.0/22 is allocated to Palau Mobile Communications, no leasing marker. AS58932 originates 103.30.251.0/24 itself, and the operator's geofeed puts it in Koror. The measurement still says near Hong Kong. Not excluded; owner decision.
+- resolved: 2026-12-29 -- 103.30.251.0/24 added to `EXCLUDED_TARGET_PREFIXES`; AS58932 stays in scope (owner, 2026-12-29: "yes, exclude that /24, commit and push").
 ## AS45345 (NC) -> AS45879 (WF)
 - measurement: 259753558
 - reason: detour hub differs from the filed finding

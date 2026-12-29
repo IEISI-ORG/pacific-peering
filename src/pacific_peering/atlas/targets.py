@@ -78,6 +78,11 @@ EXCLUDED_TARGET_PREFIXES: dict[str, str] = {
         "corridor into it would not measure PNG; AS45411's 103.153.158.0/23 is the PG-registered block "
         "(owner, 2026-11-09)"
     ),
+    "103.30.251.0/24": (
+        "AS58932 Palau Mobile Communications (PW): 103.30.251.1 answers near Hong Kong -- under 4ms from HK "
+        "probes on 2 networks vs a ~27.4ms Palau minimum (measurement 259121900), although APNIC and the "
+        "operator's geofeed say Palau; AS58932's 103.30.248.0/22 target address is unaffected (owner, 2026-12-29)"
+    ),
 }
 
 
