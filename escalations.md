@@ -1306,3 +1306,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - flagged: 2026-12-28T15:16:44.627773+00:00
 - resolved: 2026-12-29 -- #128 keeps Los Angeles. After San Jose the path reaches HE Ashburn (216.66.41.150) at 265 ms. Closed, no data change (owner, 2026-12-29: "yes, do all of that, commit and push").
 
+## AS24390 (TO) -> AS45879 (WF)
+- measurement: 261148398
+- reason: router address has no single BGP owner
+- detail: probe 11691: router hub: hop 14 81.52.200.98 (no name, placed by LOCATED_ROUTERS) -> Los Angeles, 317.643ms (floor 79.56ms, no_owner) -- BGP gives no single origin for the address (lookup failed, unannounced, or multi-origin), so the hostname can't be checked against its network; needs a human look, not a detour
+- flagged: 2026-12-30T15:04:00.284962+00:00
+
