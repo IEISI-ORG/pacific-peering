@@ -1312,3 +1312,9 @@ Corridors `auto_classify.py`'s mechanical rules couldn't confidently resolve on 
 - detail: probe 11691: router hub: hop 14 81.52.200.98 (no name, placed by LOCATED_ROUTERS) -> Los Angeles, 317.643ms (floor 79.56ms, no_owner) -- BGP gives no single origin for the address (lookup failed, unannounced, or multi-origin), so the hostname can't be checked against its network; needs a human look, not a detour
 - flagged: 2026-12-30T15:04:00.284962+00:00
 
+## AS141695 (FJ) -> AS154229 (FJ) -- target no longer announced, finding #299 cannot be reverified
+- reason: unattended daily check -- AS154229 (Fiji National Provident Fund) has no originated prefixes, so the reverification of #299 fails every night
+- detail: weekly refresh logged 1 IPv4 prefix for AS154229 up to 2026-12-13 and 0 on 2026-12-20 and 2026-12-27; data/ris/raw/154229.json is empty. RIPEstat asn-neighbours (query time 2026-12-30T00:00Z) shows no neighbours. The last traces went to 203.55.68.1. `ValueError: AS154229 has no cached originated prefixes` on 2026-12-30 and 2026-12-31 (before any Atlas measurement is created). #299 (confirmed_local_transit) was last verified 2026-12-16 and is still published.
+- proposed correction: owner decides whether to keep #299 as a dated result, or retire it; separately, reverification could skip targets with no prefixes instead of logging a traceback nightly. Not checked: whether another AS now announces 203.55.68.0/24.
+- flagged: 2026-12-30T21:35:00+00:00
+
