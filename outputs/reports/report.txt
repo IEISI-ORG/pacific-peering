@@ -1,6 +1,6 @@
 ==============================================================================
                   PACIFIC PEERING — REGIONAL ROUTING REPORT                   
-                 Generated: 2027-01-01T15:36:16.089660+00:00                  
+                 Generated: 2027-01-02T15:07:01.564440+00:00                  
 ==============================================================================
 FOUND A BUG? Bugs very likely remain in both the code and the data.
 Please open an issue: https://github.com/IEISI-ORG/pacific-peering/issues/new
@@ -17,8 +17,8 @@ PATHWAYS (every corridor with a filed finding, of any kind):
   (full corridor-by-corridor detail -- every confirmed detour, confirmed local transit, and candidate peering entry -- is in the appendix at the end of this report, not repeated here)
 
 Economies in scope:            20
-ASNs in scope:                  163
-ASNs with >=1 RIS neighbor:     119
+ASNs in scope:                  162
+ASNs with >=1 RIS neighbor:     118
 ASNs with >=1 IXP membership:   38
 ASNs with >=1 facility presence:22
 IXP LAN registry: 10 in-fishbowl, 13 out-of-fishbowl, 0 unconfirmed
@@ -39,7 +39,7 @@ NC   New Caledonia                    Melanesia       17    13     6     4
 NR   Nauru                            Micronesia       5     4     1     1
 NU   Niue                             Polynesia        2     2     0     0
 PF   French Polynesia                 Polynesia        6     5     1     1
-PG   Papua New Guinea                 Melanesia       40    27    10     4
+PG   Papua New Guinea                 Melanesia       39    26    10     4
 PW   Palau                            Micronesia       3     3     1     1
 SB   Solomon Islands                  Melanesia        9     8     1     0
 TO   Tonga                            Polynesia        5     4     1     0
@@ -126,7 +126,7 @@ Just the top 3 cities above account for 90% of every confirmed detour this proje
 
 FINDINGS: SCENIC ROUTING
 ==============================================================================
-How many places around the Pacific rim the traffic visits on its way between two islands. Of 176 current detours, 93 make two or more stops and 83 make one. Counted 1 January 2027. 30 of the 206 confirmed detours are not counted: 29 with no supporting test in the last 45 days, 1 not seen by a newer test, which stayed in the region.
+How many places around the Pacific rim the traffic visits on its way between two islands. Of 176 current detours, 93 make two or more stops and 83 make one. Counted 2 January 2027. 30 of the 206 confirmed detours are not counted: 29 with no supporting test in the last 45 days, 1 not seen by a newer test, which stayed in the region.
 
 Stops, in order                            Detours Reached   Path km   Direct
 ------------------------------------------------------------------------------
@@ -155,26 +155,26 @@ Which in-scope economies have a known relationship to a satellite operator, and 
 ASN        Operator                       Subregions reached          
 ------------------------------------------------------------------------------
 AS14593    SpaceX Starlink                Micronesia, Polynesia       
-    RIS economies: KI, NR
+    RIS economies: NR
     Traceroute-confirmed (served): KI, NR, TV
     Tested from (vantage points): FM, GU, NC, NU, PG, TV, VU
 AS12684    SES ASTRA S.A.                 Micronesia                  
     RIS economies: (none)
     Traceroute-confirmed (served): NR
     Tested from (vantage points): CK, FJ, PF, TV
-AS135409   Kacific Broadband Satellites   Melanesia, Polynesia        
-    RIS economies: NU, PG
+AS135409   Kacific Broadband Satellites   Polynesia                   
+    RIS economies: NU
     Traceroute-confirmed (served): NU, TO
     Tested from (vantage points): FJ, FM, MP, NC, NU, PW, TV
 
 Per-operator evidence summary, computed fresh from the current finding dataclasses every regeneration -- "served" means the economy's own reachability was confirmed to depend on this operator; "vantage points" just means a traceroute was fired from there, which is a measure of testing breadth, not reach:
 - AS14593 (SpaceX Starlink) is traceroute-confirmed reaching Kiribati (KI), Nauru (NR), Tuvalu (TV), tested from 7 distinct vantage points (Micronesia, Federated States of (FM), Guam (GU), New Caledonia (NC), Niue (NU), Papua New Guinea (PG), Tuvalu (TV), Vanuatu (VU)).
 - AS12684 (SES ASTRA S.A.) is traceroute-confirmed reaching Nauru (NR), tested from 4 distinct vantage points (Cook Islands (CK), Fiji (FJ), French Polynesia (PF), Tuvalu (TV)).
-- AS135409 (Kacific Broadband Satellites) is traceroute-confirmed reaching Niue (NU), Tonga (TO), tested from 7 distinct vantage points (Fiji (FJ), Micronesia, Federated States of (FM), Northern Mariana Islands (MP), New Caledonia (NC), Niue (NU), Palau (PW), Tuvalu (TV)). Still untested: Papua New Guinea (PG) -- a real RIS-observed relationship this project has never traceroute-confirmed.
+- AS135409 (Kacific Broadband Satellites) is traceroute-confirmed reaching Niue (NU), Tonga (TO), tested from 7 distinct vantage points (Fiji (FJ), Micronesia, Federated States of (FM), Northern Mariana Islands (MP), New Caledonia (NC), Niue (NU), Palau (PW), Tuvalu (TV)).
 
 PEERINGDB DATA QUALITY
 ==============================================================================
-73 of 163 in-scope ASNs have a PeeringDB net record at all. 'Zero facilities'/'zero IXP memberships' elsewhere in this report can mean either of two very different things: this ASN was never on PeeringDB to begin with, or it IS registered and simply declared nothing. The two columns below are counted against ASNs that ARE on PeeringDB, not against every in-scope ASN, so they show the real gap, not a re-blend of the two. Known concrete cases: AS12684 (SES Astra) and AS3549 (the former Global Crossing backbone ASN) are both real, traceroute-confirmed carriers with zero PeeringDB facilities -- this is PeeringDB's own coverage gap, not a measurement gap in this project's findings.
+73 of 162 in-scope ASNs have a PeeringDB net record at all. 'Zero facilities'/'zero IXP memberships' elsewhere in this report can mean either of two very different things: this ASN was never on PeeringDB to begin with, or it IS registered and simply declared nothing. The two columns below are counted against ASNs that ARE on PeeringDB, not against every in-scope ASN, so they show the real gap, not a re-blend of the two. Known concrete cases: AS12684 (SES Astra) and AS3549 (the former Global Crossing backbone ASN) are both real, traceroute-confirmed carriers with zero PeeringDB facilities -- this is PeeringDB's own coverage gap, not a measurement gap in this project's findings.
 CC   Name                      ASNs  On PDB  w/ Facility  w/ IXP
 ------------------------------------------------------------------------------
 AS   American Samoa               2       1            0       1
@@ -186,7 +186,7 @@ MP   Northern Mariana Islands     2       1            1       1
 NC   New Caledonia               17      11            4       6
 NR   Nauru                        5       3            1       1
 PF   French Polynesia             6       3            1       1
-PG   Papua New Guinea            40      12            4      10
+PG   Papua New Guinea            39      12            4      10
 PW   Palau                        3       1            1       1
 SB   Solomon Islands              9       2            0       1
 TO   Tonga                        5       3            0       1
@@ -195,7 +195,7 @@ WS   Samoa                       10       3            1       2
 
 ASPA PROGRESS (draft-ietf-sidrops-aspa-profile, upstream-authorization adoption)
 ==============================================================================
-23 of 163 in-scope ASNs now publish an ASPA record (4835 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
+23 of 162 in-scope ASNs now publish an ASPA record (4835 total across the whole internet, per Cloudflare Radar). Adoption is still early -- absence means 'not published yet', not 'no real upstream'. Per-economy: how many of its own ASNs publish a record, and the distinct upstream ASNs those records declare, split by whether the declared provider is itself an in-scope Pacific ASN or an external carrier.
 CC   Name                      ASNs  w/ ASPA  Upstr in-FB  Upstr ext
 ------------------------------------------------------------------------------
 CK   Cook Islands                 2        1            0          3
@@ -203,7 +203,7 @@ FJ   Fiji                        21        4            2          3
 GU   Guam                        11        1            1          0
 NC   New Caledonia               17        2            1          0
 NR   Nauru                        5        4            4          4
-PG   Papua New Guinea            40        4            1          1
+PG   Papua New Guinea            39        4            1          1
 SB   Solomon Islands              9        1            3          0
 TO   Tonga                        5        3            3          4
 VU   Vanuatu                     11        1            1          0
@@ -253,7 +253,7 @@ Measurements: {'v4': [260458651, 260461330], 'v6': [260463782, 260466071]}. Deta
 
 IPV6 COVERAGE (adoption signal only -- no IPv6 testing yet)
 ==============================================================================
-45 of 163 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 9 of 42 connected Atlas probes work over IPv6 (3 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
+45 of 162 in-scope ASNs have >=1 RIS-observed IPv6-originated prefix. 9 of 42 connected Atlas probes work over IPv6 (4 more are IPv6-capable but tagged as not working). Adoption tracking only -- this project deliberately isn't testing IPv6 corridors yet; queued until adoption has advanced further (see TODO below).
 CC   Name                      ASNs  w/ IPv6
 ------------------------------------------------------------------------------
 AS   American Samoa               2        1
@@ -266,7 +266,7 @@ MP   Northern Mariana Islands     2        1
 NC   New Caledonia               17       12
 NR   Nauru                        5        2
 PF   French Polynesia             6        3
-PG   Papua New Guinea            40        2
+PG   Papua New Guinea            39        2
 PW   Palau                        3        1
 SB   Solomon Islands              9        2
 TO   Tonga                        5        3
@@ -322,7 +322,7 @@ TO   Tonga                            Polynesia        5       3       1        
 CK   Cook Islands                     Polynesia        2       7       2         1
 FJ   Fiji                             Melanesia       21      20       2         1
 PF   French Polynesia                 Polynesia        6       9       6         1
-PG   Papua New Guinea                 Melanesia       40      10       2         1
+PG   Papua New Guinea                 Melanesia       39      10       2         1
 FM   Micronesia, Federated States of  Micronesia       6       6       4         0
 GU   Guam                             Micronesia      11      14       6         0
 NC   New Caledonia                    Melanesia       17      19       5         0
