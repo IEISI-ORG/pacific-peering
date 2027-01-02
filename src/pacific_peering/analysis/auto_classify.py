@@ -148,7 +148,7 @@ from pacific_peering.atlas.client import MeasurementPending, fetch_measurement_s
 from pacific_peering.atlas.probes import load_probe_listing
 from pacific_peering.atlas.smoketest import DEFAULT_RAW_DIR as DEFAULT_ATLAS_RAW_DIR
 from pacific_peering.atlas.smoketest import run_probe_sourced_traceroute, run_smoketest
-from pacific_peering.atlas.targets import list_target_ips, looping_address
+from pacific_peering.atlas.targets import announces_nothing, list_target_ips, looping_address
 from pacific_peering.discovery import cloudflare_radar
 from pacific_peering.discovery.bgp_tools import fetch_asn_names
 from pacific_peering.discovery.economies import ECONOMIES_BY_CC
@@ -1634,6 +1634,9 @@ ATTEMPT_NO_DATA = "no_data"
 # A staged retest that would trace a network to itself and whose finding's own
 # upstream has no connected probe: skipped, but recorded so it rotates (2026-11-02).
 ATTEMPT_NO_VANTAGE = "no_vantage"
+# A staged retest whose target ASN originates no prefixes, so there is no address
+# to trace: skipped, but recorded so it rotates (#299, 2027-01-02).
+ATTEMPT_NO_PREFIXES = "no_prefixes"
 NO_DATA_ATTEMPTS_REQUIRED = 3
 """Retests ending in "no probe data returned" that together count as one look
 (owner, 2026-10-21). Zero probes reporting is usually a transient Atlas
@@ -1914,6 +1917,13 @@ def _candidate_from_finding(conn: sqlite3.Connection, finding_id: int) -> Corrid
     target_ip = None
     if finding.target_asn not in _load_asn_to_cc():
         target_ip = _traced_address(latest.measurement_id)
+    if target_ip is None and announces_nothing(finding.target_asn):
+        logger.info(
+            "Finding #%d: AS%d announces no prefixes, so there is nothing to retest; skipping it (%s)",
+            finding_id, finding.target_asn, ATTEMPT_NO_PREFIXES,
+        )
+        _store.record_reverification_attempt(conn, finding_id=finding_id, outcome=ATTEMPT_NO_PREFIXES)
+        return None
     return CorridorCandidate(
         source_asn=source_asn,
         source_cc=source_cc,

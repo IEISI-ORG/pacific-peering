@@ -4668,3 +4668,9 @@ added, none removed; unresolved 21 -> 12 (`daily_facts.escalation_summary` agree
 - Seven escalations closed; no findings changed by hand.
 - AS58932 103.30.251.0/24: WHOIS and the operator's geofeed say Palau, the ping says near Hong Kong. Not excluded; owner decision.
 - AS58932: 103.30.251.0/24 excluded as a target later the same day (owner: "yes, exclude that /24, commit and push"). The nightly target 103.30.248.1 and #183 are unaffected.
+
+## #299 target no longer announced (owner, 2027-01-02: "yes, do all of that, commit and push")
+
+- AS154229 has had no prefixes since the 12-20 refresh, so #299's retest raised before any measurement, recorded nothing and was staged again nightly.
+- `_candidate_from_finding` now skips a target whose RIS cache is empty and records `no_prefixes`. A missing cache file is not treated as empty. External targets retraced by address are unaffected.
+- #299 stays published as a dated result. The Marshall Islands watch item is gone from the unattended check prompt (outside the repo).

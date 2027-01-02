@@ -158,7 +158,8 @@ CREATE TABLE IF NOT EXISTS reverification_attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     finding_id INTEGER NOT NULL REFERENCES findings(id) ON DELETE CASCADE,
     measurement_id INTEGER,        -- NULL when the attempt's ID isn't known to the caller
-    outcome TEXT NOT NULL,         -- ClassifyResult.outcome, or "error" / "lost"
+    outcome TEXT NOT NULL,         -- ClassifyResult.outcome, or "error" / "lost" /
+                                   -- "no_data" / "no_vantage" / "no_prefixes"
     attempted_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_reverif_finding ON reverification_attempts(finding_id);

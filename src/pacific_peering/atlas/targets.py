@@ -164,6 +164,20 @@ def _is_excluded(prefix: str) -> bool:
     return any(_same_family_subnet(net, ipaddress.ip_network(p)) for p in EXCLUDED_TARGET_PREFIXES)
 
 
+def announces_nothing(asn: int, cache_dir: Path | None = None) -> bool:
+    """True if the last RIS fetch saw no prefixes originated by `asn`.
+
+    False when there is no cache file or it can't be read: that is unknown, not
+    unannounced. Never raises, because the reverification queue is popped outside
+    the worker's error handling.
+    """
+    cache_path = (cache_dir or DEFAULT_CACHE_DIR) / f"{asn}.json"
+    try:
+        return not json.loads(cache_path.read_text())
+    except (OSError, ValueError):  # a missing file and bad JSON included
+        return False
+
+
 def list_target_ips(asn: int, cache_dir: Path = DEFAULT_CACHE_DIR, include_excluded: bool = False) -> list[str]:
     """Return one candidate IPv4 address per prefix `asn` originates, in a stable order.
 
